@@ -8,4 +8,4 @@ mkdir -p site/tiles
 ./render_par.sh "${1:-1}"
 ./vanoce.sh > /dev/null
 for s in summer autumn winter spring; do node render.mjs mpp=0.2 dir=build season=$s alpha=1 stromy=site/stromy > /dev/null; done
-python preview.py; python overlay.py; python mhd.py; python set_status.py hotovo; python build_html.py; python nastroje/plakat.py
+python preview.py; python overlay.py; python mhd.py; python set_status.py hotovo; python build_html.py; python compose.py summer 8; python nastroje/plakat.py

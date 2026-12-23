@@ -65,7 +65,7 @@ if __name__ == '__main__':
     for v in dv.values():
         for x in v: druhy[x.split(':')[0]] = druhy.get(x.split(':')[0], 0) + 1
     tv = nac('assets/tvary_strech.json', {}); a1, a2, ap = cisla(A, dmp); b1, b2, bp = cisla(B, dmp)
-    R = [('Budov v mapě', len(A), len(B)), ('Budov bez použitelného měření výšky', sum(k not in sdmp for k in A), sum(k not in dmp for k in B)),
+    R = [('Budov v mapě', len(A), len(B)), ('Budov bez použitelného měření výšky', sum(k not in sdmp and not A[k]['rucni'] for k in A), sum(k not in dmp and not k.startswith('ruian-') and not B[k]['rucni'] for k in B)),
          (f'Výška vedle o víc než 1 m (z {bp} změřených)', a1, b1), ('Výška vedle o víc než 2 m', a2, b2), ('Budov se změřeným tvarem střechy', P.get('tvary_pred', 448), sum(k in tv for k in B))]
     nz = {'vyska': 'výška', 'strecha': 'tvar střechy', 'zborena': 'zbořená (skryta)', 'chybejici': 'chybějící (doplněna)', 'zdvojena': 'zdvojená (skryta)'}
     out = ['<h1>Izomapa Kamenice: před a po</h1><table><tr><th></th><th>před</th><th>po</th></tr>' + ''.join(f'<tr><td>{a}</td><td>{b}</td><td><b>{c}</b></td></tr>' for a, b, c in R) + '</table>',
