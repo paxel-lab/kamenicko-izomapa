@@ -40,9 +40,10 @@ export function vozy(b, linky) {                       // [[line, start, lat, lo
   return out;
 }
 
-async function typ(id, key, cache) {                   // kind from the Golemio API: the answer (also "not found") is kept, a failure is not
+async function typ(id, key, cache, smi) {                   // kind from the Golemio API: the answer (also "not found") is kept, a failure is not
   const k = new Request('https://izomapa.invalid/typ/' + encodeURIComponent(id)), c = await cache.match(k);
   if (c) return { t: (await c.json()).t, nove: false };
+  if (!smi) return { t: null, nove: false };
   const r = await fetch(DETAIL + encodeURIComponent(id) + '?scopes=vehicle_descriptor', { headers: { 'x-access-token': key, accept: 'application/json' }, signal: AbortSignal.timeout(3000) });
   if (!r.ok) return { t: null, nove: true };
   const t = druhVozu((await r.json())?.vehicle_descriptor?.vehicle_type);
@@ -63,8 +64,8 @@ export async function onRequest({ request, env = {} }) {
     let dotazy = 0;
     for (const q of v) {
       const id = q[5]; q[5] = TYPY[q[4]] || null;
-      if (q[5] || !env.GOLEMIO_API_KEY || !id || dotazy >= 4) continue;
-      try { const x = await typ(id, env.GOLEMIO_API_KEY, cache); q[5] = x.t; if (x.nove) dotazy++; } catch { dotazy++; }
+      if (q[5] || !env.GOLEMIO_API_KEY || !id) continue;
+      try { const x = await typ(id, env.GOLEMIO_API_KEY, cache, dotazy < 4); q[5] = x.t; if (x.nove) dotazy++; } catch { dotazy++; }
     }
   } catch { v = []; }
   r = new Response(JSON.stringify({ v }), { headers: { ...JSON_H, 'cache-control': 'public, max-age=30' } });

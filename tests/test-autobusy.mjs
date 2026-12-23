@@ -25,6 +25,12 @@ store.clear(); calls = [];
 j = await (await ask('?linky=339,337', { GOLEMIO_API_KEY: 'zkusebni' })).json();
 assert.deepEqual(j.v.map((q) => q[5]), ['k', 'k']); assert.equal(calls[1][1].headers['x-access-token'], 'zkusebni');
 assert.ok(!JSON.stringify(j).includes('zkusebni'), 'klíč nesmí ven');
+// nejvýš 4 nové vozy na jedno obnovení, už známé se ukážou vždy, i když jsou v datech až za novými
+const vic = (ids) => new Uint8Array(msg(...ids.map((c) => vuz('L335', '10:00:00', 'service-3-' + c, String(c)))));
+let ted = vic([1]); globalThis.fetch = async (u) => (String(u).endsWith('.pb') ? new Response(ted) : new Response(JSON.stringify({ vehicle_descriptor: { vehicle_type: 'SOR NB 18' } })));
+store.clear(); await ask('?linky=335', { GOLEMIO_API_KEY: 'x' });
+ted = vic([2, 3, 4, 5, 6, 1]); for (const k of store.keys()) if (k.includes('/autobusy?')) store.delete(k);
+j = await (await ask('?linky=335', { GOLEMIO_API_KEY: 'x' })).json(); assert.deepEqual(j.v.map((q) => q[5]), ['k', 'k', 'k', 'k', null, 'k']);
 for (const q of ['', '?linky=', '?linky=a%2Fb', '?linky=' + Array.from({ length: 41 }, (_, i) => i).join(',')]) assert.equal((await ask(q)).status, 400);
 for (const f of [async () => new Response('x', { status: 503 }), async () => { throw new Error('offline'); }, async () => new Response(new Uint8Array([18, 200, 1, 9]))]) {
   store.clear(); globalThis.fetch = f; r = await ask('?linky=339'); assert.equal(r.status, 200); assert.deepEqual(await r.json(), { v: [] }, 'výpadek = prázdný seznam');
