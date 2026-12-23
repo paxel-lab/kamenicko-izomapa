@@ -761,7 +761,7 @@ if len(bld) and UP.get('custom_bld'):                   # ručně doplněné dro
     t0 = bld.iloc[0]; rows = []
     for q in UP['custom_bld']:
         g = Polygon([to_local(lo, la) for la, lo in q['poly']])
-        SAT['b'][q['id']] = {k: q[k] for k in ('h', 'r', 'wc', 'rc') if k in q}
+        SAT['b'][q['id']] = {k: q[k] for k in ('h', 'r', 'wc', 'rc', 'win') if k in q}
         rows.append({**t0.to_dict(), 'id': q['id'], 'class': q.get('cls', 'service'), 'subtype': None, 'names': {'primary': q.get('name')} if q.get('name') else None, 'height': q['h'], 'num_floors': float('nan'), 'roof_shape': q.get('r', 'flat'), 'geom': g, 'geometry': None})
     bld = pd.concat([bld, pd.DataFrame(rows)], ignore_index=True)
 WALLS = [(232, 220, 192), (241, 234, 216), (217, 201, 163), (230, 211, 179), (214, 208, 196), (239, 230, 207),
@@ -884,7 +884,7 @@ def match_doms():
         if cand: DOM_BY_ID[idx[cand[0]].id] = d
 
 
-def dom_pos(p, at, sp, d, w, side=0.0, t=0.5):
+def dom_pos(p, at, sp, d, w, side=0.0, t=0.5, off=0.0):
     """poloha věže / komína na půdorysu: světová strana, průčelí k bodu 'face', střed, podél osy, nebo bod dominanty"""
     c = p.centroid
     if at == 'pt': return d['xy'][0], d['xy'][1], 0.0
@@ -892,7 +892,7 @@ def dom_pos(p, at, sp, d, w, side=0.0, t=0.5):
     e1 = np.subtract(cs[1], cs[0]); e2 = np.subtract(cs[2], cs[1])
     ax = e1 if np.linalg.norm(e1) >= np.linalg.norm(e2) else e2; L = float(np.linalg.norm(ax)); ax = ax / L
     ang = math.atan2(ax[1], ax[0])
-    if at == 'c': return c.x + ax[0] * side, c.y + ax[1] * side, ang
+    if at == 'c': return c.x + ax[0] * side - ax[1] * off, c.y + ax[1] * side + ax[0] * off, ang   # off = posun kolmo na osu
     if at == 'along': return c.x + ax[0] * (t - 0.5) * L, c.y + ax[1] * (t - 0.5) * L, ang
     if at in ('front', 'back'):
         # průčelí = strana opsaného obdélníku natočená k bodu 'face' (náměstí); věže v řadě podél ní, odsazené dovnitř
@@ -945,6 +945,10 @@ def L_obb_ok(p):
     a, b = math.dist(cs[0], cs[1]), math.dist(cs[1], cs[2])
     return max(a, b) < 70
 
+for d in DOMS:                                       # spec "zrus_budovu": poloměr v m – budova z dat pod samostatnou stavbou (only) se nekreslí
+    r_ = d['spec'].get('zrus_budovu')
+    if r_ and d['spec'].get('only'):
+        _pt = Point(*d['xy']); bld = bld[[not g.distance(_pt) < float(r_) for g in bld.geom]].reset_index(drop=True)
 match_doms()
 print('dominant napárováno na budovy', len(DOM_BY_ID))
 bpolys, bh = [], []
@@ -1229,6 +1233,7 @@ for _, r in bld.iterrows():
         rc = hexcol(r.roof_color, rp[int(h01(key + 'r') * 1000) % len(rp)])
         if 'rc' in so and not lm: rc = tuple(so['rc'])
         if 'wc' in so and not lm: wc = tuple(so['wc'])
+        if 'win' in so and not lm: style = so['win']      # styl oken ručně doplněné stavby (custom_bld)
         if dsp:
             if 'wc' in dsp: wc = tuple(dsp['wc'])
             if 'rc' in dsp: rc = tuple(dsp['rc'])
@@ -1248,7 +1253,7 @@ for _, r in bld.iterrows():
                 b.setdefault('blk', []).append([round(p.centroid.x, 2), round(p.centroid.y, 2), round(math.atan2(e1[1], e1[0]), 4),
                                                 round(bl, 2), round(bw, 2), round(gnd + blk['h'], 2), list(blk.get('rc', rc))])
             for tw in (dsp.get('towers', []) if pi == tw_piece else []):
-                x, y, a = dom_pos(pieces[pi], tw['at'], dsp, dom, tw['w'], tw.get('side', 0.0), tw.get('t', 0.5))
+                x, y, a = dom_pos(pieces[pi], tw['at'], dsp, dom, tw['w'], tw.get('side', 0.0), tw.get('t', 0.5), tw.get('off', 0.0))
                 if not own and not AREA.contains(Point(x, y)) and not EXT.contains(Point(x, y)): continue
                 b.setdefault('tw', []).append({'x': round(x, 2), 'y': round(y, 2), 'a': round(a, 4), 'w': tw['w'], 'h': round(gnd + tw['h'], 2),
                     'to': round(gnd + tw.get('to', tw['h']), 2), 'top': tw['top'], 'tc': tw.get('tc', [90, 96, 104]), 'wc': list(tw.get('wc', wc)),

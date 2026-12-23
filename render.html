@@ -651,6 +651,8 @@ function roofDeco(b, X, eave, rc) {
       } else if (t.top === 'pyramid' || t.top === 'cone') {
         ring(R, f, R0 * 1.12, 0, t.h, t.to, t.top === 'cone' ? 10 : (t.round ? 10 : 4), tc, [0, 0, 0, 0], rot);
       } else if (t.top === 'none') {
+        if (t.round) ring(X, f, R0, R0, t.h - 0.4, t.h, 10, wcol.map((q) => q * 0.7), [0, 1, 1, 0], rot);      // plochá střecha věže
+        else pushBox(X, f, -T, T, -T, T, t.h - 0.4, t.h, wcol.map((q) => q * 0.7), [0, 1, 1, 0]);
         for (let k = 0; k < (t.round ? 10 : 8); k += 2) {                 // cimbuří
           const a = k / (t.round ? 10 : 8) * Math.PI * 2;
           pushBox(X, frameAt(t.x + Math.cos(a) * T * 0.85, t.y + Math.sin(a) * T * 0.85, 0, a), -0.5, 0.5, -0.4, 0.4, t.h, t.h + 1.0, wcol, [0, 1, 1, 0]);

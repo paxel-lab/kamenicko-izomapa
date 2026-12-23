@@ -8,7 +8,32 @@
   "nazev": "Zámek Kamenice",
   "typ": "zámek",
   "poi_id": "p57d7hmtqeb4ctah2wsmyzs6x98ga0e1",
-  "zdroj": "pohlednice.app"
+  "zdroj": "pohlednice.app",
+  "spec": {
+   "wc": [
+    228,
+    212,
+    168
+   ],
+   "rc": [
+    160,
+    88,
+    64
+   ],
+   "r": "hipped",
+   "h": 12.0,
+   "rh": 2.6,
+   "towers": [
+    {
+     "at": "c",
+     "side": 15.5,
+     "off": -5.3,
+     "w": 6.5,
+     "h": 25.5,
+     "top": "none"
+    }
+   ]
+  }
  },
  {
   "name": "Kostel s. Františka Serafínského",
@@ -23,14 +48,27 @@
  },
  {
   "name": "Ringhofferova hrobka",
-  "lat": 49.89820322889635,
-  "lon": 14.57202898758,
+  "lat": 49.8982096,
+  "lon": 14.5721686,
   "text": "",
   "slozka": "hrobka-ringhoffera",
   "nazev": "Ringhofferova hrobka",
   "typ": "hrobka",
   "poi_id": "p5700ycmzywemmcjtv9zd1f7xh8gbqcn",
-  "zdroj": "pohlednice.app"
+  "zdroj": "pohlednice.app",
+  "spec": {
+   "only": 1,
+   "zrus_budovu": 4,
+   "lm": "hrobka_ringhoffera",
+   "towers": [
+    {
+     "at": "c",
+     "w": 2,
+     "h": 11,
+     "top": "none"
+    }
+   ]
+  }
  },
  {
   "name": "Kostel Kostelec u Křížků",
@@ -51,7 +89,21 @@
   "slozka": "obecni-urad",
   "nazev": "Obecní úřad a kulturní centrum Kamenice",
   "typ": "obecní úřad",
-  "zdroj": "OSM (návrh)"
+  "zdroj": "OSM (návrh)",
+  "spec": {
+   "wc": [
+    238,
+    234,
+    222
+   ],
+   "rc": [
+    172,
+    172,
+    170
+   ],
+   "r": "flat",
+   "h": 5.0
+  }
  },
  {
   "name": "zámek Olešovice",
@@ -137,7 +189,15 @@
   "nazev": "Dům – vrátnice",
   "typ": "vrátnice",
   "poi_id": "p57afhgsjxbabrfjwfre7jys9h8hhy8h",
-  "zdroj": "pohlednice.app"
+  "zdroj": "pohlednice.app",
+  "spec": {
+   "r": "hipped",
+   "rc": [
+    170,
+    64,
+    48
+   ]
+  }
  },
  {
   "name": "Hostinec Struhařov",
@@ -188,7 +248,23 @@
   "nazev": "Nákupní středisko Nová Hospoda",
   "typ": "nákupní středisko",
   "poi_id": "p5741qra2ew1t7ypf0w5crvebs8gb443",
-  "zdroj": "pohlednice.app"
+  "zdroj": "pohlednice.app",
+  "spec": {
+   "wc": [
+    238,
+    212,
+    118
+   ],
+   "rc": [
+    64,
+    64,
+    70
+   ],
+   "r": "gabled",
+   "h": 4.6,
+   "rh": 6.0,
+   "win": 3
+  }
  },
  {
   "name": "Hostinec Nová Hospoda",
@@ -199,7 +275,35 @@
   "nazev": "Hostinec Nová Hospoda",
   "typ": "hostinec",
   "poi_id": "p5746ttv6re33s4h40hw1nmxah8ga87k",
-  "zdroj": "pohlednice.app"
+  "zdroj": "pohlednice.app",
+  "spec": {
+   "wc": [
+    226,
+    184,
+    110
+   ],
+   "rc": [
+    200,
+    100,
+    66
+   ],
+   "r": "gabled",
+   "h": 4.3,
+   "rh": 5.3,
+   "chimneys": [
+    {
+     "at": "c",
+     "side": -17,
+     "r": 0.55,
+     "h": 11.2,
+     "col": [
+      150,
+      70,
+      50
+     ]
+    }
+   ]
+  }
  },
  {
   "name": "Mlýn (pekárna) Olešovice",
@@ -220,5 +324,30 @@
   "slozka": "hostinec-hvezda",
   "poi_id": "p579aqbcr1ehy00w45jq8v3wr18gbb9e",
   "zdroj": "pohlednice.app"
+ },
+ {
+  "name": "Nákupní středisko Kamenice",
+  "lat": 49.9039813,
+  "lon": 14.5859288,
+  "text": "",
+  "slozka": "nákupni-stredisko-Kamenice",
+  "nazev": "Nákupní středisko Kamenice",
+  "typ": "nákupní středisko",
+  "zdroj": "OSM (Ringhofferovo náměstí 550)",
+  "spec": {
+   "wc": [
+    205,
+    208,
+    210
+   ],
+   "rc": [
+    54,
+    82,
+    60
+   ],
+   "r": "hipped",
+   "h": 4.8,
+   "rh": 6.0
+  }
  }
 ]
