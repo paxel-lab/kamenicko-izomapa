@@ -26,6 +26,12 @@ Tento repozitář je fork s nastavením obce Kamenice (`mesto.json`, `assets/`),
   Dosud neověřeno: `cf-cache-status` (MISS, pak HIT) a vložení do iframe, dokud je izomapa za Access
   (ověří se v I5c). Hlavičky všech souborů na R2 jsou sjednocené (`./nahrat.sh -f` znovu nahraje vše,
   použít po změně pravidel hlaviček).
+- **Aktualizace 23. 12. 2026:** převzatý upstream `5eec31a`. Výšky a tvary střech jsou znovu změřené z povrchu ČÚZK DMP OK (2025)
+  a terénu DMR 5G: budov bez měření ubylo z 1 317 na 290, stromy jsou z ortofota (6/2025). Automatická kontrola
+  `nastroje/kontrola_kamenice.py` porovnává nakreslené budovy s ČÚZK a RÚIAN (CC BY 4.0) a jisté opravy zapisuje do
+  `assets/auto_upresneni.json`; `upresneni.json` a dominanty mají vždy přednost, hlídá to `nastroje/rucni_stavby.py`.
+  Postup: `dmp_fetch.py`, `nastroje/dmpok_tfw.py`, `dmp_vysky.py`, `nastroje/tvary_strech.py`, `nastroje/stromy_orto.py`,
+  `nastroje/kontrola_kamenice.py --oprav`, `sh nastroje/stavba_kamenice.sh 1`, `nastroje/prehled_zmen.py`, `./nahrat.sh`.
 
 ---
 
