@@ -1,16 +1,17 @@
-# Izomapa Kamenice – ploché střechy a dvě opravy (zadání pro Claude Code)
+# Izomapa Kamenice – balík úprav: ploché střechy, stromy a modely staveb (zadání pro Claude Code)
 
 Stav k 23. 12. 2026. Navazuje na aktualizaci sloučenou v PR #7. Běží lokálně na Pavlově notebooku ve složce
 `Mapovna.app/izomapa-v2`. Soubor je dočasný, před otevřením PR ho z větve smaž.
 
 ## Jak pracovat
 
-- Pracuj v kuse bez průběžných otázek. Pavel potvrzuje **jen jednou na konci**: zveřejnění mapy a sloučení PR.
+- Pracuj v kuse bez průběžných otázek. Pavel potvrzuje jen **modely staveb** (P4, najednou) a na konci **zveřejnění a sloučení** (P5).
 - Dřív se zeptej jen tehdy, když chybí přihlášení, nejde zachovat ruční úprava, nebo krok třikrát selhal.
 - Začni kontrolou `git status`. Necommitnuté změny zachovej a zapiš. Pak `git fetch origin` a přepni na větev
   `claude/izomapa-ploche-strechy`.
 - Složky `izomapa` a `izomapa-i5a` jen číst. Ruční úpravy (`dominanty.json`, `upresneni.json`, `custom_models.js`) se nesmí změnit.
 - Data znovu nestahuj, vše potřebné je v `build/` a `data*/`. Do gitu žádná data, fotky ani klíče.
+- Průběh zapisuj do `build/balik_stav.json`, po přerušení pokračuj od posledního hotového kroku.
 
 ## P1 – Dvě stavby, které Pavel posoudil
 
@@ -52,17 +53,55 @@ panely, medián povrchu 4,6 m, p90 5,4 m. Mapa kreslí sedlovou.
 5. Stejně projdi opačný směr: budovy kreslené ploché, kde oba zdroje říkají šikmá.
 6. Testy: plochá v jedné výšce, plochá ve dvou výškách s panely, sedlová, dům pod stromem, ručně upravená budova.
 
-## P3 – Render a jediné schválení
+## P3 – Výšky stromů podle roku 2025
 
-1. `./postav.sh render` (kreslí jen změněné čtverce), `python nastroje/plakat.py`, znovu celou kontrolu.
-2. **Brána:** Jílovská 1811 je plochá, obě stavby z P1 odpovídají popisu, ručně upravené stavby beze změny, žádná nová jistá neshoda
-   výšky, testy projdou.
-3. Obnov `build/prehled/index.html`: obě stavby z P1, Jílovská 1811, 20 nejviditelnějších změněných střech (stará | nová | ortofoto),
-   počty oprav a naměřená přesnost, nejvýš 5 sporných.
-4. Před nahráním odlož kopii dnešního `site/` do `build/zaloha_site/`, ať jde mapa vrátit.
-5. Smaž toto zadání, doplň README, otevři PR do `main` forku a zeptej se jednou: „Zveřejnit a sloučit?“
+**Příčina:** `nastroje/stromy_orto.py` bere polohu stromů ze snímku 2025, ale výšku z laseru DMP 1G (Kamenice 2010). Kde se mezitím
+staré stromy nahradily mladými, je v mapě strom víc než dvakrát vyšší. Doložené v aleji u Jílovské 1097: v mapě 15–19 m,
+povrch 2025 minus terén asi 7–9 m.
+
+1. Vlastní skript `nastroje/stromy_vysky.py` (sdílený nástroj neměň): každému stromu v `assets/stromy_orto.json` dej výšku z DMP OK −
+   DMR 5G − posun listu v koruně (vysoký percentil, pixely budov vynech). Kde DMP OK chybí, výška zůstane.
+2. Strom vidět na snímku, ale s povrchem pod 2 m, nech jako malý (2–3 m). Les neměň, stromy nepřidávej ani neubírej.
+3. Šířka koruny ať odpovídá snímku. Do přehledu dej počet změněných stromů, medián před a po a výřez aleje.
+4. Zařaď skript do `nastroje/stavba_kamenice.sh` hned po `stromy_orto.py`, ať se změna při další stavbě neztratí. Test.
+
+## P4 – Vlastní modely staveb
+
+**Seznam dělá Pavel složkami:** každá složka v `fotky/`, která obsahuje aspoň jednu fotku a stavba ještě nemá model ani `spec`,
+je stavba k vymodelování. Adresu a přání čti z `poznamka.txt` ve složce, jinak z názvu složky. Prázdné složky přeskoč.
+Zámek, hrobku, obecní úřad a střediska znovu nemodeluj, pokud to v `poznamka.txt` výslovně nestojí.
+
+1. Postup podle `pamatky/README.md` a `pamatky/ZADANI_MODELARE.md`. Fotky jsou Pavlovy vlastní, další z internetu nehledej.
+   Nejdůležitější je jižní a západní strana, mapa se dívá od jihozápadu. Co na fotkách není vidět, nevymýšlej a napiš to do přehledu.
+2. Rozlišení mapy je základní (0,2 m/px): důležitá je silueta, střecha, barvy a rytmus oken, ne detaily pod 30 cm.
+3. **Skautská klubovna, Jílovská 1097** (`ruian-119055988`, 49.898681, 14.580174, zhruba 12,6 × 6 m, 72 m²):
+   - Z ortofota: střed s šedou plechovou sedlovou střechou (hřeben východ–západ, asi 4,8 m), na severní straně tři střešní okna a komínek,
+     na východě i západě nižší bílé přístavky, podél jihu nižší pás střechy. Rozhodují fotky.
+   - V kartě název „Skautská klubovna“, typ „klubovna“ (`dominanty.json`).
+   - Poblíž severně stojí malý dřevěný přístřešek se žlutou střechou: přidej jen tehdy, když je na fotkách.
+   - **Výhled:** po opravě výšek (P3) zůstane před klubovnou v pohledu mapy skupina opravdu velkých stromů (kolem 22 m, asi 10–25 m
+     jihozápadně) a dva menší těsně u jižní zdi. Skryj jen ty, které klubovnu zakrývají, stejným způsobem jako u hrobky
+     (`assets/custom_prep.py`, `HOOK == 'cemetery'`). Mladá alej na východ, stromy u silnice a za klubovnou **zůstanou**.
+     Udělej z kódu hrobky společnou funkci pro víc staveb a do přehledu napiš, kolik stromů je skrytých.
+4. Snímky před a po a dashboard `npm run pamatky`. **Schvaluje jen Pavel.** Do mapy jdou jen schválené modely.
+5. Schválené `pamatky/<slug>.js` a `.json` commitni (uprav `.gitignore`), fotky a podklady nikdy.
+
+## P5 – Render a zveřejnění celého balíku najednou
+
+Render se dělá **až na konci pro všechno společně**. Zkušební výřezy a náhledy průběžně v pořádku, nic nenahrávej.
+
+1. P1, P2 a P3 dokonči bez čekání. U P4 připrav modely a **jednou** Pavla požádej, ať je v dashboardu schválí nebo vrátí s komentářem.
+   Ptej se až tehdy, když jsou hotové všechny. Nabídni mu, že může přidat další složky s fotkami.
+2. Teprve až Pavel napíše, že je balík úplný: `pamatky/render_mapa.sh` a `./postav.sh render` (jen změněné čtverce),
+   `python nastroje/plakat.py`, znovu celá kontrola.
+3. **Brána:** Jílovská 1811 je plochá, stavby z P1 odpovídají popisu, klubovna je v mapě vidět, dříve ručně upravené stavby jsou
+   beze změny, žádná nová jistá neshoda výšky, testy projdou.
+4. Obnov `build/prehled/index.html`: stavby z P1, Jílovská 1811, 20 nejviditelnějších změněných střech, alej před a po, všechny nové
+   modely, počty oprav a naměřená přesnost, nejvýš 5 sporných.
+5. Před nahráním odlož kopii dnešního `site/` do `build/zaloha_site/`, ať jde mapa vrátit.
+6. Smaž toto zadání, doplň README, otevři PR do `main` forku a zeptej se jednou: „Zveřejnit a sloučit?“
    Po „ano“ `./nahrat.sh`, ověření živé mapy a sloučení. Když ověření selže, vrať zálohu a PR neslučuj.
 
 ## Mimo rozsah
 
-Kreslení solárních panelů, změny stromů, detailní rozlišení, nové modely památek, nové stažení dat.
+Kreslení solárních panelů, detailní rozlišení, nové stažení dat, modely staveb bez Pavlových fotek.
