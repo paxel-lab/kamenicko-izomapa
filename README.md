@@ -33,6 +33,8 @@ Tento repozitář je fork s nastavením obce Kamenice (`mesto.json`, `assets/`),
   Postup: `dmp_fetch.py`, `nastroje/dmpok_tfw.py`, `dmp_vysky.py`, `nastroje/tvary_strech.py`, `nastroje/stromy_orto.py`,
   `nastroje/kontrola_kamenice.py --oprav`, `sh nastroje/stavba_kamenice.sh 1`, `nastroje/prehled_zmen.py`, `./nahrat.sh`.
 
+**Jízdní řády:** `python nastroje/obnov_jizdni_rady.py` stáhne řády PID (platí 14 dní), zkontroluje je a nahraje jen `mhd.json`; `--bez-nahrani` je zkouška. Na Pavlově počítači ho spouští naplánovaná úloha Windows „Izomapa Kamenice - jizdni rady“ jednou za 14 dní. Druh autobusu (kloubový, standardní) dává `api/autobusy` ve Workeru `letadla/`, volba `"autobusy_zive"` v `mesto.json`.
+
 ---
 
 # izomapa
