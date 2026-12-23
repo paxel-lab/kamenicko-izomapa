@@ -37,13 +37,35 @@ if HOOK == 'props':
             print('dominanta', d['name'], '-> karta:', bis_[0]['name'], '/', bis_[0]['cls'], f'({len(bis_)}x)')
 
 if HOOK == 'cemetery':
-    # výhled na Ringhofferovu hrobku: stromy, které by ji v pohledu mapy zakryly (stojí před ní a korunou na ni dosáhnou), a stromy
-    # těsně u ní se jen skryjí (druh 2). Stromy za ní a po stranách zůstávají.
-    _hx, _hy = (float(v) for v in to_local(14.5721686, 49.8982096)); _hz = float(ground(np.array([_hx]), np.array([_hy]))[0])
-    _hv = geo.view(_hx, _hy, _hz); _skryto = 0
-    for _k, _t in enumerate(trees):
-        _d = math.hypot(_t[0] - _hx, _t[1] - _hy)
-        if _d > 80 or _t[5] == 2: continue
-        _a, _b = geo.view(_t[0], _t[1], _t[2]), geo.view(_t[0], _t[1], _t[2] + _t[3])       # pata a vršek stromu na obrazovce
-        if _d < 9 or (abs(_a[0] - _hv[0]) < 13 and _a[1] < _hv[1] and _b[1] > _hv[1] - 4): trees[_k] = _t[:5] + [2] + _t[6:]; _skryto += 1
-    if _skryto: print('stromů skrytých před hrobkou', _skryto)
+    # Výhled na stavby: vyjmenované stromy, které stavbu v pohledu mapy zakrývají, se jen skryjí (druh 2, pořadí ostatních se nemění).
+    def _skryj(ks):
+        for k_ in ks: trees[k_] = trees[k_][:5] + [2] + trees[k_][6:]
+        return len(ks)
+
+    def _pred_stavbou(x, y, okoli=9, sirka=13, dosah=80):
+        """stromy těsně u stavby a ty, které stojí před ní a korunou na ni na obrazovce dosáhnou; za ní a po stranách zůstávají"""
+        hv = geo.view(x, y, float(ground(np.array([x]), np.array([y]))[0])); out = []
+        for k_, t_ in enumerate(trees):
+            d_ = math.hypot(t_[0] - x, t_[1] - y)
+            if d_ > dosah or t_[5] == 2: continue
+            a_, b_ = geo.view(t_[0], t_[1], t_[2]), geo.view(t_[0], t_[1], t_[2] + t_[3])       # pata a vršek stromu na obrazovce
+            if d_ < okoli or (abs(a_[0] - hv[0]) < sirka and a_[1] < hv[1] and b_[1] > hv[1] - 4): out.append(k_)
+        return out
+
+    def _na_mistech(x, y, mista, tol=1.0):
+        """stromy na daných místech (metry od bodu x, y na východ a sever), každé místo nejbližší strom do tol"""
+        out = set()
+        for dx_, dy_ in mista:
+            d_, k_ = min(((math.hypot(t_[0] - x - dx_, t_[1] - y - dy_), k_) for k_, t_ in enumerate(trees)), default=(99, 0))
+            if d_ <= tol and trees[k_][5] != 2: out.add(k_)
+        return sorted(out)
+
+    _VYHLEDY = [   # stavba, bod v místních metrech čtverce, místa stromů (None = všechny před stavbou)
+        ('Ringhofferova hrobka', to_local(14.5721686, 49.8982096), None),
+        ('Skautská klubovna', to_local(14.580174, 49.898681), [(-7.0, -5.5), (-2.6, -5.5), (3.2, -5.5), (-16.0, -5.8), (-10.8, -12.4), (-16.0, -14.6), (-18.8, -19.1), (-10.2, -19.6)]),
+        ('Opičárna', (264.53 - CX, 849.27 - CY), [(-15.0, -6.9), (-15.0, -14.9), (-23.4, -34.2), (-29.6, -28.4), (-23.2, -29.8), (-22.3, -31.1), (-34.2, -25.9), (-28.2, -23.0),
+                                                  (-20.7, -22.6), (-32.6, -17.8), (-30.7, -17.9), (-20.8, -16.5), (-23.5, -12.9), (-19.5, -3.9), (-14.9, -1.9)]),
+    ]
+    for _n, _b, _m in _VYHLEDY:
+        _x, _y = (float(v) for v in _b); _p = _skryj(_pred_stavbou(_x, _y) if _m is None else _na_mistech(_x, _y, _m))
+        if _p: print('výhled:', _n, '- skrytých stromů', _p, *([f'z {len(_m)}'] if _m else []))

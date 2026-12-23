@@ -18,10 +18,10 @@
   // >>> výběr kresby stromu (stejný blok je v render.html a web/js/82-stromy-u-cest.js, hlídá to tests/test-stromy.mjs)
   // váhy druhů (javor, bříza, dub, buk, ovocný | borovice, smrk) podle prostředí ze 7. pole stromu (prep.py): les, ulice, zahrada, neznámé
   const STROM_MIX = [[2, 2, 2.5, 4, 0, 3, 7], [6, 1, 1, 1, 1, 2, 8], [2.5, 1.5, 1, 1, 4, 2, 8], [3, 2, 2, 3, 1.5, 3, 7]];
-  function stromKresba(A, t, wx, wy) {                          // [slot atlasu, měřítko, druh]; wx, wy světové souřadnice
+  function stromKresba(A, t, wx, wy) {                          // [slot atlasu, měřítko, druh, šířka koruny ×]; wx, wy světové souřadnice
     const nah = (a, b, s) => { let k = Math.imul(a, 73856093) ^ Math.imul(b, 19349663) ^ Math.imul(s, 83492791); k = Math.imul(k ^ k >>> 15, 0x2c1b3c6d); k = Math.imul(k ^ k >>> 12, 0x297a2d39); return ((k ^ k >>> 15) >>> 0) / 4294967296; };
     const X = Math.round(wx * 100), Y = Math.round(wy * 100), h = t[3], e = t[6] ?? 3, jehl = t[4] ? 1 : 0;
-    let d = t[5] === 1 ? 8 : t[5] === 3 ? 7 : t[4] === 2 ? 5 : t[4] === 3 ? 6 : -1;   // křoví a sloupovité podle kind, jehličnan 2 = borovice, 3 = smrk
+    let d = t[5] === 1 ? 8 : t[5] === 3 ? 7 : t[4] === 2 ? 5 : t[4] === 3 ? 6 : !jehl && h < 3.5 ? 4 : -1;   // křoví a sloupovité podle kind, jehličnan 2 = borovice, 3 = smrk, listnatý stromek do 3,5 m jako malý ovocný
     if (d < 0) {
       // druhy rostou ve skupinách: váhu každého druhu násobí plynulý šum po 64 m (v zahradách ne, tam je každý strom jiný)
       const ix = Math.floor(X / 6400), iy = Math.floor(Y / 6400), fx = X / 6400 - ix, fy = Y / 6400 - iy, i0 = jehl ? 5 : 0, i1 = jehl ? 7 : 5, w = [];
@@ -35,7 +35,8 @@
     }
     const D = A.druhy[d]; let si = 0;
     while (si < D.H.length - 1 && h > (D.H[si] + D.H[si + 1]) / 2) si++;
-    return [D.s[si][Math.floor(nah(X, Y, 1) * D.s[si].length)], Math.max(0.75, Math.min(1.3, h / D.H[si])), d];
+    const s = Math.max(0.2, Math.min(1.3, h / D.H[si])), r = t[7] && D.r ? Math.max(0.6, Math.min(1.6, t[7] / (D.r * D.H[si] * s))) : 1;   // 8. pole: poloměr koruny ze snímku (m)
+    return [D.s[si][Math.floor(nah(X, Y, 1) * D.s[si].length)], s, d, r];
   }
   // <<<
   // mostovky jako překážka: auto pod mostem nebo za ním se schová (deska ~1,2 m pod povrchem, zábradlí ~1,1 m nad ním)
@@ -95,11 +96,11 @@
     }
     return ob[slot];
   }
-  // je v bodě obrázku (ix, iy) neprůhledný pixel přesné kresby stromu q = [2, slot, L, T, k]? (kmen i koruna; chodec za ním zmizí)
+  // je v bodě obrázku (ix, iy) neprůhledný pixel přesné kresby stromu q = [2, slot, L, T, k, kx]? (kmen i koruna; chodec za ním zmizí)
   function stromPixel(q, ix, iy) {
     const A = STROMY[state.season]; if (!A || !A.ok) return false;
     alfa(A);
-    const [, slot, L, T, k] = q, u = Math.floor((ix - L) / k), v = Math.floor((iy - T) / k);
+    const [, slot, L, T, k, kx] = q, u = Math.floor((ix - L) / kx), v = Math.floor((iy - T) / k);
     if (u < 0 || v < 0 || u >= A.CW || v >= A.CH || !A.alfa.width) return false;
     const px = (slot % 16) * A.CW + u, py = Math.floor(slot / 16) * A.CH + v;
     return A.alfa.data[(py * A.alfa.width + px) * 4 + 3] > 100;
@@ -113,12 +114,12 @@
       const [tx, ty, tz, h, con] = t;
       if (!cells && depth(tx, ty, tz) >= dv - 0.3) continue;                               // strom je za vozidlem
       if (A) {                                                                    // přesná kresba stromu
-        const [slot, s] = stromKresba(A, t, t[0], t[1]), k = k0 * s, b = toImg(tx, ty, tz);
-        const L = b[0] - A.CW / 2 * k, T = b[1] - (A.CH - 3) * k;
-        if (L > bb[2] || L + A.CW * k < bb[0] || T > bb[3] || T + A.CH * k < bb[1]) continue;
+        const [slot, s, , w] = stromKresba(A, t, t[0], t[1]), k = k0 * s, kx = k * w, b = toImg(tx, ty, tz);
+        const L = b[0] - A.CW / 2 * kx, T = b[1] - (A.CH - 3) * k;
+        if (L > bb[2] || L + A.CW * kx < bb[0] || T > bb[3] || T + A.CH * k < bb[1]) continue;
         const o = obrys(A, slot);
-        if (!o || L + o[0] * k > bb[2] + m || L + (o[2] + 1) * k < bb[0] - m || T + o[1] * k > bb[3] + m || T + (o[3] + 1) * k < bb[1] - m) continue;
-        out.push([2, slot, L, T, k]); continue;
+        if (!o || L + o[0] * kx > bb[2] + m || L + (o[2] + 1) * kx < bb[0] - m || T + o[1] * k > bb[3] + m || T + (o[3] + 1) * k < bb[1] - m) continue;
+        out.push([2, slot, L, T, k, kx]); continue;
       }
       if (con) {                                                                  // kresby se ještě načítají: odhad tvaru
         const a = toImg(tx, ty, tz + h), b = toImg(tx, ty, tz + h * 0.12), r = h * 0.2 / cam.mpp;
@@ -148,8 +149,8 @@
     occX.globalCompositeOperation = 'destination-out';
     const A = STROMY[state.season], P = (p) => [ox + p[0] * sx - X0, oy + p[1] * sx - Y0];
     for (const q of sh) if (q[0] === 2) {                                         // pixely kresby stromu vyříznou auto
-      const [, slot, L, T, k] = q, cw = A.CW, chh = A.CH;
-      occX.drawImage(A.im, (slot % 16) * cw, Math.floor(slot / 16) * chh, cw, chh, ox + L * sx - X0, oy + T * sx - Y0, cw * k * sx, chh * k * sx);
+      const [, slot, L, T, k, kx] = q, cw = A.CW, chh = A.CH;
+      occX.drawImage(A.im, (slot % 16) * cw, Math.floor(slot / 16) * chh, cw, chh, ox + L * sx - X0, oy + T * sx - Y0, cw * kx * sx, chh * k * sx);
     }
     occX.fillStyle = '#000';
     for (const q of sh) {

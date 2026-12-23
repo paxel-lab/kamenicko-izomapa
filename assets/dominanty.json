@@ -349,5 +349,15 @@
    "h": 4.8,
    "rh": 6.0
   }
+ },
+ {
+  "name": "Skautská klubovna",
+  "lat": 49.898681,
+  "lon": 14.580174,
+  "text": "",
+  "slozka": "skautska-klubovna",
+  "nazev": "Skautská klubovna",
+  "typ": "klubovna",
+  "zdroj": "vlastní fotky"
  }
 ]
