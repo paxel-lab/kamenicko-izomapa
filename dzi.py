@@ -14,6 +14,8 @@ FMT = 'webp'        # bezztrátové WebP (o ~14 % menší než paletové PNG); '
 WORKERS = int(os.environ.get('IZO_DZI_VLAKNA', min(8, os.cpu_count() or 4)))   # souběžné kódování dlaždic
 
 
+VARIANTY = ('autumn', 'winter', 'spring', 'summer', 'lights', 'xmas_winter', 'xmas_autumn')
+
 def save(im, path):
     if FMT == 'webp': im.convert('RGBA' if im.mode in ('P', 'RGBA', 'LA') else 'RGB').save(path[:-4] + '.webp', 'WEBP', lossless=True, quality=50, method=4, exact=False)   # u bezztrátového WebP je quality jen úsilí komprese: pixely stejné, poloviční čas, soubory o ~1 % větší
     else: im.save(path, optimize=True)
@@ -25,12 +27,16 @@ def build(variant, chunk=None):
     info = json.load(open(f'{src}/info.json'))
     # render.mjs si na začátku odloží značku a po poslední dlaždici ji smaže: když zůstala, render spadl uprostřed
     if os.path.exists(f'{src}/rozpracovano'): sys.exit(f'{src}: render neskončil (zůstala značka „rozpracovano“), dlaždice by byly směs starých a nových. Spusť render znovu.')
+    from geo import MPP           # všechny čtverce mapy musí mít stejné rozlišení (prohlížeč je skládá vedle sebe)
+    if abs(info['mpp'] - MPP) > 1e-9: sys.exit(f'{src}: dlaždice jsou v {info["mpp"]} m/px, ale mesto.json chce {MPP} m/px („rozliseni“). Po změně rozlišení přerenderuj celou mapu: ./postav.sh render')
     T = info['tile']
     alpha = True        # všechny čtverce jsou průhledné vrstvy (skládají se podle hloubky, žádný není podklad)
     img = Image.new('RGBA' if alpha else 'RGB', (info['width'], info['height']), (0, 0, 0, 0) if alpha else (0, 0, 0))
     for j in range(info['rows']):
         for i in range(info['cols']):
-            t = Image.open(f'{src}/{i}_{j}.png')
+            f = f'{src}/{i}_{j}.png'
+            if not os.path.exists(f) and variant.startswith('xmas'): continue     # vrstva xmas: prázdné dlaždice se nerenderují
+            t = Image.open(f)
             img.paste(t.convert('RGBA' if alpha else 'RGB'), (i * T, j * T))
     if alpha: return build_alpha(variant, chunk, img, info)
     # jednotná paleta pro celou mapu; paleta se hledá na zmenšenině, pak se aplikuje na celek
@@ -150,13 +156,13 @@ if __name__ == '__main__':
     built = {v: build(v, chunk) if chunk else build(v) for v in variants}
     # souběžný render (render_par.sh): tiles.json se načte a zapíše až pod zámkem, ať si čtverce nepřepíšou záznamy.
     # Zámek je soubor vytvořený s O_EXCL (funguje i na Windows); po pádu jiného běhu se starý zámek po 2 minutách smaže.
-    os.makedirs('build', exist_ok=True); lock = 'build/tiles_json.lock'; t0 = time.time()
+    os.makedirs('build', exist_ok=True); lock = 'build/tiles_json.lock'
     while True:
         try: fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY); break
         except FileExistsError:
-            if time.time() - t0 > 120:
-                try: os.remove(lock)
-                except FileNotFoundError: pass
+            try:   # stáří podle souboru zámku, ne podle začátku čekání (jinak by se mazal i zámek, který mezitím vzal jiný běh)
+                if time.time() - os.path.getmtime(lock) > 120: os.remove(lock)
+            except FileNotFoundError: pass
             time.sleep(0.2)
     try:
         out = json.load(open(path)) if os.path.exists(path) else {}
@@ -168,7 +174,15 @@ if __name__ == '__main__':
             info = json.load(open('build/tiles_autumn/info.json'))
             out['base'] = {'x0': info['x0'], 'y1': info['y1'], 'mpp': info['mpp'], 'status': CHUNKS[(0, 0)]}
             out.update(built)
-        out['ver'] = time.strftime('%Y%m%d%H%M')              # verze dlaždic pro cache prohlížeče: mění se jen tady, když vzniknou nové dlaždice
+        # verze dlaždic pro cache prohlížeče: mění se jen tady, když vzniknou nové dlaždice. Každý čtverec a období má svou (d['ver']):
+        # po dílčím renderu si lidé stáhnou znovu jen změněný čtverec. Společná out['ver'] je pro náhled celé mapy a jízdní řády;
+        # vrstvy, které vlastní verzi ještě nemají, dostanou dosavadní společnou, aby jim nová společná verze nezahodila cache.
+        ver, stara = time.strftime('%Y%m%d%H%M'), out.get('ver')
+        for d in built.values(): d['ver'] = ver
+        if stara:
+            for d in [out.get(v) for v in VARIANTY] + [c.get(v) for c in out.get('chunks', {}).values() for v in VARIANTY]:
+                if isinstance(d, dict) and 'Image' in d: d.setdefault('ver', stara)
+        out['ver'] = ver
         json.dump(out, open(path + '.tmp', 'w')); os.replace(path + '.tmp', path)
     finally:
         os.close(fd); os.remove(lock)

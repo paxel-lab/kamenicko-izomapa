@@ -7,7 +7,11 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.split('=')));
-const mpp = args.mpp || '0.4', tile = args.tile || '1024';
+// rozlišení dlaždic: mpp=… nebo podle "rozliseni" v mesto.json (stejná tabulka jako geo.ROZLISENI)
+const MESTO = JSON.parse(fs.readFileSync(path.join(ROOT, process.env.IZO_MESTO || 'mesto.json'), 'utf8'));
+const ROZLISENI = { zakladni: '0.2', detailni: '0.1' };
+const mpp = args.mpp || ROZLISENI[MESTO.rozliseni || 'zakladni'], tile = args.tile || '1024';
+if (!mpp) { console.error(`mesto.json: "rozliseni" má být "zakladni" nebo "detailni", ne "${MESTO.rozliseni}"`); process.exit(1); }
 const outDir = path.join(ROOT, args.out || 'build/tiles');
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -25,8 +29,13 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' });
     res.end(data);
   });
-}).listen(0, '127.0.0.1');   // jen z tohoto počítače, ne z celé sítě
-await new Promise((r) => server.once('listening', r));
+});
+// jen z tohoto počítače, ne z celé sítě; Chromium odmítá „nebezpečné“ porty (ERR_UNSAFE_PORT, např. 5060, 6000, 6665–6669), proto náhodný port s opakováním
+for (let pokus = 0; ; pokus++) {
+  const p = 20000 + Math.floor(Math.random() * 30000);
+  try { await new Promise((ok, ko) => { server.once('error', ko); server.listen(p, '127.0.0.1', ok); }); server.removeAllListeners('error'); break; }
+  catch (e) { if (pokus > 50) throw e; }
+}
 const port = server.address().port;
 
 // Mac: Metal, Windows: Direct3D 11, Linux: HW GPU přes EGL (pokud je v /dev/dri a WebGL není jen SW rasterizer), jinak SwiftShader
@@ -77,7 +86,7 @@ if (args.stromy) {                             // jen kresby stromů pro prohlí
 const MARK = path.join(outDir, 'rozpracovano');             // značka nedokončeného renderu (dzi.py podle ní odmítne směs starých a nových dlaždic)
 fs.writeFileSync(MARK, '');
 const only = args.only ? args.only.split(',').map(Number) : null;
-const list = args.tiles ? new Set(args.tiles.split(';')) : null;
+const list = args.tiles ? new Set(args.tiles.split(';')) : info.need ? new Set(info.need) : null;   // vrstva xmas: jen dlaždice s obsahem
 for (let j = 0; j < info.rows; j++) for (let i = 0; i < info.cols; i++) {
   if (only && (only[0] !== i || only[1] !== j)) continue;
   if (list && !list.has(`${i}_${j}`)) continue;

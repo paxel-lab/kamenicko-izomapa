@@ -35,3 +35,15 @@ if HOOK == 'props':
                 if d.get('nazev'): bi_['name'] = d['nazev']
                 if d.get('typ'): bi_['cls'] = d['typ']
             print('dominanta', d['name'], '-> karta:', bis_[0]['name'], '/', bis_[0]['cls'], f'({len(bis_)}x)')
+
+if HOOK == 'cemetery':
+    # výhled na Ringhofferovu hrobku: stromy, které by ji v pohledu mapy zakryly (stojí před ní a korunou na ni dosáhnou), a stromy
+    # těsně u ní se jen skryjí (druh 2). Stromy za ní a po stranách zůstávají.
+    _hx, _hy = (float(v) for v in to_local(14.5721686, 49.8982096)); _hz = float(ground(np.array([_hx]), np.array([_hy]))[0])
+    _hv = geo.view(_hx, _hy, _hz); _skryto = 0
+    for _k, _t in enumerate(trees):
+        _d = math.hypot(_t[0] - _hx, _t[1] - _hy)
+        if _d > 80 or _t[5] == 2: continue
+        _a, _b = geo.view(_t[0], _t[1], _t[2]), geo.view(_t[0], _t[1], _t[2] + _t[3])       # pata a vršek stromu na obrazovce
+        if _d < 9 or (abs(_a[0] - _hv[0]) < 13 and _a[1] < _hv[1] and _b[1] > _hv[1] - 4): trees[_k] = _t[:5] + [2] + _t[6:]; _skryto += 1
+    if _skryto: print('stromů skrytých před hrobkou', _skryto)
