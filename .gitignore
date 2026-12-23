@@ -61,6 +61,12 @@ assets/hrebeny.json
 !/pamatky/zamek-kamenice.json
 !/pamatky/zamek-stirin.js
 !/pamatky/zamek-stirin.json
+!/pamatky/zamek-olesovice.js
+!/pamatky/zamek-olesovice.json
+!/pamatky/mlyn-pekarna-olesovice.js
+!/pamatky/mlyn-pekarna-olesovice.json
+!/pamatky/rozhledna-vlkova.js
+!/pamatky/rozhledna-vlkova.json
 !/pamatky/seznam.json
 
 # konfigurace tvého města (python novy_mesto.py); ukázka je v priklady/mesto.json
