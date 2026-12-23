@@ -1,4 +1,4 @@
-import json, os, subprocess, sys, tempfile, unittest
+import json, os, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -8,7 +8,7 @@ class LetadlaTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             d = Path(td)
             (d / 'web').mkdir(); (d / 'site').mkdir(); (d / 'assets').mkdir()
-            (d / 'web/app.html').write_text((ROOT / 'web/app.html').read_text(encoding='utf-8'), encoding='utf-8')
+            shutil.copytree(ROOT / 'web', d / 'web', dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__'))   # šablona + css + js
             m = json.loads((ROOT / 'priklady/mesto.json').read_text(encoding='utf-8'))
             m['letadla'] = True
             (d / 'mesto.json').write_text(json.dumps(m, ensure_ascii=False), encoding='utf-8')
@@ -22,7 +22,7 @@ class LetadlaTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             d = Path(td)
             (d / 'web').mkdir(); (d / 'site').mkdir(); (d / 'assets').mkdir()
-            (d / 'web/app.html').write_text((ROOT / 'web/app.html').read_text(encoding='utf-8'), encoding='utf-8')
+            shutil.copytree(ROOT / 'web', d / 'web', dirs_exist_ok=True, ignore=shutil.ignore_patterns('__pycache__'))   # šablona + css + js
             m = json.loads((ROOT / 'priklady/mesto.json').read_text(encoding='utf-8'))
             m['letadla'] = False
             (d / 'mesto.json').write_text(json.dumps(m, ensure_ascii=False), encoding='utf-8')
@@ -31,6 +31,21 @@ class LetadlaTest(unittest.TestCase):
             html = (d / 'site/index.html').read_text(encoding='utf-8')
             self.assertIn('if (false) {', html)
             self.assertNotIn('letadla ©', html)
+
+    def test_databaze_typu_letadel(self):
+        js = (ROOT / 'web/js/87-letadla-typy.js').read_text(encoding='utf-8')
+        kat = {}
+        for radek in js.splitlines():
+            r = radek.strip()
+            if r.endswith('",') and ': "' in r:
+                k, seznam = r.rstrip(',').split(': ', 1)
+                for it in json.loads(seznam).split(','):
+                    kat[it.split(':', 1)[0]] = k
+        self.assertEqual(kat.get('G2CA'), 'heli')       # vrtulník Guimbal Cabri
+        self.assertEqual(kat.get('B738'), 'jet')
+        self.assertEqual(kat.get('C172'), 'light')
+        self.assertEqual(kat.get('AT72'), 'turbo')
+        self.assertGreater(len(kat), 2000)
 
 if __name__ == '__main__':
     unittest.main()

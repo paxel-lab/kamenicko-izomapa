@@ -16,9 +16,30 @@ assets/dmp_vysky.json
 assets/strechy_orto.json
 assets/hrebeny.json
 
+# vlastní modely památek tvého města a jejich výběr (sdílené jsou jen nástroje, stavebnice a návody v pamatky/)
+/pamatky/*.json
+/pamatky/*.js
+/pamatky/*.tmp
+!/pamatky/_kit.js
+!/pamatky/_ukazka.js
+!/pamatky/_drobne.js
+
+# konfigurace tvého města (python novy_mesto.py); ukázka je v priklady/mesto.json
 # Kamenice: mesto.json, obce/ a vlastní úpravy města se commitují; mista.json (Pavlovy texty) ne
 /mista.json
 
+# vlastní úpravy konkrétního města (ukázky jsou v priklady/)
+assets/doplnky.json
+assets/doplnky/
+# a vše ostatní v assets/ (výstupy nastroje/*.py, vanoce.json, satelit.json…): sdílené ukázky jsou v priklady/
+/assets/*
+# výjimky Kamenice (commitují se)
+!/assets/dominanty.json
+!/assets/upresneni.json
+!/assets/custom_models.js
+!/assets/custom_prep.py
+!/assets/oblasti.json
+!/assets/auto_upresneni.json
 
 # hlášení: vlastní konfigurace a hesla serveru
 /wrangler.jsonc
@@ -35,7 +56,6 @@ Fotky k nahrání/
 Satelitni snimky/
 output/
 .env*
-.dev.vars
 *.sql
 *.sqlite
 .vercel/

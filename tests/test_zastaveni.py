@@ -1,9 +1,11 @@
 """Run after overlay.py from the build folder: python tests/test_zastaveni.py
 Přejezdy (j) na kusu silnice jsou v metrech od začátku toho kusu a leží na něm."""
-import glob, json, math
+import glob, json, math, unittest
 
 roads = [r for f in glob.glob('site/overlay/*.json') for r in json.load(open(f))['roads']]
-assert roads, 'no roads in overlay'
+if not roads:                       # čistý klon bez postavené mapy: v sadě testů přeskočit, samostatně ohlásit
+    if __name__ == '__main__': raise SystemExit('no roads in overlay (spusť po overlay.py ve složce mapy)')
+    raise unittest.SkipTest('bez site/overlay/*.json, test běží až po overlay.py')
 
 
 def at(w, s):
@@ -23,6 +25,6 @@ for r in roads:
     for z in r.get('j', []):
         n += 1
         assert -0.5 <= z[0] <= L + 0.5, f'stop at {z[0]} m on a {L:.1f} m piece'
-    for s, x, y in r.get('j', []):
+    for s, x, y, *_ in r.get('j', []):
         assert math.dist(at(r['w'], s), (x, y)) < 1.5, 'crossing position does not match its distance along the piece'
 print('stops checked', n)
