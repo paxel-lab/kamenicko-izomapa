@@ -67,6 +67,14 @@ assets/hrebeny.json
 !/pamatky/mlyn-pekarna-olesovice.json
 !/pamatky/rozhledna-vlkova.js
 !/pamatky/rozhledna-vlkova.json
+!/pamatky/skolka-kamenice.js
+!/pamatky/skolka-kamenice.json
+!/pamatky/kostel-sv-frantiska.js
+!/pamatky/kostel-sv-frantiska.json
+!/pamatky/skola-sulice.js
+!/pamatky/skola-sulice.json
+!/pamatky/skolka-zelivec.js
+!/pamatky/skolka-zelivec.json
 !/pamatky/seznam.json
 
 # konfigurace tvého města (python novy_mesto.py); ukázka je v priklady/mesto.json
