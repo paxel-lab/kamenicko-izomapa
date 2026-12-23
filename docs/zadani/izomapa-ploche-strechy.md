@@ -68,9 +68,16 @@ povrch 2025 minus terén asi 7–9 m.
 
 ## P4 – Vlastní modely staveb
 
-**Seznam dělá Pavel složkami:** každá složka v `fotky/`, která obsahuje aspoň jednu fotku a stavba ještě nemá model ani `spec`,
-je stavba k vymodelování. Adresu a přání čti z `poznamka.txt` ve složce, jinak z názvu složky. Prázdné složky přeskoč.
-Zámek, hrobku, obecní úřad a střediska znovu nemodeluj, pokud to v `poznamka.txt` výslovně nestojí.
+**Modely už jsou hotové, znovu je nemodeluj.** Na této větvi je v `pamatky/` 18 staveb ze `seznam.json`: klubovna, 6 domů, cukrárna,
+hostinec, obě nákupní střediska, úřad, škola, opičárna, zámky Kamenice a Štiřín, kostel sv. Martina a rozhledna Ládví.
+Úkolem je je zapojit, zkontrolovat a předložit Pavlovi. Případné Pavlovy připomínky zapracuj do nich.
+- Modely nahrazují dosavadní `spec` zámku, úřadu, hostince a obou středisek. Položky v `dominanty.json` nech beze změny, ale ověř,
+  že se stavba ani její části (`urad-hala`, `urad-kridlo`, `up-roof-0`) nekreslí dvakrát.
+- **Opičárna je v pohledu mapy celá za stromy.** Když Pavel souhlasí, skryj těchto 15 stromů (metry od středu rámu
+  v `pamatky/opicarna.json`, východ/sever): −15,0/−6,9 · −15,0/−14,9 · −23,4/−34,2 · −29,6/−28,4 · −23,2/−29,8 · −22,3/−31,1 · −34,2/−25,9 · −28,2/−23,0 · −20,7/−22,6 · −32,6/−17,8 · −30,7/−17,9 · −20,8/−16,5 · −23,5/−12,9 · −19,5/−3,9 · −14,9/−1,9.
+- Nově modeluj jen složky ve `fotky/`, které přibyly později. Škola Sulice a školka Želivec jsou mimo mapu, přeskoč je.
+- Snímky obrazovky z Google Street View ve složkách (`Snímek obrazovky…`, `benzinka01–04`, `hostinec01`) jako předlohu nepoužívej.
+- Adresa střediska Nová Hospoda je v datech Pražská 400, v poznámce je 440. Do karty dej 400, pokud Pavel neřekne jinak.
 
 1. Postup podle `pamatky/README.md` a `pamatky/ZADANI_MODELARE.md`. Fotky jsou Pavlovy vlastní, další z internetu nehledej.
    Nejdůležitější je jižní a západní strana, mapa se dívá od jihozápadu. Co na fotkách není vidět, nevymýšlej a napiš to do přehledu.

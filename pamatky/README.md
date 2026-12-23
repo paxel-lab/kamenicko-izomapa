@@ -81,7 +81,7 @@ Modely i podklady jsou data vašeho města: `pamatky/<slug>.js|json`, `seznam.js
 - `pamatky/<slug>.json` – napárování na budovy z dat (`oids`, stačí začátek oid), bod (`lat`, `lon`) a rám. Doplňuje ho
   `sestav.py`. Drobná památka bez budovy má `oids: []` a kreslí se v bodě. Bod z Wikidat bývá o pár metrů vedle:
   ověřte ho na `orto.jpg`, opravte `lat`/`lon` a spusťte `sestav.py <slug>`.
-- `pamatky/<slug>.js` – model: `export default function (M, K) { … }` (ES modul, smí importovat jen `./_drobne.js`).
+- `pamatky/<slug>.js` – model: `export default function (M, K) { … }` (ES modul, smí importovat jen `./_drobne.js` a `./_domy.js`).
 - `render.html` načte seznam, ke každé památce `<slug>.json` a `<slug>.js`. Budovy scény, jejichž vnitřní bod leží
   v některém půdorysu `budovy[].ring`, se nekreslí obecně (ani věže a komíny dominant), místo nich se jednou zavolá
   model. Když model chybí nebo spadne, kreslí se budova postaru (chyba je v konzoli).
@@ -139,6 +139,7 @@ modely je řeší přes rámce.
   med, plech, zlato, sklo…).
 - nízká úroveň: `K.tri(buf, F, [s,t,h]×3, barva, aw)`, `K.quad(…)`. Bufery: `'X'` pevné tvary (aw [svítí v noci, 1, sníh
   nahoře, 0]), `'R'` střechy (sníh na šikmých plochách; aw.x > 0.5 = řady tašek), `'W'` zdi s texturou oken.
+- běžné domy (`import { domy } from './_domy.js'`): zdi, okna podle světových stran, střechy s polovalbou, střešní okna, komíny, atiky, nápisy;
 - drobné objekty (`import { socha, kasna, kriz, pomnik, bozimuka, kaplicka, plastika, strom, sokl } from './_drobne.js'`):
   tvar stojí v bodě památky, posun `o.ds`/`o.dt`, natočení `o.a` (výchozí líc k jihozápadu, k divákovi mapy).
 
