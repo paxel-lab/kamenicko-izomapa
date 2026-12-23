@@ -46,6 +46,9 @@ EXT_P = shapely.prepared.prep(EXT)
 SAT = json.load(open('assets/satelit.json', encoding='utf-8')) if os.path.exists('assets/satelit.json') else {'b': {}, 'lu': {}, 'zones': []}
 # ruční upřesnění podle satelitu a 3D fotek: výška/barvy budov (OSM je často nemá), přístřešky, plochy, autobusy
 UP = {'b': {}, 'roofs': [], 'paved': [], 'buses': [], **(json.load(open('assets/upresneni.json', encoding='utf-8')) if os.path.exists('assets/upresneni.json') else {})}   # výchozí klíče i pro částečný soubor
+if os.path.exists('assets/auto_upresneni.json'):                # automatické opravy (nastroje/kontrola_kamenice.py) pod ručními: upresneni.json má přednost
+    from nastroje.kontrola_kamenice import sluc
+    UP = sluc(json.load(open('assets/auto_upresneni.json', encoding='utf-8')), UP)
 # barvy střech z ortofota (nastroje/strechy.py); ruční úpravy v upresneni.json mají přednost
 if os.path.exists('assets/strechy_orto.json'):
     for _k, _v in json.load(open('assets/strechy_orto.json', encoding='utf-8')).items(): SAT['b'].setdefault(_k, {})['rc'] = _v
