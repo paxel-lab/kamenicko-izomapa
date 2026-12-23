@@ -3,7 +3,7 @@
 # Texty „Rozhodl jsem sám“ a „Nepovedlo se“ a doporučení bere z build/kontrola/poznamky.json, položky „tvoje oko“ z build/kontrola/oko.json.
 import html, io, json, math, os, sys, urllib.request
 sys.path.insert(0, '.')
-import numpy as np, geo
+import geo
 from PIL import Image, ImageDraw
 from pyproj import Transformer
 from nastroje import kontrola_kamenice as kk, rucni_stavby as rs

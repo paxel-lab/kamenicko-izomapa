@@ -3,7 +3,7 @@
 #   python nastroje/kontrola_kamenice.py            jen kontrola -> build/kontrola/neshody.csv, souhrn.json
 #   python nastroje/kontrola_kamenice.py --oprav    jisté neshody navíc zapíše do assets/auto_upresneni.json (přidává k dřívějším)
 # assets/upresneni.json a dominanty mají přednost, ručně upravené stavby se vynechávají (nastroje/rucni_stavby.py).
-import csv, glob, json, math, os, subprocess, sys, urllib.parse
+import csv, glob, json, os, subprocess, sys, urllib.parse
 sys.path.insert(0, '.')
 import numpy as np, shapely
 
@@ -256,7 +256,7 @@ def kontrola(koren='build'):
             if j == i or (pm[j].area, j) <= (pm[i].area, i) or d['rucni']: continue
             if (a := shapely.area(shapely.intersection(pm[i], pm[j])) / max(pm[i].area, 1)) > PREKRYV:
                 pridej('zdvojena', d['kreslena'] <= M[j]['kreslena'] + VYSKA, d['kreslena'], d, f"{a:.0%} půdorysu leží v budově {M[j]['oid']}", {'skryt': d['oid']}); break
-    X0, Y0, X1, Y1 = geo.extent(0); T_ = Transformer.from_crs(5514, 4326, always_xy=True)
+    X0, Y0, X1, Y1 = geo.extent(0)
     for j, (g, at) in enumerate(RU):
         k = len(M) + j; c = lr[j].centroid
         if k not in H or not (X0 < c.x < X1 and Y0 < c.y < Y1) or geo.chunk_of(c.x, c.y) not in geo.CHUNKS: continue

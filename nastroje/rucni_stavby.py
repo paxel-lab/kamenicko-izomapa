@@ -2,7 +2,7 @@
 #   python nastroje/rucni_stavby.py uloz <složka build>    předloha -> build/stare/rucni.json
 #   python nastroje/rucni_stavby.py                         porovná build/ s předlohou, rozdíly vypíše a skončí chybou
 # Spouštět z kořene repa po prep.py všech čtverců.
-import glob, json, math, os, sys
+import json, math, os, sys
 sys.path.insert(0, '.')
 import geo
 
