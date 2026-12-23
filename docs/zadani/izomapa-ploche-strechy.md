@@ -9,7 +9,8 @@ Stav k 23. 12. 2026. Navazuje na aktualizaci sloučenou v PR #7. Běží lokáln
 - Dřív se zeptej jen tehdy, když chybí přihlášení, nejde zachovat ruční úprava, nebo krok třikrát selhal.
 - Začni kontrolou `git status`. Necommitnuté změny zachovej a zapiš. Pak `git fetch origin` a přepni na větev
   `claude/izomapa-ploche-strechy`.
-- Složky `izomapa` a `izomapa-i5a` jen číst. Ruční úpravy (`dominanty.json`, `upresneni.json`, `custom_models.js`) se nesmí změnit.
+- Složky `izomapa` a `izomapa-i5a` jen číst. Dosavadní ruční úpravy v `dominanty.json`,
+  `upresneni.json` a `custom_models.js` se nesmí změnit; nové položky pro nové stavby přidávat smíš.
 - Data znovu nestahuj, vše potřebné je v `build/` a `data*/`. Do gitu žádná data, fotky ani klíče.
 - Průběh zapisuj do `build/balik_stav.json`, po přerušení pokračuj od posledního hotového kroku.
 
