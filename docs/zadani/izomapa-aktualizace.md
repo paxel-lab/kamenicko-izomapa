@@ -62,7 +62,7 @@ Automatika nesmí jejich tvar, výšku ani barvu změnit.
   checkout, mazání ani render v ní.
 - `CLAUDE.md` izomapy platí, kromě jeho pokynů „zeptej se uživatele“: na ty odpovídá toto zadání.
 - Úpravy města jen v `assets/`. Do sdíleného kódu (`prep.py`, `render.html`, `web/`) nesahej nad rámec sloučení a
-  výše uvedené podpory; nové skripty Kamenice dej do vlastních souborů v `nastroje/`.
+  výše uvedené podpory a načtení automatických oprav (A3); nové skripty Kamenice dej do vlastních souborů v `nastroje/`.
 - `mesto.json`: beze změny rozsahu, textů, MHD, potoků a letadel. Rozlišení zůstává základní. Nové doplňky
   (rallye, ptáci, rybáři, statistika, hlášení, sypače…) nezapínej.
 - Zdroje jen ČÚZK, OSM/Overture a Pavlovy fotky. Nikdy Google, Apple ani Mapy.cz.
@@ -75,7 +75,7 @@ Automatika nesmí jejich tvar, výšku ani barvu změnit.
 
 ### A1 – Aktualizace
 
-1. V `Mapovna.app/izomapa`: `git fetch origin upstream` a `git worktree add ../izomapa-v2 claude/izomapa-aktualizace`
+1. V `Mapovna.app/izomapa`: `git fetch --multiple origin upstream` a `git worktree add ../izomapa-v2 claude/izomapa-aktualizace`
    (větev z `origin`). Další práce jen v `Mapovna.app/izomapa-v2`. Skripty `.sh` musí mít konce řádků LF.
 2. Slouč `upstream/main`. Konflikt se čeká jen ve dvou souborech, vyřeš je takto:
    - `.gitignore`: vezmi upstream, ale z pravidel vyjmi soubory Kamenice, aby šly dál commitovat: `mesto.json`, `obce/`,
