@@ -87,9 +87,10 @@
         if (vis(nx, ny)) faces.push([[R(A[0], A[1], z0), R(B[0], B[1], z0), R(B[0], B[1], z1), R(A[0], A[1], z1)], lit(rgb, sun(nx, ny, 0))]);
       faces.push([[R(s0, t0, z1), R(s1, t0, z1), R(s1, t1, z1), R(s0, t1, z1)], lit(topRgb || rgb, sun(0, 0, 1))]);
     };
-    const c = rgbOf(col), DARK = [31, 31, 33], GLASS = [71, 87, 107], snow = snowy ? [238, 242, 248] : null;
+    const kloub = String(col).startsWith('kloub|') ? +col.slice(6) : -1;      // kloubový autobus: 0 přední díl, 1 zadní díl
+    const c = kloub < 0 ? rgbOf(col) : null, DARK = [31, 31, 33], GLASS = [71, 87, 107], snow = snowy ? [238, 242, 248] : null;
     const near = vis(sxv, syv) ? 1 : -1;                                     // strana přivrácená ke kameře
-    const wheels = (side) => { if (isBus >= 2) return; for (const s_ of isBus ? [-l + 2.6, l - 3.0] : [-1.35, 1.35]) box(s_ - (isBus ? 0.48 : 0.32), s_ + (isBus ? 0.48 : 0.32), side * (w - 0.06) - 0.1, side * (w - 0.06) + 0.1, 0, isBus ? 0.8 : 0.62, DARK); };
+    const wheels = (side) => { if (isBus >= 2) return; for (const s_ of kloub === 0 ? [-l + 1.9, l - 2.7] : kloub === 1 ? [-l + 3.2] : isBus ? [-l + 2.6, l - 3.0] : [-1.35, 1.35]) box(s_ - (isBus ? 0.48 : 0.32), s_ + (isBus ? 0.48 : 0.32), side * (w - 0.06) - 0.1, side * (w - 0.06) + 0.1, 0, isBus ? 0.8 : 0.62, DARK); };
     wheels(-near);
     if (isBus >= 5) {
       // 5 dodávka, 7 tahač, 8 návěs, 9 popelářské auto (kabina|nástavba), 10 traktor. Díly se kreslí po vrstvách (podvozek, karoserie, nástavby)
@@ -240,13 +241,15 @@
       truckFaces({ R, box, faces, fx_, fy_, sxv, syv, vis, sun, l, w, col, snow });
     } else if (isBus) {                                                     // autobus: bílý, zelený a žlutý pruh, tmavá okna, žluté čelo
       const WH = [238, 238, 234], GR = [30, 140, 84], YL = [244, 196, 28], GL = [40, 44, 52], DOOR = [54, 58, 66], ROOF = snow || [222, 224, 220];
-      const ch = 0.45, fp = [[-l + ch, -w], [l - ch, -w], [l, -w + ch], [l, w - ch], [l - ch, w], [-l + ch, w], [-l, w - ch], [-l, -w + ch]];
+      const ch = 0.45, cz = kloub === 0 ? 0.02 : ch, cp = kloub === 1 ? 0.02 : ch, MECH = [58, 60, 66];   // u kloubu bez zkosených rohů, stěna = měch
+      const fp = [[-l + cz, -w], [l - cp, -w], [l, -w + cp], [l, w - cp], [l - cp, w], [-l + cz, w], [-l, w - cz], [-l, -w + cz]];
       const bands = [[0.3, 0.55, GR], [0.55, 0.95, YL], [0.95, 1.15, WH], [1.15, 2.7, null], [2.7, 3.0, WH]];
       const Q = (A, B, z0, z1, rgb, d) => faces.push([[R(A[0], A[1], z0), R(B[0], B[1], z0), R(B[0], B[1], z1), R(A[0], A[1], z1)], lit(rgb, d)]);
       for (let i = 0; i < fp.length; i++) {
         const A = fp[i], B = fp[(i + 1) % fp.length], es = B[0] - A[0], et = B[1] - A[1], el = Math.hypot(es, et), ns = et / el, nt = -es / el;
         const nx = fx_ * ns + sxv * nt, ny = fy_ * ns + syv * nt;
         if (!vis(nx, ny)) continue;
+        if ((kloub === 1 && ns > 0.5) || (kloub === 0 && ns < -0.5)) { Q(A, B, 0.35, 2.95, MECH, sun(nx, ny, 0)); continue; }
         const d = sun(nx, ny, 0), front = ns > 0.9, back = ns < -0.9, corner = Math.abs(ns) < 0.9 && Math.abs(nt) < 0.9;
         for (const [z0, z1, col] of bands) {
           if (col) { Q(A, B, z0, z1, front && z0 < 1 ? GR : col, d); continue; }
@@ -254,7 +257,7 @@
           if (back) { Q(A, B, z0, z1, WH, d); Q(A, B, 1.6, 2.6, GL, d); continue; }
           if (corner) { Q(A, B, z0, z1, ns > 0 ? YL : WH, d); continue; }      // žlutý roh čela
           Q(A, B, z0, z1, GL, d);
-          for (const ds of [-3.6, 0.2, 3.9]) {                               // dveře
+          for (const ds of kloub === 0 ? [-2.6, 3.3] : kloub === 1 ? [0.4] : [-3.6, 0.2, 3.9]) {                               // dveře
             const q0 = (ds - A[0]) / es, q1 = (ds + 1.2 - A[0]) / es, P = (q) => [A[0] + es * q, A[1] + et * q];
             if (q0 > 0 && q1 < 1) Q(P(Math.min(q0, q1)), P(Math.max(q0, q1)), 0.35, 2.7, DOOR, d);
           }
@@ -265,11 +268,12 @@
         const A = fp[i], B = fp[(i + 1) % fp.length], a = ip[i], b = ip[(i + 1) % fp.length], es = B[0] - A[0], et = B[1] - A[1], el = Math.hypot(es, et);
         const ns = et / el, nx = fx_ * ns - sxv * es / el, ny = fy_ * ns - syv * es / el;
         if (nx + ny >= 0.3) continue;
-        faces.push([[R(A[0], A[1], 2.95), R(B[0], B[1], 2.95), R(b[0], b[1], rz + 0.08), R(a[0], a[1], rz + 0.08)], lit(ns > 0.5 ? YL : (snow || WH), sun(nx * 0.6, ny * 0.6, 0.8))]);
+        faces.push([[R(A[0], A[1], 2.95), R(B[0], B[1], 2.95), R(b[0], b[1], rz + 0.08), R(a[0], a[1], rz + 0.08)], lit(ns > 0.5 && kloub !== 1 ? YL : (snow || WH), sun(nx * 0.6, ny * 0.6, 0.8))]);
       }
       faces.push([ip.map(([s_, t_]) => R(s_, t_, rz + 0.08)), lit(ROOF, sun(0, 0, 1))]);
       box(-l * 0.45, l * 0.55, -0.75, 0.75, rz + 0.08, rz + 0.38, WH, ROOF);   // baterie na střeše
-      box(l - 1.1, l - 0.35, -0.95, 0.95, rz, rz + 0.18, YL);                  // žlutá čepice čela
+      if (kloub === 0) box(-l, -l + 0.5, -w * 0.9, w * 0.9, rz, rz + 0.1, MECH);   // konec měchu shora
+      if (kloub !== 1) box(l - 1.1, l - 0.35, -0.95, 0.95, rz, rz + 0.18, YL);   // žlutá čepice čela
     } else {
       box(-l, l, -w * 0.98, w * 0.98, 0.3, 1.0, c);
       box(-l * 0.57, l * 0.48, -w * 0.89, w * 0.89, 1.0, 1.45, GLASS);

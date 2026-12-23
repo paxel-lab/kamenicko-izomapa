@@ -94,6 +94,7 @@
         if (q.d <= o.d) nav();
       }
       if (MHD.on) {
+        if ({{AUTOBUSY}}) busyLoad(now);
         const ns = MHD.t;
         MHD.drawn = [];
         if (MHD.follow !== null) {
@@ -102,7 +103,8 @@
         }
         if (sx > 0.12) for (const [i, el, ceka, poradi] of MHD.act) {
           const trip = MHD.trips[i], [line, typ] = MHD.routes[trip[0]];
-          let o = mhdPos(trip, ceka ? 0 : el + (now / 1000 - ns) - (typ === 2 ? 0 : busDelay(i, trip, el + (now / 1000 - ns), dt)));   // na konečné stojí
+          const elV = ceka ? 0 : el + (now / 1000 - ns) - (typ === 2 ? 0 : busDelay(i, trip, el + (now / 1000 - ns), dt));   // na konečné stojí
+          let o = mhdPos(trip, elV);
           const ods = ceka && typ === 0 ? odstavPos(trip, ceka, poradi) : null;
           if (ods) o = ods;
           else if (poradi) {                                     // další vůz ve frontě na konečné: o délku vozu (s mezerou) za předchozím, po silnici, kudy linka přijíždí
@@ -111,7 +113,7 @@
             else { const L_ = Math.hypot(o.dx, o.dy) || 1, x_ = o.x - o.dx / L_ * d_, y_ = o.y - o.dy / L_ * d_, z_ = gz(x_, y_), [ix_, iy_] = toImg(x_, y_, z_); o = { ...o, x: x_, y: y_, z: z_, ix: ix_, iy: iy_ }; }
           }
           if (!vis(o.ix, o.iy, 120) || !cam.grounds.some((q) => Math.abs(o.x - q.cx) <= cam.half && Math.abs(o.y - q.cy) <= cam.half)) continue;   // mimo čtverce mapy
-          const shown_ = typ === 0 ? drawVehicle(o, 15, 2.5, 't3', sx, ox, oy, night, 2) : typ === 2 ? drawTrain(trip, el + (now / 1000 - ns), line, sx, ox, oy, night) : drawVehicle(o, 12, 2.5, '#e9e6dc', sx, ox, oy, night, true);
+          const shown_ = typ === 0 ? drawVehicle(o, 15, 2.5, 't3', sx, ox, oy, night, 2) : typ === 2 ? drawTrain(trip, el + (now / 1000 - ns), line, sx, ox, oy, night) : BUSY.voz.get(i)?.druh === 'k' ? drawKloub(o, poradi ? null : (off) => mhdPos(trip, elV, 18, off), sx, ox, oy, night) : drawVehicle(o, 12, 2.5, '#e9e6dc', sx, ox, oy, night, true);
           if (shown_) for (const q of typ === 2 ? drawTrain.pts : [o]) MHD.drawn.push([Math.round(ox + q.ix * sx), Math.round(oy + q.iy * sx) - Math.round(8 * sx), i]);
           if (shown_ && (sx > 0.55 || i === MHD.follow)) {     // číslo linky nad vozidlem
             const h = gz(o.x, o.y), [tx, ty] = toImg(o.x, o.y, h + 6);

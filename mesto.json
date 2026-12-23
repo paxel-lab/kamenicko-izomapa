@@ -48,5 +48,6 @@
  },
  "vanocni_strom": null,
  "potoky": true,
- "letadla": true
+ "letadla": true,
+ "autobusy_zive": true
 }

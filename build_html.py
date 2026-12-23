@@ -86,6 +86,7 @@ def postav_stranku(M, html_out='site/index.html', og_cesta='og.jpg', je_obec=Fal
         'VITR': 'true' if M.get('vitr') else 'false',
         'POCASI': 'true' if M.get('pocasi') else 'false',
         'LETADLA': 'true' if M.get('letadla', False) else 'false',
+        'AUTOBUSY': 'true' if M.get('autobusy_zive', False) else 'false',
         'PLUHY': 'true' if M.get('pluhy', False) else 'false',
         'NASTUPISTE': 'true' if M.get('nastupiste', False) else 'false',
         'MHD': 'true' if mhd.get('gtfs') or os.path.exists('site/mhd.json') else 'false',   # mhd.json vyrábí mhd.py jen s GTFS
@@ -109,6 +110,7 @@ def postav_stranku(M, html_out='site/index.html', og_cesta='og.jpg', je_obec=Fal
                                 if z.get('text') or z.get('url')),
         'PLUHY_ZDROJ': ', sypače zimní údržby © <a href="https://udrzba.rsd.cz/" target="_blank" rel="noopener">ŘSD ČR</a>' if M.get('pluhy', False) else '',
         'LETADLA_ZDROJ': ', letadla © <a href="https://adsb.lol/" target="_blank" rel="noopener">adsb.lol</a> (ODbL)' if M.get('letadla', False) else '',
+        'AUTOBUSY_ZDROJ': ', polohy autobusů © <a href="https://golemio.cz/" target="_blank" rel="noopener">Golemio</a>' if M.get('autobusy_zive', False) else '',
         'MHD_ZDROJ': ('' if not (mhd.get('gtfs') and mhd.get('zdroj')) else
                       f', jízdní řády MHD © <a href="{E(mhd["zdroj_url"])}" target="_blank" rel="noopener">{E(mhd["zdroj"])}</a>'
                       if re.match(r'https?://', mhd.get('zdroj_url') or '', re.I) else f', jízdní řády MHD © {E(mhd["zdroj"])}'),
