@@ -23,6 +23,10 @@ assets/hrebeny.json
 !/pamatky/_kit.js
 !/pamatky/_ukazka.js
 !/pamatky/_drobne.js
+# Kamenice: hotové modely staveb se commitují (fotky a podklady ne)
+!/pamatky/skautska-klubovna.js
+!/pamatky/skautska-klubovna.json
+!/pamatky/seznam.json
 
 # konfigurace tvého města (python novy_mesto.py); ukázka je v priklady/mesto.json
 # Kamenice: mesto.json, obce/ a vlastní úpravy města se commitují; mista.json (Pavlovy texty) ne

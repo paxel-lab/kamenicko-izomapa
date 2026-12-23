@@ -75,15 +75,14 @@ Zámek, hrobku, obecní úřad a střediska znovu nemodeluj, pokud to v `poznamk
 1. Postup podle `pamatky/README.md` a `pamatky/ZADANI_MODELARE.md`. Fotky jsou Pavlovy vlastní, další z internetu nehledej.
    Nejdůležitější je jižní a západní strana, mapa se dívá od jihozápadu. Co na fotkách není vidět, nevymýšlej a napiš to do přehledu.
 2. Rozlišení mapy je základní (0,2 m/px): důležitá je silueta, střecha, barvy a rytmus oken, ne detaily pod 30 cm.
-3. **Skautská klubovna, Jílovská 1097** (`ruian-119055988`, 49.898681, 14.580174, zhruba 12,6 × 6 m, 72 m²):
-   - Z ortofota: střed s šedou plechovou sedlovou střechou (hřeben východ–západ, asi 4,8 m), na severní straně tři střešní okna a komínek,
-     na východě i západě nižší bílé přístavky, podél jihu nižší pás střechy. Rozhodují fotky.
-   - V kartě název „Skautská klubovna“, typ „klubovna“ (`dominanty.json`).
-   - Poblíž severně stojí malý dřevěný přístřešek se žlutou střechou: přidej jen tehdy, když je na fotkách.
-   - **Výhled:** po opravě výšek (P3) zůstane před klubovnou v pohledu mapy skupina opravdu velkých stromů (kolem 22 m, asi 10–25 m
-     jihozápadně) a dva menší těsně u jižní zdi. Skryj jen ty, které klubovnu zakrývají, stejným způsobem jako u hrobky
-     (`assets/custom_prep.py`, `HOOK == 'cemetery'`). Mladá alej na východ, stromy u silnice a za klubovnou **zůstanou**.
-     Udělej z kódu hrobky společnou funkci pro víc staveb a do přehledu napiš, kolik stromů je skrytých.
+3. **Skautská klubovna, Jílovská 1097** (`ruian-119055988`): **model už je hotový**, `pamatky/skautska-klubovna.js` a `.json`
+   (podle výkresů a fotek, vyzkoušený v náhledu v létě i v zimě). Nemodeluj ji znovu.
+   - Do `dominanty.json` jen název „Skautská klubovna“ a typ „klubovna“ na kartu. Zkontroluj obrys při najetí myší a v noci okna.
+   - **Výhled:** skryj jen stromy, které ji v pohledu mapy zakrývají nebo stojí na terase, stejným způsobem jako u hrobky
+     (`assets/custom_prep.py`, `HOOK == 'cemetery'`). V náhledu jich bylo 8; poloha v metrech od 49.898681, 14.580174
+     (východ, sever): −7,0/−5,5 · −2,6/−5,5 · 3,2/−5,5 · −16,0/−5,8 · −10,8/−12,4 · −16,0/−14,6 · −18,8/−19,1 · −10,2/−19,6.
+     Mladá alej na východ (po P3 asi 7–9 m), stromy u silnice a za klubovnou **zůstanou**.
+   - Udělej z kódu hrobky společnou funkci pro víc staveb a do přehledu napiš, kolik stromů je skrytých.
 4. Snímky před a po a dashboard `npm run pamatky`. **Schvaluje jen Pavel.** Do mapy jdou jen schválené modely.
 5. Schválené `pamatky/<slug>.js` a `.json` commitni (uprav `.gitignore`), fotky a podklady nikdy.
 
