@@ -11,16 +11,16 @@
    "rh": 2.1
   },
   "ee469be6-d054-4449-8b9a-f861ed515804": {
-   "h": 6.3,
-   "rh": 3.9
+   "h": 4.3,
+   "r": "flat"
   },
   "3f78e3df-2022-4e68-8e80-a15ce2403c0e": {
    "h": 4.0,
    "rh": 1.6
   },
   "bc79536b-8bd3-4d18-b26c-2e6599d0bd18": {
-   "h": 5.6,
-   "rh": 3.2
+   "h": 4.6,
+   "r": "flat"
   },
   "2fd68eb8-a6a0-4a6f-ae98-69791e653001": {
    "h": 4.7,
@@ -55,8 +55,8 @@
    "rh": 4.5
   },
   "0a014ea6-fa06-4956-b5e4-0e4828127061": {
-   "h": 5.6,
-   "rh": 3.2
+   "h": 4.6,
+   "r": "flat"
   },
   "505fabea-db4e-4673-babc-5179a736c7f7": {
    "h": 3.9,
@@ -79,8 +79,8 @@
    "rh": 1.7
   },
   "00c86cc2-6be4-42a6-9cb2-be446c1871f6": {
-   "h": 7.2,
-   "rh": 4.8
+   "h": 6.2,
+   "r": "flat"
   },
   "4997a9c0-f5fe-4cdd-b100-0afc14097d46": {
    "h": 3.9,
@@ -150,8 +150,8 @@
    "rh": 1.0
   },
   "fe8ade57-8833-4121-b950-1904c0e32999": {
-   "h": 5.4,
-   "rh": 3.0
+   "h": 3.6,
+   "r": "flat"
   },
   "eb15fb33-2fd9-40c8-96f7-2148bff59250": {
    "h": 5.5,
@@ -209,7 +209,9 @@
    "rh": 0.8
   },
   "8149b039-38d0-44d8-adae-858ed77f425f": {
-   "h": 4.7
+   "h": 5.9,
+   "r": "gabled",
+   "rh": 3.0
   },
   "3e905181-63ca-4dc9-9441-48b3ef11018b": {
    "h": 4.7
@@ -285,7 +287,9 @@
    "rh": 2.9
   },
   "6ca4d96e-2842-40e3-81d4-1faffee426b7": {
-   "h": 5.0
+   "h": 6.0,
+   "r": "gabled",
+   "rh": 1.8
   },
   "257f3df8-0b45-468d-9a5d-630c17fb274a": {
    "h": 3.3,
@@ -344,8 +348,8 @@
    "h": 1.6
   },
   "5c06e95f-8d97-46fb-8943-9d7d0c5cdc3b": {
-   "h": 2.9,
-   "rh": 0.8
+   "h": 1.9,
+   "r": "flat"
   },
   "8b218ffa-f7d9-4ceb-bddd-c6c42a671c24": {
    "h": 4.5
@@ -370,6 +374,172 @@
    "h": 5.1,
    "rh": 2.7,
    "r": "hipped"
+  },
+  "26ec8b8b-a187-492e-875e-92bd43b29b4d": {
+   "r": "gabled",
+   "h": 7.5,
+   "rh": 5.0
+  },
+  "fbf1174a-b22d-42a8-bec4-a3e0a424ba50": {
+   "r": "gabled",
+   "h": 9.8,
+   "rh": 4.8
+  },
+  "13587eab-b726-4afb-a767-b74cd65b1b0b": {
+   "r": "flat",
+   "h": 12.2
+  },
+  "75db4ccd-0fa2-4b85-8fff-0e05b394b79a": {
+   "r": "gabled",
+   "h": 8.7,
+   "rh": 3.2
+  },
+  "67ca1153-d274-4acf-8a38-7033c20e99de": {
+   "r": "gabled",
+   "h": 10.5,
+   "rh": 3.3
+  },
+  "680a273c-d544-4a8f-9dfe-662178e7b543": {
+   "r": "gabled",
+   "h": 8.0,
+   "rh": 3.2
+  },
+  "5e779e62-b7b5-4b13-af88-fea58eb2500c": {
+   "r": "hipped",
+   "h": 11.6,
+   "rh": 9.2
+  },
+  "00054aaa-3892-4666-9a57-746c55bcd880": {
+   "r": "flat",
+   "h": 5.2
+  },
+  "d96a0ece-9b4b-4090-a440-dccaa268c42e": {
+   "r": "flat",
+   "h": 9.6
+  },
+  "15ef1e15-e137-4edf-a5d8-a165765237f9": {
+   "r": "flat",
+   "h": 8.1
+  },
+  "c1f79d0f-8b2e-46d8-b245-dcca36d645f5": {
+   "r": "flat",
+   "h": 4.6
+  },
+  "e4918821-ac56-43c3-a03a-6a9648f189e1": {
+   "r": "hipped",
+   "h": 7.3,
+   "rh": 3.2
+  },
+  "3b8e9803-da5e-4a11-b0bd-ee8bbfb1fb8b": {
+   "r": "flat",
+   "h": 7.3
+  },
+  "3afdf25f-86e9-47a7-9823-bf56b899a138": {
+   "r": "flat",
+   "h": 4.6
+  },
+  "95bbf0d7-a299-457b-817b-034eb072fefd": {
+   "r": "flat",
+   "h": 4.1
+  },
+  "dd670904-2f43-4391-b331-b9fe42f4875e": {
+   "r": "flat",
+   "h": 8.0
+  },
+  "f601ee39-2b24-4fc8-a288-a6f9065912a4": {
+   "r": "flat",
+   "h": 5.7
+  },
+  "8320a555-ed19-40a0-b4ef-c881ff0f2090": {
+   "r": "flat",
+   "h": 3.1
+  },
+  "e8e592fe-9277-4ecb-b502-bea20a5f11a9": {
+   "r": "flat",
+   "h": 3.1
+  },
+  "e3d013a1-6540-4a8e-b73b-d39e8bd2fe31": {
+   "r": "flat",
+   "h": 5.3
+  },
+  "53b82564-38f2-4bf7-b4c5-ece18fad8af4": {
+   "r": "flat",
+   "h": 5.8
+  },
+  "2475c8ea-ccc8-4111-8ae8-a3604287bfd3": {
+   "r": "flat",
+   "h": 4.7
+  },
+  "5fe99077-4fc5-46a2-a735-0340a2ec00f0": {
+   "r": "flat",
+   "h": 4.5
+  },
+  "f359e4a9-0541-45c3-b8b9-5d96ff68c303": {
+   "r": "flat",
+   "h": 5.4
+  },
+  "faad5049-4b77-4c1c-8f62-039aa75dadba": {
+   "r": "gabled",
+   "h": 6.6,
+   "rh": 2.7
+  },
+  "f731b67d-b93e-4d71-81d8-602f5bb3ffb3": {
+   "r": "hipped",
+   "h": 4.6,
+   "rh": 1.7
+  },
+  "e70b8562-98c8-4cd9-b14c-fa79d35dbc86": {
+   "r": "flat",
+   "h": 8.4
+  },
+  "dd21f2c1-519a-4edf-b278-d127a981874d": {
+   "r": "flat",
+   "h": 3.3
+  },
+  "2cafaa0b-2ebd-4d63-96e6-1654d74c6d0f": {
+   "r": "hipped",
+   "h": 4.3,
+   "rh": 1.8
+  },
+  "a1489361-cd36-4e15-90ab-c072d717a273": {
+   "r": "hipped",
+   "h": 4.5,
+   "rh": 1.5
+  },
+  "99072456-0dd4-44a3-a9ef-7cb98f458c04": {
+   "r": "hipped",
+   "h": 3.4,
+   "rh": 1.0
+  },
+  "cccfbda8-7a4c-4885-b1ba-a797f9e729e4": {
+   "r": "hipped",
+   "h": 4.6,
+   "rh": 1.2
+  },
+  "bca9873d-cc4f-42ec-896e-13f27b0bd82b": {
+   "r": "flat",
+   "h": 2.4
+  },
+  "0bd137ce-2583-4ccd-9005-2796def44522": {
+   "r": "flat",
+   "h": 3.0
+  },
+  "75d1f89e-a03c-4b1c-9ba6-d078ff6164dc": {
+   "r": "hipped",
+   "h": 4.3,
+   "rh": 1.5
+  },
+  "c8e51148-fabf-4f8a-9b25-d50a49a7d89a": {
+   "r": "flat",
+   "h": 1.8
+  },
+  "dc5f0b43-adfc-4c3b-a7ad-a3ded9f33ba7": {
+   "r": "flat",
+   "h": 1.9
+  },
+  "207f3bce-1512-4d36-818c-86ae6c84a7f1": {
+   "r": "flat",
+   "h": 3.7
   }
  },
  "skryt_budovy": [
@@ -393,11 +563,14 @@
   "312764a4-04d1-46b8-86d7-0619d4494c16",
   "368ecf9f-4722-4e63-a060-58e8af30f443",
   "6a16210b-3f6b-497f-9184-6c266ba32d46",
-  "393e1776-9aca-4b64-9145-43f4d7a3b0d5"
+  "393e1776-9aca-4b64-9145-43f4d7a3b0d5",
+  "185fb65e-05cc-4e72-b157-0e2e5b9025fc",
+  "32dfe01b-c567-462f-a6ea-0b3168967d12"
  ],
  "custom_bld": [
   {
    "id": "ruian-151430772",
+   "name": "Škola Sulice",
    "poly": [
     [
      49.9181175,
@@ -3118,6 +3291,42 @@
    "r": "gabled",
    "rh": 3.6,
    "cls": "house"
+  },
+  {
+   "id": "ruian-16267478",
+   "poly": [
+    [
+     49.9187891,
+     14.5808586
+    ],
+    [
+     49.9187768,
+     14.5810429
+    ],
+    [
+     49.9189896,
+     14.5810725
+    ],
+    [
+     49.9189999,
+     14.5808881
+    ]
+   ],
+   "h": 12.9,
+   "r": "hipped",
+   "rh": 5.0,
+   "cls": "house",
+   "rc": [
+    138,
+    116,
+    104
+   ],
+   "wc": [
+    236,
+    236,
+    230
+   ],
+   "win": 1
   }
  ],
  "duvody": {
@@ -3170,7 +3379,8 @@
    "chybejici: RÚIAN 150590628, 151 m², povrch 7.0 m (p90 7.8), překryv s mapou 0%"
   ],
   "ee469be6-d054-4449-8b9a-f861ed515804": [
-   "vyska: kreslí 9.0 m, změřeno 6.3 m (medián 4.3, p90 6.3)"
+   "vyska: kreslí 9.0 m, změřeno 6.3 m (medián 4.3, p90 6.3)",
+   "plocha_strecha: kreslí gabled, vodorovných rovin 18%, strmých 59%, rozdíl osvětlení 0.1, stromy 4%"
   ],
   "ruian-12570583": [
    "chybejici: RÚIAN 12570583, 122 m², povrch 7.3 m (p90 8.6), překryv s mapou 0%"
@@ -3182,7 +3392,8 @@
    "zborena: povrch do 1.2 m na 96% půdorysu, RÚIAN kryje 0%"
   ],
   "bc79536b-8bd3-4d18-b26c-2e6599d0bd18": [
-   "vyska: kreslí 8.49 m, změřeno 5.6 m (medián 4.6, p90 5.4)"
+   "vyska: kreslí 8.49 m, změřeno 5.6 m (medián 4.6, p90 5.4)",
+   "plocha_strecha: kreslí gabled, vodorovných rovin 27%, strmých 31%, rozdíl osvětlení 0.6, stromy 4%"
   ],
   "ruian-154590070": [
    "chybejici: RÚIAN 154590070, 122 m², povrch 6.6 m (p90 7.3), překryv s mapou 0%"
@@ -3260,7 +3471,8 @@
    "chybejici: RÚIAN 151724636, 106 m², povrch 4.2 m (p90 5.4), překryv s mapou 0%"
   ],
   "0a014ea6-fa06-4956-b5e4-0e4828127061": [
-   "vyska: kreslí 7.49 m, změřeno 5.6 m (medián 4.6, p90 5.4)"
+   "vyska: kreslí 7.49 m, změřeno 5.6 m (medián 4.6, p90 5.4)",
+   "plocha_strecha: kreslí gabled, vodorovných rovin 15%, strmých 40%, rozdíl osvětlení 1.2, stromy 2%"
   ],
   "ruian-155315129": [
    "chybejici: RÚIAN 155315129, 124 m², povrch 3.4 m (p90 4.3), překryv s mapou 0%"
@@ -3284,7 +3496,8 @@
    "vyska: kreslí 5.98 m, změřeno 4.1 m (medián 3.1, p90 3.9)"
   ],
   "00c86cc2-6be4-42a6-9cb2-be446c1871f6": [
-   "vyska: kreslí 8.88 m, změřeno 7.2 m (medián 6.2, p90 6.8)"
+   "vyska: kreslí 8.88 m, změřeno 7.2 m (medián 6.2, p90 6.8)",
+   "plocha_strecha: kreslí hipped, vodorovných rovin 37%, strmých 25%, rozdíl osvětlení 0.8, stromy 4%"
   ],
   "ruian-155326864": [
    "chybejici: RÚIAN 155326864, 173 m², povrch 2.7 m (p90 2.8), překryv s mapou 0%"
@@ -3384,7 +3597,8 @@
    "chybejici: RÚIAN 150378335, 72 m², povrch 3.6 m (p90 3.7), překryv s mapou 0%"
   ],
   "fe8ade57-8833-4121-b950-1904c0e32999": [
-   "vyska: kreslí 7.29 m, změřeno 5.4 m (medián 3.6, p90 5.4)"
+   "vyska: kreslí 7.29 m, změřeno 5.4 m (medián 3.6, p90 5.4)",
+   "plocha_strecha: kreslí gabled, vodorovných rovin 31%, strmých 51%, rozdíl osvětlení 0.6, stromy 5%"
   ],
   "eb15fb33-2fd9-40c8-96f7-2148bff59250": [
    "vyska: kreslí 7.21 m, změřeno 5.5 m (medián 4.5, p90 5.5)"
@@ -3441,7 +3655,8 @@
    "vyska: kreslí 5.69 m, změřeno 3.1 m (medián 2.1, p90 3.0)"
   ],
   "8149b039-38d0-44d8-adae-858ed77f425f": [
-   "vyska: kreslí 2.6 m, změřeno 4.7 m (medián 4.7, p90 5.9)"
+   "vyska: kreslí 2.6 m, změřeno 4.7 m (medián 4.7, p90 5.9)",
+   "sikma_strecha: kreslí flat, vodorovných rovin 4%, strmých 68%, rozdíl osvětlení 3.7, stromy 0%"
   ],
   "ruian-152513183": [
    "chybejici: RÚIAN 152513183, 50 m², povrch 2.5 m (p90 3.3), překryv s mapou 0%"
@@ -3564,7 +3779,8 @@
    "chybejici: RÚIAN 146030966, 28 m², povrch 3.9 m (p90 4.3), překryv s mapou 0%"
   ],
   "6ca4d96e-2842-40e3-81d4-1faffee426b7": [
-   "vyska: kreslí 3.3 m, změřeno 5.0 m (medián 5.0, p90 5.7)"
+   "vyska: kreslí 3.3 m, změřeno 5.0 m (medián 5.0, p90 5.7)",
+   "sikma_strecha: kreslí flat, vodorovných rovin 1%, strmých 58%, rozdíl osvětlení 4.4, stromy 8%"
   ],
   "257f3df8-0b45-468d-9a5d-630c17fb274a": [
    "vyska: kreslí 4.97 m, změřeno 3.3 m (medián 2.3, p90 2.7)"
@@ -3657,7 +3873,8 @@
    "vyska: kreslí 3.3 m, změřeno 1.6 m (medián 1.6, p90 1.8)"
   ],
   "5c06e95f-8d97-46fb-8943-9d7d0c5cdc3b": [
-   "vyska: kreslí 4.42 m, změřeno 2.9 m (medián 1.9, p90 2.0)"
+   "vyska: kreslí 4.42 m, změřeno 2.9 m (medián 1.9, p90 2.0)",
+   "plocha_strecha: kreslí gabled, vodorovných rovin 85%, strmých 0%, rozdíl osvětlení 0.8, stromy 0%"
   ],
   "8b218ffa-f7d9-4ceb-bddd-c6c42a671c24": [
    "vyska: kreslí 2.6 m, změřeno 4.5 m (medián 4.5, p90 5.0)"
@@ -3703,6 +3920,129 @@
   ],
   "393e1776-9aca-4b64-9145-43f4d7a3b0d5": [
    "zborena: povrch do 1.2 m na 100% půdorysu, RÚIAN kryje 0%"
+  ],
+  "185fb65e-05cc-4e72-b157-0e2e5b9025fc": [
+   "posouzeno: dvůr, potvrzeno na ortofotu"
+  ],
+  "32dfe01b-c567-462f-a6ea-0b3168967d12": [
+   "posouzeno: jen jižní polovina domu, nahrazuje ji celý dům ruian-16267478"
+  ],
+  "ruian-16267478": [
+   "posouzeno: Hlavní 86 a 87 mají na ortofotu jednu souvislou střechu; severní křídlo čp. 86 je pod stromy a střechu nepotvrdil snímek ani povrch"
+  ],
+  "26ec8b8b-a187-492e-875e-92bd43b29b4d": [
+   "sikma_strecha: kreslí flat, vodorovných rovin 2%, strmých 91%, rozdíl osvětlení 5.0, stromy 2%"
+  ],
+  "fbf1174a-b22d-42a8-bec4-a3e0a424ba50": [
+   "sikma_strecha: kreslí flat, vodorovných rovin 5%, strmých 75%, rozdíl osvětlení 2.6, stromy 0%"
+  ],
+  "13587eab-b726-4afb-a767-b74cd65b1b0b": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 40%, strmých 29%, rozdíl osvětlení 0.9, stromy 8%"
+  ],
+  "75db4ccd-0fa2-4b85-8fff-0e05b394b79a": [
+   "sikma_strecha: kreslí flat, vodorovných rovin 3%, strmých 82%, rozdíl osvětlení 2.9, stromy 11%"
+  ],
+  "67ca1153-d274-4acf-8a38-7033c20e99de": [
+   "sikma_strecha: kreslí flat, vodorovných rovin 4%, strmých 84%, rozdíl osvětlení 7.1, stromy 0%"
+  ],
+  "680a273c-d544-4a8f-9dfe-662178e7b543": [
+   "sikma_strecha: kreslí flat, vodorovných rovin 5%, strmých 87%, rozdíl osvětlení 5.4, stromy 1%"
+  ],
+  "5e779e62-b7b5-4b13-af88-fea58eb2500c": [
+   "sikma_strecha: kreslí flat, vodorovných rovin 1%, strmých 96%, rozdíl osvětlení 5.4, stromy 10%"
+  ],
+  "00054aaa-3892-4666-9a57-746c55bcd880": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 49%, strmých 20%, rozdíl osvětlení 1.8, stromy 1%"
+  ],
+  "d96a0ece-9b4b-4090-a440-dccaa268c42e": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 76%, strmých 9%, rozdíl osvětlení 0.7, stromy 1%"
+  ],
+  "15ef1e15-e137-4edf-a5d8-a165765237f9": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 20%, strmých 21%, rozdíl osvětlení 0.9, stromy 4%"
+  ],
+  "c1f79d0f-8b2e-46d8-b245-dcca36d645f5": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 25%, strmých 24%, rozdíl osvětlení 0.8, stromy 20%"
+  ],
+  "e4918821-ac56-43c3-a03a-6a9648f189e1": [
+   "sikma_strecha: kreslí flat, vodorovných rovin 5%, strmých 87%, rozdíl osvětlení 2.6, stromy 0%"
+  ],
+  "3b8e9803-da5e-4a11-b0bd-ee8bbfb1fb8b": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 27%, strmých 38%, rozdíl osvětlení 0.4, stromy 0%"
+  ],
+  "3afdf25f-86e9-47a7-9823-bf56b899a138": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 67%, strmých 11%, rozdíl osvětlení 0.3, stromy 1%"
+  ],
+  "95bbf0d7-a299-457b-817b-034eb072fefd": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 44%, strmých 33%, rozdíl osvětlení 0.7, stromy 3%"
+  ],
+  "dd670904-2f43-4391-b331-b9fe42f4875e": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 23%, strmých 22%, rozdíl osvětlení 0.8, stromy 15%"
+  ],
+  "f601ee39-2b24-4fc8-a288-a6f9065912a4": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 31%, strmých 31%, rozdíl osvětlení 1.0, stromy 8%"
+  ],
+  "8320a555-ed19-40a0-b4ef-c881ff0f2090": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 66%, strmých 13%, rozdíl osvětlení 0.5, stromy 10%"
+  ],
+  "e8e592fe-9277-4ecb-b502-bea20a5f11a9": [
+   "plocha_strecha: kreslí hipped, vodorovných rovin 58%, strmých 24%, rozdíl osvětlení 0.9, stromy 6%"
+  ],
+  "e3d013a1-6540-4a8e-b73b-d39e8bd2fe31": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 28%, strmých 53%, rozdíl osvětlení 0.6, stromy 0%"
+  ],
+  "53b82564-38f2-4bf7-b4c5-ece18fad8af4": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 53%, strmých 0%, rozdíl osvětlení 0.4, stromy 0%"
+  ],
+  "2475c8ea-ccc8-4111-8ae8-a3604287bfd3": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 32%, strmých 2%, rozdíl osvětlení 0.3, stromy 0%"
+  ],
+  "5fe99077-4fc5-46a2-a735-0340a2ec00f0": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 57%, strmých 21%, rozdíl osvětlení 3.5, stromy 13%"
+  ],
+  "f359e4a9-0541-45c3-b8b9-5d96ff68c303": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 19%, strmých 29%, rozdíl osvětlení 0.7, stromy 2%"
+  ],
+  "faad5049-4b77-4c1c-8f62-039aa75dadba": [
+   "sikma_strecha: kreslí flat, vodorovných rovin 4%, strmých 83%, rozdíl osvětlení 4.2, stromy 12%"
+  ],
+  "f731b67d-b93e-4d71-81d8-602f5bb3ffb3": [
+   "sikma_strecha: kreslí flat, vodorovných rovin 5%, strmých 78%, rozdíl osvětlení 2.6, stromy 2%"
+  ],
+  "e70b8562-98c8-4cd9-b14c-fa79d35dbc86": [
+   "plocha_strecha: kreslí hipped, vodorovných rovin 36%, strmých 29%, rozdíl osvětlení 0.8, stromy 2%"
+  ],
+  "dd21f2c1-519a-4edf-b278-d127a981874d": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 51%, strmých 10%, rozdíl osvětlení 1.9, stromy 4%"
+  ],
+  "2cafaa0b-2ebd-4d63-96e6-1654d74c6d0f": [
+   "sikma_strecha: kreslí flat, vodorovných rovin 1%, strmých 75%, rozdíl osvětlení 2.6, stromy 0%"
+  ],
+  "a1489361-cd36-4e15-90ab-c072d717a273": [
+   "sikma_strecha: kreslí flat, vodorovných rovin 3%, strmých 69%, rozdíl osvětlení 2.2, stromy 0%"
+  ],
+  "99072456-0dd4-44a3-a9ef-7cb98f458c04": [
+   "sikma_strecha: kreslí flat, vodorovných rovin 3%, strmých 75%, rozdíl osvětlení 2.1, stromy 0%"
+  ],
+  "cccfbda8-7a4c-4885-b1ba-a797f9e729e4": [
+   "sikma_strecha: kreslí flat, vodorovných rovin 4%, strmých 53%, rozdíl osvětlení 2.4, stromy 1%"
+  ],
+  "bca9873d-cc4f-42ec-896e-13f27b0bd82b": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 16%, strmých 44%, rozdíl osvětlení 0.8, stromy 3%"
+  ],
+  "0bd137ce-2583-4ccd-9005-2796def44522": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 16%, strmých 4%, rozdíl osvětlení 0.7, stromy 1%"
+  ],
+  "75d1f89e-a03c-4b1c-9ba6-d078ff6164dc": [
+   "sikma_strecha: kreslí flat, vodorovných rovin 1%, strmých 84%, rozdíl osvětlení 2.6, stromy 0%"
+  ],
+  "c8e51148-fabf-4f8a-9b25-d50a49a7d89a": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 85%, strmých 0%, rozdíl osvětlení 0.5, stromy 3%"
+  ],
+  "dc5f0b43-adfc-4c3b-a7ad-a3ded9f33ba7": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 28%, strmých 0%, rozdíl osvětlení 0.4, stromy 7%"
+  ],
+  "207f3bce-1512-4d36-818c-86ae6c84a7f1": [
+   "plocha_strecha: kreslí gabled, vodorovných rovin 46%, strmých 0%, rozdíl osvětlení 1.0, stromy 7%"
   ]
  }
 }

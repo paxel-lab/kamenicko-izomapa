@@ -32,6 +32,13 @@ Tento repozitář je fork s nastavením obce Kamenice (`mesto.json`, `assets/`),
   `assets/auto_upresneni.json`; `upresneni.json` a dominanty mají vždy přednost, hlídá to `nastroje/rucni_stavby.py`.
   Postup: `dmp_fetch.py`, `nastroje/dmpok_tfw.py`, `dmp_vysky.py`, `nastroje/tvary_strech.py`, `nastroje/stromy_orto.py`,
   `nastroje/kontrola_kamenice.py --oprav`, `sh nastroje/stavba_kamenice.sh 1`, `nastroje/prehled_zmen.py`, `./nahrat.sh`.
+- **Balík 23. 12. 2026:** 25 vlastních modelů staveb v `pamatky/` podle vlastních fotek (úřad, školy a školky, kostely, zámky, rozhledny,
+  střediska a domy), schválených v dashboardu (`npm run pamatky`). Fotky a podklady v repu nejsou. Kontrola pozná i ploché a šikmé střechy
+  bez změřeného tvaru (`plocha_strecha`, `sikma_strecha`; přesnost: `nastroje/kontrola_kamenice.py --lad`), výšky stromů bere
+  `nastroje/stromy_vysky.py` z povrchu 2025. Průhledy přes stromy ke stavbám jsou v seznamu `_VYHLEDY` v `assets/custom_prep.py`:
+  strom se jen skryje, pořadí ostatních zůstává. Stavba u kraje čtverce ho mění i u sousedů, proto po úpravě `prep.py` všech dotčených čtverců.
+  Nový model: `pamatky/sestav.py`, `pamatky/nahled.mjs`, `pamatky/pred_po.mjs`, schválení v dashboardu, `python pamatky/schvalit.py`
+  a `sh nastroje/stavba_kamenice.sh 2` (kreslí jen změněné čtverce).
 
 **Jízdní řády:** `python nastroje/obnov_jizdni_rady.py` stáhne řády PID (platí 14 dní), zkontroluje je a nahraje jen `mhd.json`; `--bez-nahrani` je zkouška. Na Pavlově počítači ho spouští naplánovaná úloha Windows „Izomapa Kamenice - jizdni rady“ jednou za 14 dní. Druh autobusu (kloubový, standardní) dává `api/autobusy` ve Workeru `letadla/`, volba `"autobusy_zive"` v `mesto.json`.
 

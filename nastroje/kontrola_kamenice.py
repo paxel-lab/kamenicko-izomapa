@@ -1,6 +1,7 @@
 # Automatická kontrola budov Kamenice: co mapa opravdu kreslí (build/**/scene.json) proti datům ČÚZK (povrch DMP OK minus terén
 # DMR 5G, RÚIAN, ortofoto). Spouštět z kořene repa po prep.py všech čtverců:
 #   python nastroje/kontrola_kamenice.py            jen kontrola -> build/kontrola/neshody.csv, souhrn.json
+#   python nastroje/kontrola_kamenice.py --lad      přesnost rozpoznání plochých a šikmých střech -> build/kontrola/presnost_strech.json
 #   python nastroje/kontrola_kamenice.py --oprav    jisté neshody navíc zapíše do assets/auto_upresneni.json (přidává k dřívějším)
 # assets/upresneni.json a dominanty mají přednost, ručně upravené stavby se vynechávají (nastroje/rucni_stavby.py).
 import csv, glob, json, os, subprocess, sys, urllib.parse
@@ -9,6 +10,13 @@ import numpy as np, shapely
 
 AUTO = 'assets/auto_upresneni.json'
 VYSKA, ZEM, PREKRYV, CHYBI = 1.5, 1.2, 0.7, 0.1      # m rozdílu, m nad terénem, podíl zdvojení, podíl překryvu chybějící stavby
+# střecha bez změřeného tvaru: podíl vodorovných rovin v povrchu DMP OK a rozdíl osvětlení polovin na ortofotu (v násobcích rozptylu
+# uvnitř poloviny). Prahy vyladěné na polovině budov se změřeným tvarem, přesnost na druhé polovině vypíše --lad
+# (tam jsou jen jednoduché střechy). U domů bez tvaru je hodně střech zčásti plochých a zčásti šikmých: ty vyřadí až podíl strmých ploch,
+# jeho práh je z 49 domů posouzených okem 23. 12. 2026 (z 19 případů, které projdou, je 18 opravdu plochých)
+ROVIN_PLOCHA, ROVIN_JISTE, STRME_MAX, ROVIN_SIKMA, LIS_PLOCHA, LIS_SIKMA, STROM_MAX = 0.15, 0.2, 0.4, 0.05, 1.2, 2.0, 0.1
+# střechy bez změřeného tvaru posouzené na ortofotu (nastroje/strechy_okem.json): id -> tvar, null = nechat, jak je. Má přednost před měřením
+OKEM = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'strechy_okem.json'), encoding='utf-8'))
 # prohlédnuto okem na ortofotu a vyřazeno z automatických oprav: id -> důvod (v CSV zůstává jako nejisté)
 VYNECH = {'ruian-150648511': 'obrys leží zčásti na sousední velké bílé hale'}
 # nejisté případy potvrzené okem na ortofotu (druhý zdroj k měření): id -> co je vidět
@@ -45,6 +53,43 @@ def strecha(z):
     """z: r, tvar (změřený nebo None), orto ('plocha' | 'sikma' | None), stromy, rucni -> None nebo (jisté?, tvar)"""
     if z['rucni'] or not z['tvar'] or (z['r'] == 'flat') == (z['tvar'] == 'flat'): return None
     return z['orto'] == ('plocha' if z['tvar'] == 'flat' else 'sikma') and not z['stromy'], z['tvar']
+
+
+def plocha_strecha(z):
+    """střecha bez změřeného tvaru; z: r (kreslený tvar), tvar (změřený nebo None), roviny a strme (podíl plochy se sklonem do 6° a 15–50°, DMP OK),
+    lis (rozdíl osvětlení polovin, ortofoto; None = nejde poznat), stromy (podíl půdorysu pod korunami), rucni
+    -> None nebo (jisté?, 'flat' | 'gabled'). Povrch musí neshodu ukázat vždy, jisté je to jen s ortofotem a bez stromů"""
+    if z['rucni'] or z['tvar'] or z['roviny'] is None: return None
+    cisto = z['stromy'] < STROM_MAX
+    if z['r'] != 'flat' and z['roviny'] >= ROVIN_PLOCHA: return bool(cisto and z['lis'] is not None and z['lis'] <= LIS_PLOCHA and z['roviny'] >= ROVIN_JISTE and z['strme'] <= STRME_MAX), 'flat'
+    if z['r'] == 'flat' and z['roviny'] <= ROVIN_SIKMA and z['lis'] is not None and z['lis'] >= LIS_SIKMA: return bool(cisto), 'gabled'
+    return None
+
+
+def roviny(x, y, h, strom=None):
+    """(podíl plochy střechy ve vodorovných rovinách, podíl strmých ploch 15–50°) podle místního sklonu v okně 2,5 × 2,5 m; vodorovné jsou
+    roviny se sklonem do 6°, i když leží v různých výškách. Okna přes
+    okraj půdorysu, zem a koruny (strom = maska pixelů) se nepočítají; None = málo měření. x, y, h: pixely DMP OK po 0,5 m"""
+    u = h > 1.5 if strom is None else (h > 1.5) & ~strom
+    if u.sum() < 25: return None
+    c, r = np.round((x - x.min()) / .5).astype(int), np.round((y - y.min()) / .5).astype(int)
+    G = np.full((r.max() + 5, c.max() + 5), np.nan); G[r[u] + 2, c[u] + 2] = h[u]
+    W = np.lib.stride_tricks.sliding_window_view(G, (5, 5)).reshape(-1, 25); W = W[np.isfinite(W).sum(1) >= 20]
+    if len(W) < 20: return None
+    d = np.arange(-2, 3) * .5; dx, dy = np.tile(d, 5), np.repeat(d, 5); W = np.where(np.isfinite(W), W, np.nanmean(W, 1)[:, None])
+    s = np.degrees(np.arctan(np.hypot((W * dx).sum(1), (W * dy).sum(1)) / (dx ** 2).sum())); return float((s <= 6).mean()), float(((s > 15) & (s < 50)).mean())
+
+
+def osvetleni(L, x, y, osa, stred):
+    """jak zřetelně se střecha dělí na dvě různě osvětlené poloviny (rozdíl mediánů / rozptyl uvnitř polovin, větší z obou os). Panely,
+    světlíky a atiky zvětší rozptyl uvnitř poloviny, proto samy šikmou střechu nedělají; None = málo pixelů"""
+    q = lambda v: np.subtract(*np.percentile(v, [75, 25])) / 1.35; nej = None
+    for n in (osa, (-osa[1], osa[0])):
+        t = (x - stred[0]) * n[0] + (y - stred[1]) * n[1]
+        for s in (-.12, 0, .12):                                    # hřeben nemusí být přesně uprostřed
+            a, b = L[t > s * np.ptp(t) + .5], L[t < s * np.ptp(t) - .5]
+            if min(len(a), len(b)) >= 12: nej = max(nej or 0, abs(np.median(a) - np.median(b)) / (np.sqrt((q(a) ** 2 + q(b) ** 2) / 2) + 3))
+    return None if nej is None else float(nej)
 
 
 def zborena(z):
@@ -150,6 +195,15 @@ class Orto:
             kontr = max(kontr, abs(np.median(a) - np.median(b)))
         return 'sikma' if kontr >= 14 else 'plocha' if kontr <= 6 and np.percentile(L, 80) - np.percentile(L, 20) < 30 else None
 
+    def lis(self, poly):
+        """osvetleni() střechy bez zelených pixelů; None = nejde poznat"""
+        px, x, y = self.pixely(poly, -0.8)
+        if len(px) < 40: return None
+        z = (px[:, 1] > px[:, 0] + 5) & (px[:, 1] > px[:, 2] + 5)
+        if z.mean() > 0.3 or (~z).sum() < 40: return None
+        o = list(poly.minimum_rotated_rectangle.exterior.coords); e = np.subtract(o[1], o[0])
+        return osvetleni(px[~z].mean(1), x[~z], y[~z], e / (np.hypot(*e) or 1), (poly.centroid.x, poly.centroid.y))
+
     def prazdno(self, poly):
         """na místě stavby není střecha: tráva, nebo stejný povrch jako okolí"""
         a, *_ = self.pixely(poly); b, *_ = self.pixely(shapely.difference(shapely.buffer(poly, 5), shapely.buffer(poly, 1)))
@@ -188,6 +242,46 @@ class Koruny:
                 np.savez(f, a=np.packbits(a), t=a.shape)
             with np.load(f) as z: self.pamet[(tx, ty)] = (z['a'], tuple(z['t']))
         a, t = self.pamet[(tx, ty)]; return np.unpackbits(a, count=int(np.prod(t))).reshape(t).astype(bool)
+
+
+def koruny_bodu(K, xy):
+    """(maska korun v bodech xy EPSG:5514, podíl bodů pod zelení); bez ortofota vše pod stromy"""
+    k = K.k; lon, lat = k.T.transform(xy[:, 0], xy[:, 1]); x, y = k.geo.to_local(np.asarray(lon), np.asarray(lat)); out = np.zeros((2, len(xy)), bool)
+    c, r = ((np.asarray(x) - k.X0) / 0.2).astype(int), ((k.Y1 - np.asarray(y)) / 0.2).astype(int)
+    for tx, ty in set(zip(c // 1500 * 1500, r // 1500 * 1500)):
+        m = K.maska(tx, ty)
+        if m is None: return np.ones(len(xy), bool), 1.0
+        q = (c // 1500 * 1500 == tx) & (r // 1500 * 1500 == ty); out[:, q] = m[:, np.clip(r[q] - ty, 0, m.shape[1] - 1), np.clip(c[q] - tx, 0, m.shape[2] - 1)]
+    return out[0], float(max(out[0].mean(), out[1].mean() / 2))
+
+
+def mereni_strechy(H, K, O, poly):
+    """vstup pro plocha_strecha() z pixelů DMP OK (H = (výšky, souřadnice)) a ortofota (poly v místních metrech)"""
+    h, a = H; rv = roviny(a[:, 0], a[:, 1], h); z = {'roviny': rv and rv[0], 'strme': rv and rv[1], 'lis': None, 'stromy': 1.0}
+    if rv is None: return z
+    m, z['stromy'] = koruny_bodu(K, a[:, :2]); z['lis'] = O.lis(poly)
+    if m.any(): rv = roviny(a[:, 0], a[:, 1], h, m); z['roviny'], z['strme'] = rv or (None, None)
+    return z
+
+
+def ladeni(koren='build'):
+    """přesnost plocha_strecha() na budovách se změřeným tvarem, zvlášť na ladicí a ověřovací polovině (dělí je otisk id)"""
+    import geo, hashlib
+    from pyproj import Transformer
+    T = Transformer.from_crs(4326, 5514, always_xy=True); TV = json.load(open('assets/tvary_strech.json')); M = list(nacti_mapu(koren).values()); RU = nacti_ruian()
+    kr = lambda g: shapely.make_valid(shapely.transform(g, lambda c: np.column_stack(T.transform(c[:, 0], c[:, 1]))))
+    mi = lambda g: shapely.make_valid(shapely.transform(g, lambda c: np.column_stack(geo.to_local(c[:, 0], c[:, 1]))))
+    H = zmer(np.concatenate([kr(np.array([d['poly'] for d in M])), kr(np.array([g for g, _ in RU]))])); lm = mi(np.array([d['poly'] for d in M])); K, O = Koruny(), Orto()
+    S = {n: {'budov': 0, 'plochych': 0, 'plocha_urceno': 0, 'plocha_spravne': 0, 'sikma_urceno': 0, 'sikma_spravne': 0} for n in ('ladici', 'overovaci')}
+    for i, d in sorted(enumerate(M), key=lambda q: (round(q[1]['lon'], 2), q[1]['lat'])):
+        if d['oid'] not in TV or i not in H: continue
+        s = S['overovaci' if int(hashlib.md5(d['oid'].encode()).hexdigest(), 16) % 2 else 'ladici']; je = TV[d['oid']][0] == 'flat'; z = mereni_strechy(H[i], K, O, lm[i])
+        s['budov'] += 1; s['plochych'] += je
+        for r, t, n in (('gabled', 'flat', 'plocha'), ('flat', 'gabled', 'sikma')):
+            if plocha_strecha({**z, 'r': r, 'tvar': None, 'rucni': False}) == (True, t): s[n + '_urceno'] += 1; s[n + '_spravne'] += je == (t == 'flat')
+    for s in S.values():
+        for n in ('plocha', 'sikma'): s[n + '_presnost'] = round(s[n + '_spravne'] / max(1, s[n + '_urceno']), 3)
+    return S
 
 
 def _zmer(P):
@@ -229,7 +323,7 @@ def kontrola(koren='build'):
     tr, tm = shapely.STRtree(pr), shapely.STRtree(pm); O, K, N = Orto(), Koruny(), []
     zelen = lambda k: K.zelen(H[k][1][:, :2])
     def pridej(druh, jiste, vel, d, popis, oprava, **x):
-        N.append({'druh': druh, 'jiste': (bool(jiste) or d['oid'] in POTVRZENO) and d['oid'] not in VYNECH, 'skore': round(vel * d['plocha'], 1), 'velikost': vel, 'id': d['oid'], 'lat': round(d['lat'], 6), 'lon': round(d['lon'], 6),
+        N.append({'druh': druh, 'jiste': (bool(jiste) or (d['oid'] in POTVRZENO and druh not in ('plocha_strecha', 'sikma_strecha'))) and d['oid'] not in VYNECH, 'skore': round(vel * d['plocha'], 1), 'velikost': vel, 'id': d['oid'], 'lat': round(d['lat'], 6), 'lon': round(d['lon'], 6),
                   'plocha': round(d['plocha']), 'ctverec': d['ctverec'], 'nazev': d.get('nazev') or ' '.join(map(str, (d.get('adr') or [])[:1])), 'popis': popis, 'oprava': oprava, **x})
     pocty = {'budov': len(M), 'bez_mereni': 0, 'nad1': 0, 'nad2': 0, 'porovnano': 0, 'tvar_zmeren': sum(d['oid'] in TV for d in M)}
     for i, d in enumerate(M):
@@ -243,11 +337,21 @@ def kontrola(koren='build'):
         q = vyska({**d, 'med': med, 'p90': p90, 'spolehlive': ok and p90 - med <= 4, 'stromy': False}) if med is None or med >= 1.5 else None
         if q:
             strom = je_strom() if q[0] and (v or [0] * 10)[9] != 'laser' else strom
-            pridej('vyska', q[0] and not strom, abs(q[2]), d, f"kreslí {d['kreslena']} m, změřeno {q[1]} m (medián {med}, p90 {p90})", {'h': q[1], **({} if d['r'] == 'flat' else {'rh': hreben(q[1]), 'r': d['r']})}, tvar=d['r'], okap=d['okap'], rh=d['rh'])
+            stary = (v or [0] * 10)[9] == 'laser' and h is not None and abs(h[1] - p90) > VYSKA    # laser 2010 a povrch 2025 se rozcházejí: dům je novější než laser
+            pridej('vyska', q[0] and not strom and not stary, abs(q[2]), d, f"kreslí {d['kreslena']} m, změřeno {q[1]} m (medián {med}, p90 {p90})", {'h': q[1], **({} if d['r'] == 'flat' else {'rh': hreben(q[1]), 'r': d['r']})}, tvar=d['r'], okap=d['okap'], rh=d['rh'])
         t = TV.get(d['oid']); q = strecha({**d, 'tvar': t and t[0], 'orto': None, 'stromy': False})
         if q:
             ot = O.tvar(lm[i]); q = strecha({**d, 'tvar': t[0], 'orto': ot, 'stromy': je_strom() if strom is None else strom})
             pridej('strecha', q[0], 2.0, d, f"kreslí {d['r']}, změřeno {t[0]} (sklon {t[1]}°), ortofoto {ot or 'nejisté'}", {'r': t[0]})
+        if h and not t and not d['rucni']:
+            hr = (roviny(H[i][1][:, 0], H[i][1][:, 1], H[i][0]) or [None])[0]     # koruny se hledají jen tam, kde povrch s mapou nesedí (šetří minuty)
+            if hr is not None and (hr >= 0.8 * ROVIN_PLOCHA if d['r'] != 'flat' else hr <= 2 * ROVIN_SIKMA) and h[2] < 0.5:
+                zs = mereni_strechy(H[i], K, O, lm[i]); q = plocha_strecha({**zs, 'r': d['r'], 'tvar': None, 'rucni': False})
+                if q and d['oid'] in OKEM: q = (OKEM[d['oid']] is not None, OKEM[d['oid']] or q[1])
+                if q:
+                    v_ = round(h[0], 1) if q[1] == 'flat' else round(max(h[1], h[0] + 1), 1)
+                    pridej('plocha_strecha' if q[1] == 'flat' else 'sikma_strecha', q[0], 2.0, d, f"kreslí {d['r']}, vodorovných rovin {zs['roviny']:.0%}, strmých {zs['strme']:.0%}, rozdíl osvětlení {'nejde poznat' if zs['lis'] is None else round(zs['lis'], 1)}, stromy {zs['stromy']:.0%}",
+                           {'r': q[1], 'h': v_, **({} if q[1] == 'flat' else {'rh': round(min(hreben(v_), max(0.8, 2.5 * (h[1] - h[0]))), 1)})})
         if h and h[2] >= 0.9 and not d['rucni']:
             kr_ = sum(shapely.area(shapely.intersection(pm[i], pr[j])) for j in tr.query(pm[i])) / max(pm[i].area, 1)
             q = zborena({'rucni': False, 'nizko': h[2], 'ruian': kr_, 'prazdno': O.prazdno(lm[i]), 'stromy': False})
@@ -292,11 +396,14 @@ def zapis_opravy(N):
         else:
             if all(A['b'].get(i, {}).get(k) == v for k, v in o.items()): continue
             A['b'].setdefault(i, {}).update(o)
+            if A['b'][i].get('r') == 'flat': A['b'][i].pop('rh', None)
         A['duvody'].setdefault(i, []).append(f"{z['druh']}: {z['popis']}"); st[z['druh']] = st.get(z['druh'], 0) + 1
     json.dump(A, open(AUTO, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1); return st
 
 
 if __name__ == '__main__':
+    if '--lad' in sys.argv:
+        S = ladeni(); json.dump(S, open('build/kontrola/presnost_strech.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print(json.dumps(S, ensure_ascii=False, indent=1)); sys.exit()
     N, P = kontrola(); os.makedirs('build/kontrola', exist_ok=True)
     with open('build/kontrola/neshody.csv', 'w', newline='', encoding='utf-8-sig') as f:
         w = csv.writer(f, delimiter=';'); K = ['druh', 'jiste', 'skore', 'velikost', 'id', 'lat', 'lon', 'plocha', 'ctverec', 'nazev', 'popis']; w.writerow(K)

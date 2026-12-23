@@ -1775,14 +1775,16 @@ if LESM is not None:                         # strom jen tam, kde je na ortofotu
         if not (0 <= px_ < TWE and 0 <= py_ < TWE) or LESM[py_, px_]: return True
         return h01('z' + wkey(t[0], t[1])) < 0.3 and _sp.contains(Point(t[0], t[1]))
     trees = [t for t in trees if _ok(t)]
+KORUNA = {}                                         # strom ze snímku -> poloměr koruny v m (8. pole stromu: šířka kresby)
 if os.path.exists('assets/stromy_orto.json'):       # stromy mimo les podle ortofota (nastroje/stromy_orto.py)
-    _so = np.array(json.load(open('assets/stromy_orto.json', encoding='utf-8')), float).reshape(-1, 5)
+    _so = np.array([(*q[:5], q[5] if len(q) > 5 else q[2]) for q in json.load(open('assets/stromy_orto.json', encoding='utf-8'))], float).reshape(-1, 6)   # 6. číslo: výška před nastroje/stromy_vysky.py
     _sx, _sy = (np.asarray(v) for v in to_local(_so[:, 1], _so[:, 0]))
     _k = shapely.contains_xy(EXT, _sx, _sy) & free_v(_sx, _sy)        # ne v budově (+okap), na silnici, ve vodě, na hřišti
     # střed koruny těsně za plotem kurtu by strom postavil na antuku: koruna smí nad hřiště nejvýš polovinou poloměru
     _HR = shapely.unary_union([g for c, g in zip(lu['class'], lu.geom) if c in ('pitch', 'track', 'playground', 'stadium')])
     _k &= ~(shapely.distance(_HR, shapely.points(_sx, _sy)) < 0.5 * _so[:, 4])
     _so, _sx, _sy = _so[_k], _sx[_k], _sy[_k]
+    KORUNA = {(round(float(x), 2), round(float(y), 2)): (round(float(q[4]), 1), float(q[5])) for x, y, q in zip(_sx, _sy, _so)}
     if len(_so) and trees:
         from scipy.spatial import cKDTree
         _FOR = shapely.prepared.prep(shapely.unary_union([g for c, g in zip(land['class'], land.geom)
@@ -1817,7 +1819,8 @@ _drv = [(l, w) for _a, l, c, w, _n in roads if c in DRIVE and c != 'service'] + 
 if _drv:
     _dt = shapely.STRtree([l for l, _w in _drv]); _n0 = len(T)
     def _clear(t):
-        r_ = t[2] * (0.35 if t[3] else 0.45); P_ = Point(t[0], t[1])
+        k_ = KORUNA.get((round(t[0], 2), round(t[1], 2)))              # u změřených podle výšky z hledání stromů, ať nová výška strom u silnice nepřidá ani neubere
+        r_ = (0.35 if t[3] else 0.45) * (k_[1] if k_ else t[2]); P_ = Point(t[0], t[1])
         for k in _dt.query(P_.buffer(r_ + 8)):
             l_, w_ = _drv[k]
             if l_.distance(P_) < w_ / 2 + r_: return False
@@ -1832,7 +1835,9 @@ if trees:
     if _drv: _pros[np.unique(shapely.STRtree(_tp).query([l for l, _w in _drv], predicate='dwithin', distance=12)[1])] = 1
     _les = shapely.unary_union([r.geom for _, r in land.iterrows() if r['class'] in ('forest', 'wood') and r.geom.geom_type != 'Point'])
     shapely.prepare(_les); _pros[shapely.contains(_les, _tp)] = 0
-    for t, p in zip(trees, _pros): t.append(int(p))
+    for t, p in zip(trees, _pros):
+        t.append(int(p))
+        if (t[0], t[1]) in KORUNA: t.append(KORUNA[t[0], t[1]][0])
 print('stromů', len(trees))
 
 # ---------------- hřbitovy: hroby, náhrobky, sochy ----------------

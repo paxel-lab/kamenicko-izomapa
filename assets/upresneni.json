@@ -24,6 +24,53 @@
     "3ce5b7aa-8dea-4254-85c4-f25b78806d25": {
       "h": 5.6,
       "r": "flat"
+    },
+    "db9b2d42-6d25-4751-9199-85adc5b756f3": {
+      "name": "Cukrárna Nová Hospoda",
+      "cls": "cukrárna"
+    },
+    "1ed30cc9-9871-41da-b510-e1376e05ebde": {
+      "name": "Opičárna"
+    },
+    "450a0b4a-8601-46f7-8812-2c86ebd048e3": {
+      "name": "Rozhledna Vlková",
+      "cls": "rozhledna"
+    },
+    "abe65cb6-503a-42fb-b671-c82a5891a6be": {
+      "name": "Školka Kamenice",
+      "cls": "mateřská škola"
+    },
+    "13587eab-b726-4afb-a767-b74cd65b1b0b": {
+      "name": "Škola Sulice",
+      "cls": "škola"
+    },
+    "ddee76a3-d51a-4325-88dc-f8ea73418151": {
+      "name": "Škola Sulice",
+      "cls": "škola"
+    },
+    "02449fe4-01fd-41e6-a545-210158ae1f0a": {
+      "name": "Škola Sulice",
+      "cls": "škola"
+    },
+    "0a014ea6-fa06-4956-b5e4-0e4828127061": {
+      "name": "Školka Želivec",
+      "cls": "mateřská škola"
+    },
+    "ef05ffae-823a-4c94-872c-2fb37f414040": {
+      "name": "Školka Želivec",
+      "cls": "mateřská škola"
+    },
+    "a6029f72-d0a4-461a-8e1d-620122fe97cd": {
+      "name": "Školka Želivec",
+      "cls": "mateřská škola"
+    },
+    "fcd8fc4b-e6dd-49d9-98cf-148cfcf96bc3": {
+      "name": "Školka Želivec",
+      "cls": "mateřská škola"
+    },
+    "51c5b7ed-3f4f-4ac5-bbc9-602103b133a7": {
+      "name": "Škola Kamenice",
+      "cls": "škola"
     }
   },
   "roofs": [
