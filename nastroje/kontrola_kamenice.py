@@ -9,6 +9,20 @@ import numpy as np, shapely
 
 AUTO = 'assets/auto_upresneni.json'
 VYSKA, ZEM, PREKRYV, CHYBI = 1.5, 1.2, 0.7, 0.1      # m rozdílu, m nad terénem, podíl zdvojení, podíl překryvu chybějící stavby
+# prohlédnuto okem na ortofotu a vyřazeno z automatických oprav: id -> důvod (v CSV zůstává jako nejisté)
+VYNECH = {'ruian-150648511': 'obrys leží zčásti na sousední velké bílé hale'}
+# nejisté případy potvrzené okem na ortofotu (druhý zdroj k měření): id -> co je vidět
+POTVRZENO = {
+    'e5d3f7e8-4767-4d48-81c9-75734b4ed7e7': 'staveniště po demolici',
+    '312764a4-04d1-46b8-86d7-0619d4494c16': 'na místě je jen betonová plocha',
+    '368ecf9f-4722-4e63-a060-58e8af30f443': 'odkrytá zemina',
+    '6a16210b-3f6b-497f-9184-6c266ba32d46': 'suť po demolici',
+    '393e1776-9aca-4b64-9145-43f4d7a3b0d5': 'prázdná plocha',
+    'ruian-152791574': 'dům do L na ortofotu',
+    '87627db1-1719-4a52-bf29-3087c5d0731b': 'nízká dlouhá hala bez stromů',
+    '59319bae-3ca5-4bf1-9621-9b107f8ff230': 'nízká dlouhá stavba bez stromů',
+    '135e67de-4461-4919-905d-e79ebcdb94bd': 'nízký dům s valbovou střechou bez stromů'
+}
 URL = 'https://ags.cuzk.gov.cz/arcgis/rest/services/RUIAN/Prohlizeci_sluzba_nad_daty_RUIAN/MapServer/3/query?'
 
 
@@ -20,6 +34,11 @@ def vyska(z):
     d = z['kreslena'] - m
     if abs(d) <= VYSKA: return None
     return bool(z['spolehlive'] and not z['stromy']), round(m, 1), round(d, 1)
+
+
+def hreben(h):
+    """nejvyšší převýšení hřebene nad okapem u domu vysokého h: zeď aspoň 2,4 m, střecha aspoň 0,8 m"""
+    return round(max(0.8, h - 2.4), 1)
 
 
 def strecha(z):
@@ -142,6 +161,36 @@ class Orto:
 
 
 def zmer(P):
+    """jako _zmer, výsledek pro stejné půdorysy a posuny zůstává v build/kontrola/ (opakovaná kontrola po opravách)"""
+    import hashlib, pickle
+    h = hashlib.sha256(open('build/dmpok/posuny.json', 'rb').read()); [h.update(w) for w in shapely.to_wkb(P)]
+    f = f'build/kontrola/mereni_{h.hexdigest()[:16]}.pkl'; os.makedirs('build/kontrola', exist_ok=True)
+    if not os.path.exists(f):
+        r = _zmer(P)
+        with open(f + '.tmp', 'wb') as w: pickle.dump(r, w)
+        os.replace(f + '.tmp', f)
+    with open(f, 'rb') as r: return pickle.load(r)
+
+
+class Koruny:
+    """dmpok.Koruny s maskami korun uloženými v build/kontrola/koruny/ (počítat je u každé budovy znovu trvá minuty)"""
+    def __init__(self):
+        from nastroje import dmpok
+        self.k = dmpok.Koruny(); self.pamet = {}; self.puvodni = self.k.maska; self.k.maska = self.maska; self.zelen = self.k.zelen
+        os.makedirs('build/kontrola/koruny', exist_ok=True)
+
+    def maska(self, tx, ty):
+        if (tx, ty) not in self.pamet:
+            f = f'build/kontrola/koruny/{tx}_{ty}.npz'
+            if not os.path.exists(f):
+                a = self.puvodni(tx, ty)
+                if a is None: return None
+                np.savez(f, a=np.packbits(a), t=a.shape)
+            with np.load(f) as z: self.pamet[(tx, ty)] = (z['a'], tuple(z['t']))
+        a, t = self.pamet[(tx, ty)]; return np.unpackbits(a, count=int(np.prod(t))).reshape(t).astype(bool)
+
+
+def _zmer(P):
     """pro půdorysy v EPSG:5514: {index: (výšky pixelů DMP OK nad terénem opravené o posun, souřadnice pixelů)}"""
     from nastroje import dmpok
     POS = json.load(open('build/dmpok/posuny.json')); K = shapely.difference(shapely.buffer(P, 14), shapely.buffer(P, 1)); A, Z = {}, {}
@@ -170,21 +219,21 @@ def stat(h):
 def kontrola(koren='build'):
     import geo
     from pyproj import Transformer
-    from nastroje import dmpok, ruian, tvary_strech as ts
+    from nastroje import ruian, tvary_strech as ts
     T = Transformer.from_crs(4326, 5514, always_xy=True)
     kr = lambda g: shapely.make_valid(shapely.transform(g, lambda c: np.column_stack(T.transform(c[:, 0], c[:, 1]))))
     mi = lambda g: shapely.make_valid(shapely.transform(g, lambda c: np.column_stack(geo.to_local(c[:, 0], c[:, 1]))))
     M = list(nacti_mapu(koren).values()); RU = nacti_ruian()
     DMP = json.load(open('assets/dmp_vysky.json')); VSE = json.load(open('build/dmp_vysky.json')); TV = json.load(open('assets/tvary_strech.json'))
     pm, pr = kr(np.array([d['poly'] for d in M])), kr(np.array([g for g, _ in RU])); H = zmer(np.concatenate([pm, pr])); lm, lr = mi(np.array([d['poly'] for d in M])), mi(np.array([g for g, _ in RU]))
-    tr, tm = shapely.STRtree(pr), shapely.STRtree(pm); O, K, N = Orto(), dmpok.Koruny(), []
+    tr, tm = shapely.STRtree(pr), shapely.STRtree(pm); O, K, N = Orto(), Koruny(), []
     zelen = lambda k: K.zelen(H[k][1][:, :2])
     def pridej(druh, jiste, vel, d, popis, oprava, **x):
-        N.append({'druh': druh, 'jiste': bool(jiste), 'skore': round(vel * d['plocha'], 1), 'velikost': vel, 'id': d['oid'], 'lat': round(d['lat'], 6), 'lon': round(d['lon'], 6),
+        N.append({'druh': druh, 'jiste': (bool(jiste) or d['oid'] in POTVRZENO) and d['oid'] not in VYNECH, 'skore': round(vel * d['plocha'], 1), 'velikost': vel, 'id': d['oid'], 'lat': round(d['lat'], 6), 'lon': round(d['lon'], 6),
                   'plocha': round(d['plocha']), 'ctverec': d['ctverec'], 'nazev': d.get('nazev') or ' '.join(map(str, (d.get('adr') or [])[:1])), 'popis': popis, 'oprava': oprava, **x})
     pocty = {'budov': len(M), 'bez_mereni': 0, 'nad1': 0, 'nad2': 0, 'porovnano': 0, 'tvar_zmeren': sum(d['oid'] in TV for d in M)}
     for i, d in enumerate(M):
-        if d['oid'] not in DMP and not d['rucni']: pocty['bez_mereni'] += 1
+        if d['oid'] not in DMP and not d['rucni'] and not d['oid'].startswith('ruian-'): pocty['bez_mereni'] += 1
         v = VSE.get(d['oid']); h = stat(H[i][0]) if i in H else None; ok = d['oid'] in DMP
         # výška: spolehlivé měření z dmp_vysky.py, jinak vlastní (to je vždy nejisté)
         med, p90 = DMP[d['oid']] if ok else (h[0], h[1]) if h else (None, None)
@@ -194,7 +243,7 @@ def kontrola(koren='build'):
         q = vyska({**d, 'med': med, 'p90': p90, 'spolehlive': ok and p90 - med <= 4, 'stromy': False}) if med is None or med >= 1.5 else None
         if q:
             strom = je_strom() if q[0] and (v or [0] * 10)[9] != 'laser' else strom
-            pridej('vyska', q[0] and not strom, abs(q[2]), d, f"kreslí {d['kreslena']} m, změřeno {q[1]} m (medián {med}, p90 {p90})", {'h': q[1]}, tvar=d['r'], okap=d['okap'], rh=d['rh'])
+            pridej('vyska', q[0] and not strom, abs(q[2]), d, f"kreslí {d['kreslena']} m, změřeno {q[1]} m (medián {med}, p90 {p90})", {'h': q[1], **({} if d['r'] == 'flat' else {'rh': hreben(q[1]), 'r': d['r']})}, tvar=d['r'], okap=d['okap'], rh=d['rh'])
         t = TV.get(d['oid']); q = strecha({**d, 'tvar': t and t[0], 'orto': None, 'stromy': False})
         if q:
             ot = O.tvar(lm[i]); q = strecha({**d, 'tvar': t[0], 'orto': ot, 'stromy': je_strom() if strom is None else strom})
@@ -217,10 +266,10 @@ def kontrola(koren='build'):
         if q is None: continue
         poly = max(shapely.get_parts(g), key=lambda q_: q_.area) if g.geom_type != 'Polygon' else g; ll = poly.simplify(2e-6)
         h, xyz = H[k]; t = ts.tvar(pr[j], np.column_stack([xyz[:, :2], h]), 0.0)[0] if pr[j].geom_type == 'Polygon' else None
-        r = t or ('flat' if p90 - med < 0.6 else 'gabled'); barva = None; px, *_ = O.pixely(lr[j], -0.4); barva = O.s.roof_color(px) if len(px) >= 20 else None
+        r = 'flat' if ar > 650 else t or ('flat' if p90 - med < 0.6 else 'gabled'); barva = None; px, *_ = O.pixely(lr[j], -0.4); barva = O.s.roof_color(px) if len(px) >= 20 else None
         c5 = O.s.tone({'x': barva}).get('x') if barva else None
         zapis = {'id': f"ruian-{at['kod']}", 'poly': [[round(la, 7), round(lo, 7)] for lo, la in list(ll.exterior.coords)[:-1]], 'h': med if r == 'flat' else round(max(p90, med + 1), 1), 'r': r,
-                 'cls': ruian.trida(at.get('zpusobvyuzitikod')) or 'service', **({'rc': c5} if c5 else {})}
+                 **({} if r == 'flat' else {'rh': hreben(max(p90, med + 1))}), 'cls': ruian.trida(at.get('zpusobvyuzitikod')) or 'service', **({'rc': c5} if c5 else {})}
         ch = geo.chunk_of(c.x, c.y)
         pridej('chybejici', q, zapis['h'], {'oid': zapis['id'], 'plocha': ar, 'lat': g.centroid.y, 'lon': g.centroid.x, 'ctverec': f'{ch[0]},{ch[1]}', 'nazev': None}, f"RÚIAN {at['kod']}, {ar:.0f} m², povrch {med} m (p90 {p90}), překryv s mapou {prekr:.0%}", {'custom_bld': zapis})
     N.sort(key=lambda z: -z['skore']); return N, pocty

@@ -944,7 +944,7 @@ if len(bld) and UP.get('custom_bld'):                   # ručně doplněné dro
     t0 = bld.iloc[0]; rows = []
     for q in UP['custom_bld']:
         g = Polygon([to_local(lo, la) for la, lo in q['poly']])
-        SAT['b'][q['id']] = {k: q[k] for k in ('h', 'r', 'wc', 'rc', 'win') if k in q}
+        SAT['b'][q['id']] = {k: q[k] for k in ('h', 'r', 'rh', 'wc', 'rc', 'win') if k in q}
         rows.append({**t0.to_dict(), 'id': q['id'], 'class': q.get('cls', 'service'), 'subtype': None, 'names': {'primary': q.get('name')} if q.get('name') else None, 'height': q['h'], 'num_floors': float('nan'), 'roof_shape': q.get('r', 'flat'), 'geom': g, 'geometry': None})
     bld = pd.concat([bld, pd.DataFrame(rows)], ignore_index=True)
 WALLS = [(232, 220, 192), (241, 234, 216), (217, 201, 163), (230, 211, 179), (214, 208, 196), (239, 230, 207),
@@ -1400,6 +1400,7 @@ for _, r in bld.iterrows():
             # bez typu a laseru: malá stavba (chatka v kempu, zahradní domek) přízemní, ne dvoupatrová
             if total is None: total = 2.8 if area < 30 else ((vychozi_zdi(area) if c in ('', 'yes') and r.id not in DMP else 6.0) + roofh) if area < 300 else 9.0
         if dsp and 'rh' in dsp and parts: roofh = float(dsp['rh'])
+        elif 'rh' in so and parts and not lm: roofh = min(roofh, float(so['rh']))      # nízký dům s mírnou střechou: hřeben nejvýš tolik m nad okapem
         eave = max(2.2, total - roofh) if rs != 'flat' else max(2.2, total)
         if dsp and 'h' in dsp: eave = float(dsp['h'])
         xs_, ys_ = np.array(p.exterior.coords).T

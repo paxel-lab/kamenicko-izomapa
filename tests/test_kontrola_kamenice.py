@@ -17,6 +17,9 @@ class Kontrola(unittest.TestCase):
         self.assertIsNone(k.vyska({**V, 'rucni': True})); self.assertIsNone(k.vyska({**V, 'kreslena': 7.5})); self.assertIsNone(k.vyska({**V, 'med': None}))
         self.assertIsNone(k.vyska({**V, 'r': 'gabled', 'p90': 8.0}))                     # šikmá se měří u hřebene
 
+    def test_hreben(self):
+        self.assertEqual(k.hreben(5.0), 2.6); self.assertEqual(k.hreben(2.5), 0.8)
+
     def test_strecha(self):
         self.assertEqual(k.strecha(S), (True, 'gabled')); self.assertEqual(k.strecha({**S, 'r': 'hipped', 'tvar': 'flat', 'orto': 'plocha'}), (True, 'flat'))
         self.assertFalse(k.strecha({**S, 'orto': None})[0]); self.assertFalse(k.strecha({**S, 'orto': 'plocha'})[0]); self.assertFalse(k.strecha({**S, 'stromy': True})[0])
