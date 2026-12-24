@@ -32,8 +32,10 @@
   const isMobile = () => matchMedia('(max-width: 640px)').matches;
   let uiDepth = 0, uiPop = false, uiBackAt = 0, uiSelf = 0;
   const state = { season: 'summer', night: 0, weather: 'clear', sel: null, hover: null, wip: false };
-  const hashTokens = (location.hash || '').slice(1).split('@')[0].split('-');
+  // výchozí období podle měsíce (mesto.json "vychozi_obdobi", např. {"12": "zima"}); období v odkazu má přednost
   const SEASON_TOKEN = { jaro: 'spring', leto: 'summer', podzim: 'autumn', zima: 'winter' };
+  state.season = SEASON_TOKEN[({{VYCHOZI_OBDOBI}})[new Date().getMonth() + 1]] || state.season;
+  const hashTokens = (location.hash || '').slice(1).split('@')[0].split('-');
   for (const t of hashTokens) { if (SEASON_TOKEN[t]) state.season = SEASON_TOKEN[t]; if (t === 'noc') state.night = 1; if (t === 'soumrak') state.night = 0.42; if (t === 'vse') state.wip = true; }
   if (state.season === 'winter') state.weather = 'snow';
   const WIP = Object.values(TILES.chunks || {}).some((c) => c.status !== 'hotovo');

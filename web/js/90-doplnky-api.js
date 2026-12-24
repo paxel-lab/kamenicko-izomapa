@@ -121,6 +121,8 @@
       for (const g of cam.grounds) { x0 = Math.min(x0, g.cx - cam.half); x1 = Math.max(x1, g.cx + cam.half); y0 = Math.min(y0, g.cy - cam.half); y1 = Math.max(y1, g.cy + cam.half); }
       return [x0, y0, x1, y1];
     },
+    // auta z dopravy nakreslená v tomto snímku: { id: stálý objekt auta, typ (car, van, truck…), x, y, z střed na silnici, fx, fy směr jízdy }
+    auta: () => AUTA.map(([c, o]) => { const L = Math.hypot(o.dx, o.dy) || 1, fx = o.dx / L * o.dirSign, fy = o.dy / L * o.dirSign, x = o.x + fy * o.lane, y = o.y - fx * o.lane; return { id: c, typ: c.t, x, y, z: o.z ?? gz(x, y), fx, fy }; }),
     redraw() {},                                        // mapa se kreslí každý snímek; háček je tu kvůli doplňkům sdíleným s mapami, které kreslí úsporně
   };
   let loadPlugin = () => Promise.resolve(false);        // Izomapa.loadPlugin: doplněk na požádání (skutečná funkce níž, když mapa nějaké doplňky má)

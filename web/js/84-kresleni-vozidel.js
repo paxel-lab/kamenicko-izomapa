@@ -67,6 +67,7 @@
   // velká vozidla (autobus, tramvaj, vlak, kamion, sypač) nakreslená v tomto snímku: lidé za nimi se nekreslí (hidden v 89-kresleni.js).
   // Obrys = konvexní obal kvádru vozu v bodech obrázku, d = hloubka středu vozu; maže se na začátku každého snímku (z Liberce, 25. 11. 2026)
   const VOZ_OCC = [];
+  const AUTA = [];                                           // auta nakreslená v tomto snímku [auto, bod silnice] pro doplňky (Izomapa.auta)
   const vozZakryje = (ix, iy, d) => VOZ_OCC.some((b) => b.d < d - 1 && ix >= b.bb[0] && ix <= b.bb[2] && iy >= b.bb[1] && iy <= b.bb[3] && inPoly(ix, iy, b.hull));
   const obal = (P) => {                                       // konvexní obal (monotónní řetězec)
     P.sort((a, b) => a[0] - b[0] || a[1] - b[1]);

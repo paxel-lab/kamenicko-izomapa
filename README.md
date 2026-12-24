@@ -40,6 +40,9 @@ Tento repozitář je fork s nastavením obce Kamenice (`mesto.json`, `assets/`),
   Nový model: `pamatky/sestav.py`, `pamatky/nahled.mjs`, `pamatky/pred_po.mjs`, schválení v dashboardu, `python pamatky/schvalit.py`
   a `sh nastroje/stavba_kamenice.sh 2` (kreslí jen změněné čtverce).
 
+**Vánoce (doplněk `santa`):** jen v zimním zobrazení; 1. 12.–6. 1. rozsvícené stromy na místech z `assets/doplnky/santa.json` a vyzdobená auta,
+24. 12. (pražský čas) každé 3 minuty přelet Santy. Dlaždice se nemění, po změně míst stačí `overlay.py` a nahrání. Výchozí období podle měsíce: `"vychozi_obdobi"` v `mesto.json`.
+
 **Jízdní řády:** `python nastroje/obnov_jizdni_rady.py` stáhne řády PID (platí 14 dní), zkontroluje je a nahraje jen `mhd.json`; `--bez-nahrani` je zkouška. Na Pavlově počítači ho spouští naplánovaná úloha Windows „Izomapa Kamenice - jizdni rady“ jednou za 14 dní. Druh autobusu (kloubový, standardní) dává `api/autobusy` ve Workeru `letadla/`, volba `"autobusy_zive"` v `mesto.json`.
 
 ---
