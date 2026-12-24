@@ -58,9 +58,9 @@ class TestDoplnekRallye(unittest.TestCase):
             self.assertEqual(r['config']['vstup']['ikona'], '🏁')
             self.assertEqual(r['config']['server_url'], '')
             self.assertEqual(r['data'], {'trate': []})
-            self.assertEqual([Path(s).name for s in r['scripts']], ['fyzika.js', 'trat.js', 'auto.js', 'zvuk.js', 'rallye.js'])
+            self.assertEqual([Path(s.split('?')[0]).name for s in r['scripts']], ['fyzika.js', 'trat.js', 'auto.js', 'zvuk.js', 'rallye.js'])
             for s in r['scripts'] + r['styles']:
-                self.assertTrue((tmp / 'site' / s).is_file(), s)
+                self.assertTrue((tmp / 'site' / s.split('?')[0]).is_file(), s)
 
 
 if __name__ == '__main__':

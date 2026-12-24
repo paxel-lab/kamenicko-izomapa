@@ -1,6 +1,7 @@
 """Univerzální zavaděč doplňků a sdílených knihoven pro izomapu."""
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import shutil
@@ -76,7 +77,7 @@ def _load_hook(hook_path: Path, plugin_id: str) -> Any:
 
 
 def _copy_asset_list(src_dir: Path, dest_dir: Path, url_prefix: str, items: list[str]) -> list[str]:
-    """Zkopíruje bezpečné relativní soubory do cílové složky webu a vrátí jejich URL."""
+    """Zkopíruje bezpečné relativní soubory do cílové složky webu a vrátí jejich URL s otiskem obsahu (?v=…)."""
     urls: list[str] = []
     for rel in items:
         rel_path = Path(rel)
@@ -88,7 +89,8 @@ def _copy_asset_list(src_dir: Path, dest_dir: Path, url_prefix: str, items: list
         target = dest_dir / rel_path
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, target)
-        urls.append(f'{url_prefix}/{rel.lstrip("./")}')
+        otisk = hashlib.sha1(src.read_bytes()).hexdigest()[:8]            # prohlížeč si skripty pamatuje den: změněný soubor musí mít novou adresu
+        urls.append(f'{url_prefix}/{rel.lstrip("./")}?v={otisk}')
     return urls
 
 
