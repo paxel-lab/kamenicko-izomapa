@@ -48,6 +48,8 @@ Ukázka kdykoli s `?silvestr` v adrese. Odpaliště si `overlay.py` najde samo p
 
 **Vánoční přáníčka do zpráv:** `node nastroje/prani.mjs` udělá z `assets/prani.json` (mimo git, mohou v něm být adresy) stránky `site/prani/<slug>.html` s vlastním obrázkem náhledu a odkazem na místo v mapě.
 
+**Sdílení budovy:** karta každé budovy má tlačítko Sdílet budovu. Pojmenované budovy mají vlastní obrázek náhledu: `node nastroje/mista_sdileni.mjs` (po renderu nebo změně názvů, pak nahrát).
+
 **Jízdní řády:** `python nastroje/obnov_jizdni_rady.py` stáhne řády PID (platí 14 dní), zkontroluje je a nahraje jen `mhd.json`; `--bez-nahrani` je zkouška. Na Pavlově počítači ho spouští naplánovaná úloha Windows „Izomapa Kamenice - jizdni rady“ jednou za 14 dní. Druh autobusu (kloubový, standardní) dává `api/autobusy` ve Workeru `letadla/`, volba `"autobusy_zive"` v `mesto.json`.
 
 ---
