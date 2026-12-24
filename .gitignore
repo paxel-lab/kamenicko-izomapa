@@ -96,6 +96,7 @@ assets/doplnky/
 !/assets/doplnky/
 /assets/doplnky/*
 !/assets/doplnky/santa.json
+!/assets/doplnky/silvestr.json
 
 # hlášení: vlastní konfigurace a hesla serveru
 /wrangler.jsonc

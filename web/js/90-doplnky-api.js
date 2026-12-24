@@ -146,7 +146,7 @@
       return p;
     };
     // Kdy se doplněk načte ("kdy" v manifest.json nebo v assets/doplnky.json): hned (výchozí) | hash:<text> (adresa obsahuje #…<text>) |
-    // datum:MM-DD..MM-DD | priblizeni | rucne (jen Izomapa.loadPlugin). Nenačtený doplněk návštěvníka nic nestojí.
+    // datum:MM-DD..MM-DD | dotaz:<jméno> (adresa má ?jméno) | priblizeni | rucne (jen Izomapa.loadPlugin); víc podmínek odděluje |. Nenačtený doplněk návštěvníka nic nestojí.
     const hned = Object.values(OV.doplnky).filter((p) => !p.kdy || p.kdy === 'hned');
     layersReady.then(async () => {                       // doplňky „hned“ najednou: nejdřív všechny knihovny, pak skripty v pořadí doplňků
       const libUrls = [];
@@ -171,19 +171,23 @@
       });
     };
     for (const [id, p] of Object.entries(OV.doplnky)) {
-      const kdy = p.kdy || 'hned', [druh, arg = ''] = kdy.split(/:(.*)/), vs = p.config?.vstup;
+      const vs = p.config?.vstup;
       if (vs) {                                          // "vstup" { ikona, popis } v nastavení: tlačítko pro všechny, první klik doplněk stáhne
         const b = document.createElement('button'); b.type = 'button'; b.className = 'px-btn dop-vstup'; b.dataset.doplnek = id;
         b.textContent = String(vs.ikona || '•'); b.title = String(vs.popis || id); b.setAttribute('aria-label', b.title);
         b.addEventListener('click', () => loadPlugin(id), { once: true }); $('pluginTabsSlot').appendChild(b);
       }
-      if (druh === 'hash') { const zk = () => { if (location.hash.includes(arg)) loadPlugin(id); }; zk(); addEventListener('hashchange', zk); }
+      for (const kdy of (p.kdy || 'hned').split('|')) {
+      const [druh, arg = ''] = kdy.split(/:(.*)/);
+      if (druh === 'dotaz') { if (new URLSearchParams(location.search).has(arg)) loadPlugin(id); }
+      else if (druh === 'hash') { const zk = () => { if (location.hash.includes(arg)) loadPlugin(id); }; zk(); addEventListener('hashchange', zk); }
       else if (druh === 'datum') {                       // sezónní doplněk, i přes Nový rok (12-01..01-06)
         const [od, po] = arg.split('..'), dnes = new Intl.DateTimeFormat('sv-SE').format(new Date()).slice(5);
         if (od && po && (od <= po ? dnes >= od && dnes <= po : dnes >= od || dnes <= po)) loadPlugin(id);
       } else if (kdy === 'priblizeni') {                 // až když jsou vidět domy (stejný práh jako data čtverců)
         const zk = () => { if (viewer.viewport.getBounds(true).width <= 1.3) { viewer.removeHandler('animation-finish', zk); loadPlugin(id); } };
         viewer.addHandler('animation-finish', zk); layersReady.then(zk);
+      }
       }
     }
   }

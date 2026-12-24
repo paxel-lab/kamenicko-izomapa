@@ -196,7 +196,7 @@ def load_and_run_plugins(
             'styles': styles,
             'data': public_data,
         }
-        kdy = str(merged_cfg.get('kdy') or manifest.get('kdy') or 'hned')   # kdy prohlížeč doplněk stáhne: hned | hash:<text> | datum:MM-DD..MM-DD | priblizeni | rucne
+        kdy = str(merged_cfg.get('kdy') or manifest.get('kdy') or 'hned')   # kdy prohlížeč doplněk stáhne: hned | hash:<text> | datum:MM-DD..MM-DD | dotaz:<jméno> | priblizeni | rucne, víc podmínek odděluje |
         if kdy != 'hned':
             entry['kdy'] = kdy
         if lib_ids:
