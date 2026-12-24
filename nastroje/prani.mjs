@@ -1,7 +1,7 @@
 // Vánoční přáníčka pro WhatsApp a další: z assets/prani.json udělá site/prani/<slug>.html (náhled pro sdílení a přesměrování do mapy)
 // a site/prani/<slug>.jpg (1200×630: noční zimní mapa, strom a Santa letící nad místem). Potřebuje postavený site/ a doplněk santa.
 //   node nastroje/prani.mjs [slug …]
-//   node nastroje/prani.mjs --snimky [slug …]   jen snímky animace do build/prani/<slug>/, složí je nastroje/prani_gif.py
+//   node nastroje/prani.mjs --snimky [slug …]   jen snímky animace do build/prani/<slug>/, složí je nastroje/prani_video.mjs
 // assets/prani.json (není v gitu, mohou v něm být soukromé adresy): [{ slug, lat, lon, km (šířka obrázku), titulek, popis, nadpis, podnadpis, odkaz_km, zdroj_y (kde v obrázku místo leží, výchozí 540), santa: [x, y] v obrázku, tma (0–1, výchozí 1), postavy: [lat, lon] rodinka před domem }]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -53,10 +53,10 @@ async function jedno(P) {
     await document.fonts.ready; await cekej(5000);
   }, [P, SNIMKY]);
   if (SNIMKY) {                                                          // smyčka: začíná Santou uprostřed, odletí vlevo a znovu přiletí zprava
-    const dir = path.join('build', 'prani', P.slug), N = 78, CESTA = 2150, x0 = (P.santa || [600])[0]; fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+    const dir = path.join('build', 'prani', P.slug), N = 177, CESTA = 2150, x0 = (P.santa || [600])[0]; fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
     for (let i = 0; i < N; i++) {
       let d = CESTA * i / N; if (x0 - d < -560) d -= CESTA;
-      await page.evaluate(([d, i]) => new Promise((ok) => { window.__cas = window.__anim.cas + d * window.__anim.naPx; window.__perf = 1e6 + i * 80; requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(ok))); }), [d, i]);
+      await page.evaluate(([d, i]) => new Promise((ok) => { window.__cas = window.__anim.cas + d * window.__anim.naPx; window.__perf = 1e6 + i * 1000 / 30; requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(ok))); }), [d, i]);
       await page.screenshot({ path: path.join(dir, `${String(i).padStart(3, '0')}.png`) });
     }
     await page.close(); return console.log(P.slug, N, 'snímků');
