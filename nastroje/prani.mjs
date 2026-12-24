@@ -1,7 +1,7 @@
 // Vánoční přáníčka pro WhatsApp a další: z assets/prani.json udělá site/prani/<slug>.html (náhled pro sdílení a přesměrování do mapy)
 // a site/prani/<slug>.jpg (1200×630: noční zimní mapa, strom a Santa letící nad místem). Potřebuje postavený site/ a doplněk santa.
 //   node nastroje/prani.mjs [slug …]
-// assets/prani.json (není v gitu, mohou v něm být soukromé adresy): [{ slug, lat, lon, km (šířka obrázku), titulek, popis, nadpis, podnadpis, odkaz_km, zdroj_y (kde v obrázku místo leží, výchozí 540), santa: [x, y] v obrázku, tma (0–1, výchozí 1) }]
+// assets/prani.json (není v gitu, mohou v něm být soukromé adresy): [{ slug, lat, lon, km (šířka obrázku), titulek, popis, nadpis, podnadpis, odkaz_km, zdroj_y (kde v obrázku místo leží, výchozí 540), santa: [x, y] v obrázku, tma (0–1, výchozí 1), postavy: [lat, lon] rodinka před domem }]
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,7 +22,7 @@ fs.mkdirSync(path.join(SITE, 'prani'), { recursive: true });
 const browser = await chromium.launch();
 
 async function jedno(P) {
-  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  const dotaz = P.postavy ? `?postavy=${P.postavy.join(',')}` : '', page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   await page.addInitScript(() => {                                       // celou dobu Štědrý den, ať je doplněk zapnutý
     const D = Date, posun = D.parse('2026-12-24T17:00:00+01:00') - D.now(); window.__cas = null;
     const ted = () => window.__cas ?? D.now() + posun;
@@ -33,7 +33,7 @@ async function jedno(P) {
     if (n === js) throw new Error('santa.js se změnil, uprav nastroje/prani.mjs');
     r.fulfill({ contentType: 'text/javascript', body: n });
   });
-  await page.goto(`http://127.0.0.1:${server.address().port}/#zima-noc@${P.lat},${P.lon},${P.km}`, { waitUntil: 'load' });
+  await page.goto(`http://127.0.0.1:${server.address().port}/${dotaz}#zima-noc@${P.lat},${P.lon},${P.km}`, { waitUntil: 'load' });
   await page.waitForFunction(() => window.IzoSanta, null, { timeout: 60000 });
   await page.addStyleTag({ content: '#panel,#fold,#minimap,#scale,#mbar,#card,#toast,#follow,.px-btn,.izomapa-slot-tabs{display:none!important} #prani{position:fixed;inset:0;z-index:99999;pointer-events:none;text-align:center;font-family:var(--display);color:#fff;box-shadow:inset 0 0 0 10px #c8302a,inset 0 0 0 16px #f2c23c;background:linear-gradient(rgba(12,16,40,.82),rgba(12,16,40,0) 42%)} #prani b{display:block;font-weight:600;font-size:92px;line-height:1;margin-top:40px;color:#ffe08a;text-shadow:5px 5px 0 #7a1712} #prani i{display:block;font-style:normal;font-size:38px;margin-top:10px;text-shadow:3px 3px 0 #10142c}' });
   await page.evaluate(async (P) => {
@@ -61,7 +61,7 @@ async function jedno(P) {
   await page.screenshot({ path: jpg, type: 'jpeg', quality: 86 });
   await page.close();
   // WhatsApp i mezipaměti si obrázek pamatují podle adresy, změněný proto dostane novou
-  const v = crypto.createHash('sha1').update(fs.readFileSync(jpg)).digest('hex').slice(0, 8), url = `${WEB}/prani/${P.slug}.html`, cil = `../#zima-noc@${P.lat},${P.lon},${P.odkaz_km || P.km}`;
+  const v = crypto.createHash('sha1').update(fs.readFileSync(jpg)).digest('hex').slice(0, 8), url = `${WEB}/prani/${P.slug}.html`, cil = `../${dotaz}#zima-noc@${P.lat},${P.lon},${P.odkaz_km || P.km}`;
   fs.writeFileSync(path.join(SITE, 'prani', `${P.slug}.html`), `<!doctype html>
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>${E(P.titulek)}</title>

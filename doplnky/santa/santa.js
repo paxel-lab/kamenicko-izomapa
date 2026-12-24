@@ -154,6 +154,45 @@
     });
   }
 
+  // ---------- postavičky z přáníčka: ?postavy=lat,lon v odkazu (nastroje/prani.mjs), dva dospělí a dvě děti mávají ----------
+  const RODINA = [
+    { c: '#2f5fa8', sala: '#1f2f58', cepice: '#26345a', vlasy: '#5a3a22', nohy: '#2c3040' },
+    { c: '#c8302a', sala: '#7a1c3a', cepice: '#e0629a', vlasy: '#8a5a2c', nohy: '#3a2c44', dlouhe: true },
+    { c: '#2f9a4a', sala: '#1f6a34', cepice: '#ffb52e', vlasy: '#6a4426', nohy: '#2f4a7a', dite: 0 },
+    { c: '#f08a24', sala: '#b04a14', cepice: '#2f7fd0', vlasy: '#a8743a', nohy: '#4a3a2c', dite: 2 },
+  ], PW = 15, PH = 25;
+  function postavicka(k, mava, tma) {
+    return zeSkladu(`p${k}|${mava}|${tma}`, () => {
+      const o = RODINA[k], g = Array.from({ length: PH }, () => Array(PW).fill(null)), d = o.dite === undefined ? 0 : 5 + o.dite, y0 = 2 + d, R = (x, y, w, h, c) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (g[j]?.[i] !== undefined) g[j][i] = c; };
+      const pas = d ? 15 + Math.ceil(o.dite / 2) : 14, bota = PH - 2, KUZE = '#f0bf98';
+      R(6, y0 - 1, 3, 1, '#ffffff'); R(5, y0, 5, 2, o.cepice); R(5, y0 + 2, 5, 1, '#ffffff');       // čepice s bambulí
+      R(5, y0 + 3, 5, 4, KUZE); g[y0 + 4][6] = g[y0 + 4][8] = '#2a1c18'; g[y0 + 6][7] = '#c04a3a'; g[y0 + 5][5] = g[y0 + 5][9] = '#ee9a80';
+      if (o.dlouhe) { R(4, y0 + 2, 1, 7, o.vlasy); R(10, y0 + 2, 1, 7, o.vlasy); } else { g[y0 + 3][5] = g[y0 + 3][9] = o.vlasy; }
+      const tr = y0 + 8; R(4, tr, 7, pas + 3 - tr, o.c); R(5, y0 + 7, 5, 2, o.sala); R(8, y0 + 9, 2, 2, o.sala);
+      if (o.dlouhe) R(4, pas + 3, 7, 2, o.c);
+      R(5, pas + (o.dlouhe ? 5 : 3), 2, bota - pas - 3, o.nohy); R(8, pas + (o.dlouhe ? 5 : 3), 2, bota - pas - 3, o.nohy); R(4, bota, 3, 1, '#241c1c'); R(8, bota, 3, 1, '#241c1c');
+      R(3, tr + 1, 1, 4, o.c); R(3, tr + 5, 1, 1, o.sala);
+      if (mava) { R(11, tr, 1, 2, o.c); R(12, tr - 3, 1, 4, o.c); R(mava === 1 ? 12 : 13, tr - 5, 1, 2, o.sala); } else { R(11, tr + 1, 1, 4, o.c); R(11, tr + 5, 1, 1, o.sala); }
+      const c = document.createElement('canvas'); c.width = PW; c.height = PH; const q = c.getContext('2d'), tm = 1 - tma * 0.07;
+      for (let y = 0; y < PH; y++) for (let x = 0; x < PW; x++) {
+        const b = g[y][x]; if (b) { q.fillStyle = `rgb(${rgb(b).map((v) => Math.round(v * tm))})`; q.fillRect(x, y, 1, 1); continue; }
+        if (g[y][x - 1] || g[y][x + 1] || g[y - 1]?.[x] || g[y + 1]?.[x]) { q.fillStyle = 'rgba(24,20,30,0.9)'; q.fillRect(x, y, 1, 1); }
+      }
+      return c;
+    });
+  }
+  function kresliPostavy(ctx, v, t, P) {
+    const f = 0.95, w = PW * f, h = PH * f, tma = Math.min(4, Math.round(v.night * 4));   // 1 bod kresby = 1 bod mapy, asi dvakrát větší než chodci, ať je poznat
+    if (v.sx < 0.5 || !v.vis(P.p[0], P.p[1], 120)) return;
+    const X = v.ox + P.p[0] * v.sx, Y = v.oy + P.p[1] * v.sx;
+    if (v.night > 0.15) { const q = 90 * v.sx; ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.min(1, v.night); ctx.drawImage(zare(), X - q / 2, Y - q / 4, q, q / 2); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
+    [[0, -22, 0], [1, 22, 0], [2, -7, 2], [3, 8, 3]].forEach(([k, dx, dy]) => {
+      const m = Math.floor(t * 2.5 + k * 1.7), mava = (Math.floor(t / 3) + k) % 4 < 2 || k === 1 ? 1 + m % 2 : 0;
+      ctx.fillStyle = 'rgba(16,20,40,0.28)'; ctx.beginPath(); ctx.ellipse(X + dx * v.sx, Y + dy * v.sx, 5 * v.sx, 2 * v.sx, 0, 0, 7); ctx.fill();
+      ctx.drawImage(postavicka(k, mava, tma), Math.round(X + (dx - w / 2) * v.sx), Math.round(Y + (dy - h + 1.5) * v.sx), Math.round(w * v.sx), Math.round(h * v.sx));
+    });
+  }
+
   // ---------- vyzdobená auta ----------
   const RA = 10, AUTA = new WeakMap(), PODIL = 0.35;
   let vyzd = 0;
@@ -233,9 +272,11 @@
     onInit() {
       const stromy = (Izo.getPluginData(ID)?.stromy || []).map(([x, y]) => { const z = Izo.gz(x, y); return { x, y, z, p: Izo.toImg(x, y, z) }; }), body = stromy.map((s) => [s.x, s.y]);
       meze = Izo.meze();
+      const od = (new URLSearchParams(location.search).get('postavy') || '').split(',').map(Number); let postavy = null;
+      if (od.length === 2 && od.every(Number.isFinite)) { const [x, y] = Izo.latLonToWorld(od[0], od[1]); if (x > meze[0] && x < meze[2] && y > meze[1] && y < meze[3]) postavy = { p: Izo.toImg(x, y, Izo.gz(x, y)) }; }
       let md = dnesPraha(Date.now()), kdy = 0;
       const den = () => { if (performance.now() - kdy > 5000) { kdy = performance.now(); md = dnesPraha(Date.now()); } return md; };   // stránka otevřená přes půlnoc
-      Izo.onFrame((ctx, v, t) => { if (!v.snowy || !jeVyzdoba(den())) return; if ($('l-traffic').checked) kresliAuta(ctx, v, t); kresliStromy(ctx, v, t, stromy); }, { layer: 'world' });
+      Izo.onFrame((ctx, v, t) => { if (!v.snowy || !jeVyzdoba(den())) return; if ($('l-traffic').checked) kresliAuta(ctx, v, t); kresliStromy(ctx, v, t, stromy); if (postavy) kresliPostavy(ctx, v, t, postavy); }, { layer: 'world' });
       Izo.onFrame((ctx, v, t) => { if (!v.snowy || !jeSanta(den())) { stred = null; konecSledovani(); return; } kresliSantu(ctx, v, t, meze, body); }, { layer: 'sky' });
       const uSanty = (x, y) => stred && Math.hypot(x - stred[0], y - stred[1]) < Math.max(40, stred[2]);
       Izo.onMapClick((e) => {
