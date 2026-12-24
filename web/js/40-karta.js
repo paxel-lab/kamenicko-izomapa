@@ -1,5 +1,5 @@
   // ---------- karta ----------
-  function showCard({ title, text, rows, lon, lat, k, link, linkText, target, anon, odkazy }) {
+  function showCard({ title, text, rows, lon, lat, k, link, linkText, target, anon, odkazy, sdilet }) {
     $('cardTitle').textContent = title; if (!anon) st('b', title);   // anon: budova bez jména, vybrané místo
     if (k && !(LAYERS.find((l) => l.key === k) || {}).status?.startsWith('hotovo')) { const t = document.createElement('span'); t.className = 'wip-tag'; t.textContent = 'Rozpracováno'; $('cardTitle').append(' ', t); }
     $('cardText').hidden = !text; $('cardText').textContent = text || '';
@@ -13,6 +13,7 @@
       btn.textContent = linkText || `Přejít na mapu ${title} ↗`;
       links.append(btn);
     }
+    if (sdilet) { const s = document.createElement('button'); s.type = 'button'; s.className = 'px-btn'; s.textContent = 'Sdílet budovu'; s.addEventListener('click', sdilet); links.append(s); }
     const geo = Number.isFinite(lon) && Number.isFinite(lat);   // soused nebo místo bez souřadnic: bez odkazů na Mapy.cz a bez hlášení
     if (geo) {
       const a = document.createElement('a'); a.target = '_blank'; a.rel = 'noopener';
@@ -69,7 +70,8 @@
     // lokální náhled: proklik do dashboardu památek (npm run pamatky); Přemodelovat stavbu rovnou přidá nebo znovu zařadí do fronty
     const adr = (b.addr || [])[0], pu = `http://127.0.0.1:8792/#adresa=${encodeURIComponent(adr || '')}${nm ? `&nazev=${encodeURIComponent(nm)}` : ''}`;
     const odkazy = DEV && (adr || b.oid) ? [{ text: '🏛 Přemodelovat (lokálně)', url: `${pu}${b.oid ? `&oid=${encodeURIComponent(b.oid)}` : ''}&premodelovat=1` }, ...(adr ? [{ text: '🏛 Do památek (lokálně)', url: pu }] : [])] : [];
-    showCard({ title, anon: !nm, text: story, lon: b.lon, lat: b.lat, k: b.k, odkazy, rows: [
+    if (b.oid) nactiMista();
+    showCard({ title, anon: !nm, text: story, sdilet: b.oid ? () => shareBuilding(b, title) : null, lon: b.lon, lat: b.lat, k: b.k, odkazy, rows: [
       ['Adresa', (b.addr || []).join(', ')], ['Typ', nm ? b.cls : null],
     ] });
     setReport(b.oid ? 'b:' + b.oid : b.id, [title, (b.addr || [])[0]].filter(Boolean).join(', '), b.lon, b.lat);

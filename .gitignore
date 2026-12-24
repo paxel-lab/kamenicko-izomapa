@@ -93,6 +93,10 @@ assets/doplnky/
 !/assets/custom_prep.py
 !/assets/oblasti.json
 !/assets/auto_upresneni.json
+!/assets/doplnky/
+/assets/doplnky/*
+!/assets/doplnky/santa.json
+!/assets/doplnky/silvestr.json
 
 # hlášení: vlastní konfigurace a hesla serveru
 /wrangler.jsonc

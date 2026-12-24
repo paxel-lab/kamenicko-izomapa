@@ -1,0 +1,8 @@
+{
+  "id": "silvestr",
+  "name": "Silvestrovský ohňostroj",
+  "version": "1.0.0",
+  "description": "V zimním zobrazení na Silvestra létají nad zástavbou rachejtle: přes den občas, večer víc, o půlnoci velký ohňostroj, po druhé hodině ranní konec. Ukázka kdykoli s ?silvestr v adrese.",
+  "kdy": "datum:12-31..01-01|dotaz:silvestr",
+  "scripts": ["silvestr.js"]
+}

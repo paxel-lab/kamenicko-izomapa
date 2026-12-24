@@ -47,6 +47,7 @@
   "zdroj_url": "https://pid.cz/o-systemu/opendata/"
  },
  "vanocni_strom": null,
+ "vychozi_obdobi": {"12": "zima"},
  "potoky": true,
  "letadla": true,
  "autobusy_zive": true

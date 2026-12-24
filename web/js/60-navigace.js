@@ -105,20 +105,38 @@
     const tok = [{ spring: 'jaro', summer: 'leto', autumn: 'podzim', winter: 'zima' }[state.season]];
     if (state.night > 0.7) tok.push('noc'); else if (state.night > 0.25) tok.push('soumrak');
     const url = `${location.origin}${location.pathname}#${tok.join('-')}@${(location.hash.split('@')[1] || '')}`;
+    return posli(url, document.title, 'Odkaz na tento pohled je zkopírovaný');
+  }
+  async function posli(url, title, hotovo) {                     // telefon: nabídka sdílení, počítač: schránka
     const toast = (t) => { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(share.t); share.t = setTimeout(() => { $('toast').hidden = true; }, 2200); };
     try {
-      if (navigator.share && isMobile()) { await navigator.share({ title: document.title, url }); return; }
-      await navigator.clipboard.writeText(url); toast('Odkaz na tento pohled je zkopírovaný');
+      if (navigator.share && isMobile()) { await navigator.share({ title, url }); return; }
+      await navigator.clipboard.writeText(url); toast(hotovo);
     } catch (e) {
       if (e && e.name === 'AbortError') return;                  // člověk sdílení zavřel: nic nehlásit
       try {                                                      // vestavěné prohlížeče bez schránky: starý způsob kopírování
         const ta = document.createElement('textarea'); ta.value = url; ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select();
         const ok = document.execCommand('copy'); ta.remove();
-        toast(ok ? 'Odkaz na tento pohled je zkopírovaný' : url);
+        toast(ok ? hotovo : url);
       } catch { toast(url); }
     }
   }
   zbtn('share', share); zbtn('mShare', share);
+  // sdílení budovy: pojmenovaná místa mají stránku s vlastním obrázkem náhledu (nastroje/mista_sdileni.mjs), ostatní odkaz ?b=<oid>
+  let mista = null;
+  const nactiMista = () => mista || (mista = fetch('misto/seznam.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((s) => (mista = s)));
+  function shareBuilding(b, title) {                             // bez čekání: nabídka sdílení se smí otevřít jen hned po kliknutí
+    const s = mista && !mista.then && mista[b.oid], koren = location.origin + location.pathname.replace(/[^/]*$/, '');
+    return posli(s ? `${koren}misto/${s}.html` : `${location.origin}${location.pathname}?b=${encodeURIComponent(b.oid)}#@${b.lat.toFixed(5)},${b.lon.toFixed(5)},0.12`, title, 'Odkaz na budovu je zkopírovaný');
+  }
+  // odkaz ?b=<oid>: po načtení otevře kartu budovy; když ji mapa už nemá, zůstane jen pohled na místo
+  { const oid = new URLSearchParams(location.search).get('b'), at = (location.hash.split('@')[1] || '').split(',').map(Number);
+    if (oid && at.length === 3 && at.every(Number.isFinite)) layersReady.then(async () => {
+      const x = (at[1] - cam.lon0) * cam.kx, y = (at[0] - cam.lat0) * cam.ky, [ix, iy] = toImg(x, y, gz(x, y));
+      const pod = LAYERS.filter((l) => shown(l.key) && l.x * W <= ix && (l.x + l.w) * W >= ix && l.y * W <= iy && (l.y + l.w * (l.hrel || 0.56)) * W >= iy);
+      for (const c of await Promise.all(pod.map((l) => loadChunk(l.key)))) { const b = c && c.buildings && c.buildings.find((q) => q.oid === oid); if (b) { showBuilding(b); break; } }
+      const u = new URL(location.href); u.searchParams.delete('b'); history.replaceState(null, '', u);   // po zavření karty a obnovení stránky už ji neotvírat
+    }); }
   function setMenu(open) { $('panel').classList.toggle('closed', !open); $('menu').setAttribute('aria-expanded', String(open)); $('menu').textContent = open ? 'Skrýt' : 'Menu'; }
   $('menu').addEventListener('click', () => setMenu($('panel').classList.contains('closed')));
   // desktop: panel jde zasunout ouškem vpravo od něj, stav si pamatuje prohlížeč

@@ -1,0 +1,8 @@
+{
+  "id": "santa",
+  "name": "Vánoce na mapě",
+  "version": "1.0.0",
+  "description": "V zimním zobrazení od 1. prosince do 6. ledna rozsvícené vánoční stromy na zadaných místech a vyzdobená auta, na Štědrý den přelétá Santa Claus se soby.",
+  "kdy": "datum:12-01..01-06",
+  "scripts": ["santa.js"]
+}
