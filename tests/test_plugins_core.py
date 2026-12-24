@@ -181,17 +181,29 @@ class TestPluginsCore(unittest.TestCase):
             self.assertIn('druhy_doplnek', res)
             self.assertEqual(res['vzor_doplnku']['data']['points'][0]['xy'], [1505.9, 5077.0])
             self.assertEqual(
-                res['vzor_doplnku']['lib_scripts'],
+                [u.split('?')[0] for u in res['vzor_doplnku']['lib_scripts']],
                 ['doplnky/_libs/profanity/profanity.js', 'doplnky/_libs/server_client/server_client.js'],
             )
             self.assertEqual(
-                res['druhy_doplnek']['lib_scripts'],
+                [u.split('?')[0] for u in res['druhy_doplnek']['lib_scripts']],
                 ['doplnky/_libs/profanity/profanity.js', 'doplnky/_libs/server_client/server_client.js'],
             )
             self.assertTrue((site / 'doplnky/_libs/profanity/profanity.js').is_file())
             self.assertTrue((site / 'doplnky/_libs/server_client/server_client.js').is_file())
             self.assertTrue((site / 'doplnky/vzor_doplnku/vzor.js').is_file())
             self.assertTrue((site / 'doplnky/vzor_doplnku/vzor.css').is_file())
+
+    def test_changed_script_gets_new_url(self):
+        with tempfile.TemporaryDirectory() as td:
+            src, dest = Path(td) / 'src', Path(td) / 'dest'
+            src.mkdir()
+            urls = []
+            for obsah in ('a', 'a', 'b'):
+                (src / 'x.js').write_text(obsah, encoding='utf-8')
+                urls += plugins._copy_asset_list(src, dest, 'doplnky/x', ['x.js'])
+            self.assertRegex(urls[0], r'^doplnky/x/x\.js\?v=[0-9a-f]{8}$')
+            self.assertEqual(urls[0], urls[1])
+            self.assertNotEqual(urls[0], urls[2])
 
     def test_unused_libs_are_not_copied_when_plugin_has_no_libs_or_is_disabled(self):
         with tempfile.TemporaryDirectory() as td:
