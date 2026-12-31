@@ -114,11 +114,11 @@ ptáci a rybáři jsou ilustrační.
 
 ### P5 – Ptáci a rybáři (hotové doplňky)
 
-- `assets/doplnky/ptaci.json` = `{}`. Ukázku z `priklady/` **nekopíruj celou**, je v ní kolonie racků z Máchova jezera.
+- `assets/doplnky/ptaci.json` = `{"vynechat": [[49.910128, 14.600058]]}`. Ukázku z `priklady/` **nekopíruj celou**, je v ní kolonie racků z Máchova jezera.
   Volavky jen pokud `nastroje/rakosi.py` proběhne bez potíží; jinak bez nich.
-- `assets/doplnky/rybari.json` = `{"pocet": {"breh": 8, "lodky": 1, "led": 4}}`. Pavlovi vypiš, na kterých vodách se objevili,
+- `assets/doplnky/rybari.json` = `{"pocet": {"breh": 8, "lodky": 1, "led": 4}, "vynechat": [[49.910128, 14.600058]]}`. Pavlovi vypiš, na kterých vodách se objevili,
   ať může některou vynechat (`vynechat`).
-- Koupaliště Struhařov (49.910128, 14.600058) vynech u obou.
+- Vynechaný bod je koupaliště Struhařov.
 
 ## 4. Kontrola a jediné schválení
 
