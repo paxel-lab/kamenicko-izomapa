@@ -5,11 +5,11 @@ ve složce `Documents\Vibecoding\Mapovna.app\izomapa-v2` (jen tam jsou stažená
 před otevřením PR ho z větve smaž.
 
 **Cíl:** oživit mapu drobnostmi pro pobavení a zajímavost: baronův kočár, fotograf se stativem, opička na útěku,
-ptáci a rybáři. **Čtverce se nepřekreslují.** Všechno se kreslí v prohlížeči přes hotové dlaždice.
+ptáci a rybáři, zaniklý hostinec Hvězda jako průhledná stavba s veteránem. **Čtverce se nepřekreslují.** Všechno se kreslí v prohlížeči přes hotové dlaždice.
 
 ## 0. Jak pracovat
 
-- Projdi P0 → P5 v kuse. Vratné volby rozhodni sám a zapiš je do popisu PR. Pavel potvrzuje najednou až na konci (oddíl 4).
+- Projdi P0 → P6 v kuse. Vratné volby rozhodni sám a zapiš je do popisu PR. Pavel potvrzuje najednou až na konci (oddíl 4).
 - Zastav se dřív jen tehdy, když: složka má necommitnuté změny, chybí přihlášení, něco by stálo peníze, nebo by byl
   potřeba nový render dlaždic.
 - Když jeden doplněk nejde dokončit, dodělej ostatní a v PR napiš proč.
@@ -21,8 +21,8 @@ ptáci a rybáři. **Čtverce se nepřekreslují.** Všechno se kreslí v prohl�
 
 1. **Žádný render.** Nespouštěj `postav.sh`, `render*.sh`, `stavba_kamenice.sh`. Stačí `overlay.py` a `build_html.py`.
    Na konci dolož porovnáním, že se `site/tiles` nezměnily.
-2. **Hostinec Hvězda (Olešovice čp. 7) už nestojí, byl zbourán.** Nikde ho neukazuj jako dnešní stavbu: žádná zastávka,
-   cíl, popisek ani postavička „u Hvězdy“. Zámeček Hvězda je jiný objekt, nezaměňuj je.
+2. **Hostinec Hvězda (Olešovice čp. 7) už nestojí, byl zbourán.** Nikde ho neukazuj jako dnešní stavbu. Jediná výjimka
+   je průhledná připomínka z P6, vždy s označením „zaniklý“. Zámeček Hvězda je jiný objekt, nezaměňuj je.
 3. **Mapa ukazuje dnešek.** Historické postavy musí být označené jako ilustrační (okénko po kliknutí i popis mapy).
 4. **Nic si nevymýšlej.** Do textů jen údaje z tohoto zadání. Hlavně netvrď, že v Opičárně žily opice, ani čím a kudy
    baron skutečně jezdil: není to doložené.
@@ -59,9 +59,9 @@ Stromy u cest a zakrytí ověř v prohlížeči. Objemná data (stromy) dávej p
 
 ### P1 – Společný základ
 
-Knihovna `knihovny/postavicky/postavicky.js` (`registerLib`), kterou použijí P2–P4:
+Knihovna `knihovny/postavicky/postavicky.js` (`registerLib`), kterou použijí P2–P4 a P6:
 
-- jeden přepínač ve Vrstvách **„Postavičky“**, výchozí zapnuto, vypne kočár, fotografa i opičku;
+- jeden přepínač ve Vrstvách **„Postavičky“**, výchozí zapnuto, vypne kočár, fotografa, opičku i veterána; vedle něj druhý přepínač **„Zaniklé stavby“** (P6), také výchozí zapnuto;
 - okénko po kliknutí: nadpis, text, volitelně odkaz (`target="_blank" rel="noopener"`), drobný řádek „Ilustrační postava“;
 - pražský čas a datum, los podle data, kresba z kvádrů.
 
@@ -120,14 +120,45 @@ ptáci a rybáři jsou ilustrační.
   ať může některou vynechat (`vynechat`).
 - Vynechaný bod je koupaliště Struhařov.
 
+### P6 – Zaniklý hostinec Hvězda a veterán (`doplnky/zanikle`, `doplnky/veteran`)
+
+**Průhledná stavba**
+
+- Kreslí se v prohlížeči jako „duch“ domu: průsvitné světlé stěny a střecha (krytí zhruba 35–50 %), zřetelný čárkovaný obrys,
+  naznačená okna a dveře. Na první pohled musí být jasné, že to není dnešní dům. Dlaždice ani dnešní zástavba pod ní se nemění
+  a zůstávají přes ni vidět. V noci slabě světélkuje obrys. Funguje ve všech ročních obdobích.
+- Kresbu připrav jednou do paměti (jako `kresba` v `santa.js`), ne každý snímek. Stromy a domy před ní ji zakryjí.
+- Obecný formát v `assets/doplnky/zanikle.json`: seznam staveb s názvem, půdorysem, výškou, střechou, textem a odkazem,
+  aby šlo později přidat další zaniklé stavby bez nového kódu.
+- **Poloha:** bod 49.905338, 14.590429 (křižovatka benešovské a štiřínské silnice) je jen orientační. Půdorys urči z archivních
+  leteckých snímků nebo starší katastrální mapy ČÚZK, **ne** z Google, Apple ani Mapy.cz. Zapiš, z čeho vyšel.
+- **Podoba:** podle Pavlových pohlednic hostince ve složce `fotky/hostinec-hvezda/` (do gitu nepatří). Když složka chybí,
+  udělej jen jednoduchou hmotu domu podle půdorysu, nic nedomýšlej, a na konci Pavla o pohlednice požádej.
+- Když dnes na místě vede silnice nebo stojí jiný dům, stavbu přesto ukaž na původním místě; v PR přilož snímek.
+- Klik na stavbu (i přes dnešní dům pod ní): nadpis **„Hostinec Hvězda (zaniklý)“**, text: „Hostinec v Olešovicích čp. 7 stál
+  na křižovatce do roku 1983. Jeho nájemce František Bautz ho na svých pohlednicích nazýval ‚Středisko automobilistů‘.“
+  Místo „Ilustrační postava“ drobný řádek „Dnes už nestojí, podoba je přibližná“. Odkaz na
+  `https://kamenice.pohlednice.app/pribehy/hostinec-hvezda` jen když stránka veřejně existuje, jinak bez odkazu.
+- V hledání, popiscích ani seznamu dominant se jako dnešní místo neobjeví. Ukázka: `?hvezda=1`.
+
+**Veterán**
+
+- Otevřený automobil zhruba z let 1905–1914, řidič v čepici s brýlemi, spolujezdkyně v klobouku se závojem.
+  Obecný tvar, bez značky a znaku. Vlastní kresba, ne upravené dnešní auto.
+- Přijede po silnici od Nové Hospody (49.910602, 14.584094), u Hvězdy na 60–90 s zastaví na kraji mimo jízdní pruh, zakouří z výfuku,
+  zatroubí (jen obláček „tú“, bez zvuku) a vrátí se. Jízda se opakuje asi po 15 minutách; rychlost 20–25 km/h.
+- Jen ve dne, ne v dešti ani v zimním zobrazení. S kočárem se nesmí potkat na stejném místě zastávky.
+- Když je vypnutá vrstva „Zaniklé stavby“, veterán jen projíždí a u Hvězdy nezastavuje.
+- Klik: nadpis „Výletníci v automobilu“, text „Mířili na Hvězdu, ‚Středisko automobilistů‘.“ Ukázka: `?veteran=1`.
+
 ## 4. Kontrola a jediné schválení
 
 1. Testy: vlastní pro trasu kočáru, los podle data (stejný den = stejný výsledek, následující den jiný), výběr stanovišť
-   a to, že se do výstupu nedostane `mapyCzApiKey`. Pak `sh tests/run.sh` a `ruff check .`.
+   (P3), klik na zaniklou stavbu a to, že se do výstupu nedostane `mapyCzApiKey`. Pak `sh tests/run.sh` a `ruff check .`.
 2. V prohlížeči ověř každý doplněk: zblízka, za domem a za stromem, v zimě, v noci, v dešti, vypnutý přepínač, šířka 390 px,
    vložený v `<iframe>`. Kočár projeď celý okruh (zrychleně) a zkontroluj, že nejede přes domy.
 3. `node nastroje/vykon.mjs` s doplňky a bez nich.
-4. Do `README.md` forku přidej krátký oddíl (co to je, ukázky `?kocar`, `?fotograf`, `?opicka`, jak obnovit stanoviště).
+4. Do `README.md` forku přidej krátký oddíl (co to je, ukázky `?kocar`, `?fotograf`, `?opicka`, `?hvezda`, `?veteran`, jak obnovit stanoviště).
    Smaž toto zadání, pushni a otevři PR do `main` forku (ne do upstreamu).
 5. Spusť `npm run nahled`, dej Pavlovi odkazy na jednotlivé ukázky a snímky. Zkouška nahrání: `./nahrat.sh -n`, vypiš počty změn;
    dlaždice mezi nimi být nesmí.
@@ -136,4 +167,4 @@ ptáci a rybáři jsou ilustrační.
 
 ## 5. Mimo rozsah
 
-Poštovní vůz, automobil, vodník, táborák, Rallye, „Najdeš to?“, traktory, duchové, změny v aplikaci pohlednice / Mapovna, nový render.
+Poštovní vůz, další zaniklé stavby, vodník, táborák, Rallye, „Najdeš to?“, traktory, duchové, změny v aplikaci pohlednice / Mapovna, nový render.
