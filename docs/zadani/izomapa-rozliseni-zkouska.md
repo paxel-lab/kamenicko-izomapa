@@ -30,7 +30,12 @@ bez vlastního modelu a kus lesa s cestou. Navíc zámek Kamenice v zimě a v no
    seřazený podle přínosu). Modely neupravuj.
 4. **Změřené náklady** a z nich odhad pro celou mapu: čas renderu, velikost webu (dnešní `site/tiles` × poměr změřený na zkušebních dlaždicích, ne jen
    tabulkový odhad 2,7×), špička paměti, místo na disku, doba nahrání.
-5. Doporučení ano / ne a pořadí kroků, kdyby Pavel souhlasil: úpravy modelů → ostatní čekající úpravy budov → jedno překreslení → kontrola → zveřejnění.
+5. **Limit požadavků v Cloudflare** (`izomapa-rate-limit`, dnes 300 požadavků za 10 s z jedné IP, pak blokace 10 s): z živé mapy změř v prohlížeči,
+   kolik požadavků na `izo.mapovna.app` udělá jeden návštěvník za nejrušnějších 10 s (otevření, rychlé přiblížení, přejezd na jiné místo; prázdná mezipaměť).
+   Pro detailní rozlišení počet dopočítej podle velikosti dlaždic a přibylé úrovně přiblížení a napiš, že jde o odhad. Vyjde z toho, kolik lidí
+   na jedné wifi (např. školní třída, 25 zařízení) se do limitu vejde, a navrhni novou hodnotu. Zátěžový test živé mapy nedělej.
+   **Pravidlo v Cloudflare neměň**, Pavel ho zvedne až při přechodu na detailní rozlišení.
+6. Doporučení ano / ne a pořadí kroků, kdyby Pavel souhlasil: úpravy modelů → ostatní čekající úpravy budov → jedno překreslení → kontrola → zvednutí limitu v Cloudflare → zveřejnění.
 
 ## Konec
 
