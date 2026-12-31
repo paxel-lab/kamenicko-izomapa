@@ -1,0 +1,12 @@
+{
+ "nadpis": "Baron Ringhoffer na projížďce",
+ "text": "Emanuel Ringhoffer (1848–1923) sídlil na zámku Kamenice a od roku 1873 byl zdejším poštmistrem.",
+ "odkaz": {"text": "Příběh Ringhofferů", "url": "https://kamenice.pohlednice.app/pribehy/ringhofferove"},
+ "rychlost": 11,
+ "stani_s": 60,
+ "zastavky": [
+  {"nazev": "zámek Kamenice", "lat": 49.898027, "lon": 14.583199},
+  {"nazev": "zámek Olešovice", "lat": 49.906004, "lon": 14.589642},
+  {"nazev": "zámek Štiřín", "lat": 49.916729, "lon": 14.598542}
+ ]
+}

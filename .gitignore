@@ -97,6 +97,13 @@ assets/doplnky/
 /assets/doplnky/*
 !/assets/doplnky/santa.json
 !/assets/doplnky/silvestr.json
+!/assets/doplnky/kocar.json
+!/assets/doplnky/veteran.json
+!/assets/doplnky/fotograf.json
+!/assets/doplnky/opicka.json
+!/assets/doplnky/zanikle.json
+!/assets/doplnky/ptaci.json
+!/assets/doplnky/rybari.json
 
 # hlášení: vlastní konfigurace a hesla serveru
 /wrangler.jsonc

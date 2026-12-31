@@ -1,0 +1,76 @@
+{
+ "stavby": [
+  {
+   "nazev": "Hostinec Hvězda (zaniklý)",
+   "zdroj": "půdorys: historická ortofotomapa z 50. let (CENIA, gis.cenia.cz), změřený obrys střechy asi 29,4 × 13,4 m s přesností na několik metrů; podoba: pohlednice hostince",
+   "pudorys": [
+    [
+     49.9053401,
+     14.5902629
+    ],
+    [
+     49.9051273,
+     14.5905084
+    ],
+    [
+     49.9051994,
+     14.5906581
+    ],
+    [
+     49.9054121,
+     14.5904125
+    ]
+   ],
+   "okap": 6.8,
+   "hreben": 12.0,
+   "strecha": "valbova",
+   "okna": {
+    "0": {
+     "osy": [
+      0.07,
+      0.19,
+      0.31,
+      0.43,
+      0.57,
+      0.69,
+      0.81,
+      0.93
+     ],
+     "patra": [
+      1.9,
+      5.0
+     ],
+     "dvere": [
+      0.5
+     ]
+    },
+    "1": {
+     "osy": [
+      0.3,
+      0.72
+     ],
+     "patra": [
+      1.9,
+      5.0
+     ]
+    }
+   },
+   "kominy": [
+    0.25,
+    0.8
+   ],
+   "hvezda": [
+    1,
+    0.12,
+    5.8
+   ],
+   "text": "Hostinec v Olešovicích čp. 7 stál na křižovatce do roku 1983. Jeho nájemce František Bautz ho na svých pohlednicích nazýval ‚Středisko automobilistů‘.",
+   "odkaz": {
+    "text": "Příběh hostince Hvězda",
+    "url": "https://kamenice.pohlednice.app/pribehy/hostinec-hvezda"
+   },
+   "drobne": "Dnes už nestojí, podoba je přibližná",
+   "ukazka": "hvezda"
+  }
+ ]
+}

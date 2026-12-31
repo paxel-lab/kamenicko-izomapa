@@ -1,0 +1,92 @@
+{
+ "nadpis": "Našli jste ji!",
+ "text": "Opička utekla z Opičárny. Zítra bude na jiné střeše.",
+ "stavby": [
+  {
+   "nazev": "Opičárna",
+   "lat": 49.898924,
+   "lon": 14.583495,
+   "h": 9.6
+  },
+  {
+   "nazev": "zámek Kamenice",
+   "lat": 49.898259,
+   "lon": 14.583796,
+   "h": 14.6,
+   "a": 17,
+   "chuze": 6
+  },
+  {
+   "nazev": "zámek Olešovice",
+   "lat": 49.905313,
+   "lon": 14.589501,
+   "h": 9.6
+  },
+  {
+   "nazev": "zámek Štiřín",
+   "lat": 49.916504,
+   "lon": 14.599247,
+   "h": 13.5,
+   "a": 25,
+   "chuze": 8
+  },
+  {
+   "nazev": "obecní úřad",
+   "lat": 49.904424,
+   "lon": 14.587212,
+   "h": 11.5
+  },
+  {
+   "nazev": "škola Kamenice",
+   "lat": 49.901435,
+   "lon": 14.582099,
+   "h": 15.1,
+   "a": 159,
+   "chuze": 7
+  },
+  {
+   "nazev": "nákupní středisko Nová Hospoda",
+   "lat": 49.910486,
+   "lon": 14.585135,
+   "h": 10.6,
+   "a": 142,
+   "chuze": 8
+  },
+  {
+   "nazev": "nákupní středisko Kamenice",
+   "lat": 49.904024,
+   "lon": 14.585889,
+   "h": 10.8,
+   "a": 7,
+   "chuze": 8
+  },
+  {
+   "nazev": "hostinec Nová Hospoda",
+   "lat": 49.910696,
+   "lon": 14.583938,
+   "h": 9.6,
+   "a": 139,
+   "chuze": 7
+  },
+  {
+   "nazev": "skautská klubovna",
+   "lat": 49.898683,
+   "lon": 14.580174,
+   "h": 4.8,
+   "a": 176,
+   "chuze": 3
+  },
+  {
+   "nazev": "rozhledna Ládví",
+   "lat": 49.886938,
+   "lon": 14.61249,
+   "h": 32.4
+  },
+  {
+   "nazev": "rozhledna Vlková",
+   "lat": 49.88505,
+   "lon": 14.603186,
+   "h": 14.7
+  }
+ ]
+}

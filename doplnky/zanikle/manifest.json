@@ -1,0 +1,9 @@
+{
+  "id": "zanikle",
+  "name": "Zaniklé stavby",
+  "version": "1.0.0",
+  "description": "Průhledná připomínka zbouraných staveb na původním místě (půdorys, výška, střecha a texty v assets/doplnky/zanikle.json), vždy s označením, že už nestojí.",
+  "hook": "overlay_hook.py",
+  "libs": ["postavicky"],
+  "scripts": ["zanikle.js"]
+}

@@ -1,0 +1,744 @@
+{
+ "vizitka": "https://kamenice.pohlednice.app/p/",
+ "stanoviste": [
+  {
+   "nazev": "",
+   "lat": 49.89192,
+   "lon": 14.611815,
+   "smer": 50.0,
+   "pohlednice": [
+    {
+     "cislo": "0303GC5AS9",
+     "nazev": "LÁDVÍ",
+     "rok": 1931
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.892226,
+   "lon": 14.616044,
+   "smer": 28.0,
+   "pohlednice": [
+    {
+     "cislo": "0306QG3QZC",
+     "nazev": "Pozdrav z Ládví.",
+     "rok": 1912
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.892922,
+   "lon": 14.616869,
+   "smer": 38.0,
+   "pohlednice": [
+    {
+     "cislo": "0303GC5AS9",
+     "nazev": "LÁDVÍ",
+     "rok": 1931
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.892932,
+   "lon": 14.616976,
+   "smer": 27.0,
+   "pohlednice": [
+    {
+     "cislo": "0301CZAV3D",
+     "nazev": "Pozdrav z Ladvi",
+     "rok": 1907
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.893031,
+   "lon": 14.616655,
+   "smer": 310.0,
+   "pohlednice": [
+    {
+     "cislo": "0301CZAV3D",
+     "nazev": "Pozdrav z Ladvi",
+     "rok": 1907
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.893048,
+   "lon": 14.616494,
+   "smer": 46.0,
+   "pohlednice": [
+    {
+     "cislo": "0303GC5AS9",
+     "nazev": "LÁDVÍ",
+     "rok": 1931
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.89351,
+   "lon": 14.615238,
+   "smer": 241.0,
+   "pohlednice": [
+    {
+     "cislo": "0326XFQZBN",
+     "nazev": "LÁDVÍ, POŠTA KAMENICE U STRÁNČIC",
+     "rok": 1935
+    },
+    {
+     "cislo": "03277V52DD",
+     "nazev": "LÁDVÍ, POŠTA KAMENICE U STRÁNČIC",
+     "rok": 1937
+    },
+    {
+     "cislo": "0325IJVZ3K",
+     "nazev": "LÁDVÍ, POŠTA KAMENICE U STRÁNČIC",
+     "rok": 1942
+    },
+    {
+     "cislo": "03245BOOYN",
+     "nazev": "LÁDVÍ, POŠTA KAMENICE U STRÁNČIC",
+     "rok": 1949
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.893911,
+   "lon": 14.614863,
+   "smer": 94.0,
+   "pohlednice": [
+    {
+     "cislo": "0303GC5AS9",
+     "nazev": "LÁDVÍ",
+     "rok": 1931
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.893927,
+   "lon": 14.614906,
+   "smer": 94.0,
+   "pohlednice": [
+    {
+     "cislo": "0301CZAV3D",
+     "nazev": "Pozdrav z Ladvi",
+     "rok": 1907
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.893958,
+   "lon": 14.614792,
+   "smer": 110.0,
+   "pohlednice": [
+    {
+     "cislo": "0302GCZMU9",
+     "nazev": "LÁDVÍ."
+    }
+   ]
+  },
+  {
+   "nazev": "Kamenice - podzámčí z boku III.",
+   "lat": 49.896587,
+   "lon": 14.583487,
+   "smer": 24.0,
+   "pohlednice": [
+    {
+     "cislo": "0060PB2UQL",
+     "nazev": "Kamenice, Pivovar Velkopopovický, Zámek ve Štiříně",
+     "rok": 1898
+    },
+    {
+     "cislo": "014659D4JK",
+     "nazev": "ZÁMEK KAMENICE.",
+     "rok": 1901
+    },
+    {
+     "cislo": "01482U3ZUM",
+     "nazev": "ZÁMEK KAMENICE.",
+     "rok": 1901
+    },
+    {
+     "cislo": "014517ICVO",
+     "nazev": "ZÁMEK KAMENICE.",
+     "rok": 1903
+    },
+    {
+     "cislo": "0144B6E6C8",
+     "nazev": "KAMENICE u Stránčic.",
+     "rok": 1911
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.89725,
+   "lon": 14.573675,
+   "smer": 351.0,
+   "pohlednice": [
+    {
+     "cislo": "0282U6KBV2",
+     "nazev": "Těptín",
+     "rok": 1940
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.897455,
+   "lon": 14.584552,
+   "smer": 156.0,
+   "pohlednice": [
+    {
+     "cislo": "01854JNLJX",
+     "nazev": "KAMENICE U STRANČIC, hostinec \"Pod Vlkavou\".",
+     "rok": 1938
+    }
+   ]
+  },
+  {
+   "nazev": "Kamenice zámek - pohled ze Strojmetalu – vypočteno",
+   "lat": 49.897519,
+   "lon": 14.584315,
+   "smer": 339.0,
+   "pohlednice": [
+    {
+     "cislo": "0320NL0JT6",
+     "nazev": "Kamenice u Stránčic",
+     "rok": 1935,
+     "asi": true
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.897558,
+   "lon": 14.575585,
+   "smer": 272.0,
+   "pohlednice": [
+    {
+     "cislo": "0031DDDU9C",
+     "nazev": "Kamenice - myslivna",
+     "rok": 1939
+    },
+    {
+     "cislo": "0194OQS2U9",
+     "nazev": "KAMENICE - Myslivna.",
+     "rok": 1939
+    }
+   ]
+  },
+  {
+   "nazev": "Kamenice zámek - pohled ze Strojmetalu – vypočteno",
+   "lat": 49.897609,
+   "lon": 14.584433,
+   "smer": 334.0,
+   "pohlednice": [
+    {
+     "cislo": "0039LU98T3",
+     "nazev": "Schloβ Kamenitz - Zámek Kamenice"
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.89766,
+   "lon": 14.584774,
+   "smer": 177.0,
+   "pohlednice": [
+    {
+     "cislo": "0074K79CV1",
+     "nazev": "Nová Hospoda",
+     "rok": 1931
+    }
+   ]
+  },
+  {
+   "nazev": "Kamenice - zámek pohled zezadu",
+   "lat": 49.897951,
+   "lon": 14.583594,
+   "smer": 30.0,
+   "pohlednice": [
+    {
+     "cislo": "0061G4PJNS",
+     "nazev": "Kamenický zámeček",
+     "rok": 1948
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.898377,
+   "lon": 14.585166,
+   "smer": 28.0,
+   "pohlednice": [
+    {
+     "cislo": "0043BVZ3XF",
+     "nazev": "Kamenice - hrobka, zámek, škola"
+    },
+    {
+     "cislo": "0081E6ZWFM",
+     "nazev": "Hrobka, Kamenice, Zámek"
+    }
+   ]
+  },
+  {
+   "nazev": "Valnovka - restaurace",
+   "lat": 49.898391,
+   "lon": 14.602977,
+   "smer": 148.0,
+   "pohlednice": [
+    {
+     "cislo": "0286X3JV0Q",
+     "nazev": "PENSION VALNOVKA",
+     "rok": 1940
+    }
+   ]
+  },
+  {
+   "nazev": "Valnovka - restaurace – vypočteno",
+   "lat": 49.898416,
+   "lon": 14.603268,
+   "smer": 181.0,
+   "pohlednice": [
+    {
+     "cislo": "0027KBR0L9",
+     "nazev": "Pension Valnovka",
+     "rok": 1939
+    }
+   ]
+  },
+  {
+   "nazev": "Kamenice - zámek nádvoří",
+   "lat": 49.898716,
+   "lon": 14.583541,
+   "smer": 160.0,
+   "pohlednice": [
+    {
+     "cislo": "0080HDPEAM",
+     "nazev": "Zámek Štiřin. Mlýn Volešovice. Zámek Kamenice. Myslivna Valnovka"
+    }
+   ]
+  },
+  {
+   "nazev": "Kamenice - pohled na zámek z fotbalového hřiště",
+   "lat": 49.898768,
+   "lon": 14.581529,
+   "smer": 110.0,
+   "pohlednice": [
+    {
+     "cislo": "0088490UWQ",
+     "nazev": "Schloss Kamenitz",
+     "rok": 1913
+    },
+    {
+     "cislo": "0235XN5856",
+     "nazev": "ZÁMEK KAMENICE.",
+     "rok": 1915
+    },
+    {
+     "cislo": "0151OAT7ET",
+     "nazev": "Zámek Kamenice",
+     "rok": 1917
+    },
+    {
+     "cislo": "0086Q5I0C3",
+     "nazev": "Zámek Štiřín, Zámek Kamenice",
+     "rok": 1918
+    },
+    {
+     "cislo": "0087UA2TJ2",
+     "nazev": "Zámek Štiřín, Zámek Kamenice",
+     "rok": 1925
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.898852,
+   "lon": 14.580945,
+   "smer": 95.0,
+   "pohlednice": [
+    {
+     "cislo": "01709GVL8O",
+     "nazev": "Kamenice u Stránčic"
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.899277,
+   "lon": 14.585324,
+   "smer": 222.0,
+   "pohlednice": [
+    {
+     "cislo": "0079SDY4WU",
+     "nazev": "Kamenice okolí",
+     "rok": 1915
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.899577,
+   "lon": 14.59706,
+   "smer": 244.0,
+   "pohlednice": [
+    {
+     "cislo": "0079SDY4WU",
+     "nazev": "Kamenice okolí",
+     "rok": 1915
+    }
+   ]
+  },
+  {
+   "nazev": "Kamenice - pohled od Hamerského rybníka přes rybník z boku",
+   "lat": 49.899886,
+   "lon": 14.583309,
+   "smer": 162.0,
+   "pohlednice": [
+    {
+     "cislo": "0114KNLLZI",
+     "nazev": "Gruss aus Kamenitz bei Eule!",
+     "rok": 1883
+    },
+    {
+     "cislo": "0133DPP0Y9",
+     "nazev": "Zámek Kamenice.",
+     "rok": 1912
+    },
+    {
+     "cislo": "0079SDY4WU",
+     "nazev": "Kamenice okolí",
+     "rok": 1915
+    },
+    {
+     "cislo": "0202FF9NVF",
+     "nazev": "STRUHAŘOV U KAMENICE.",
+     "rok": 1935
+    },
+    {
+     "cislo": "0354DM3HA8",
+     "nazev": "Zámek Kamenice.",
+     "rok": 1935
+    }
+   ]
+  },
+  {
+   "nazev": "Kamenice - pohled od Hamerského rybníka na zámek z rákosí",
+   "lat": 49.900364,
+   "lon": 14.584908,
+   "smer": 207.0,
+   "pohlednice": [
+    {
+     "cislo": "0095YTBAVD",
+     "nazev": "Pozdrav z Kamenice!",
+     "rok": 1899
+    },
+    {
+     "cislo": "0072BYV11F",
+     "nazev": "Kamenice u Stránčic",
+     "rok": 1932
+    },
+    {
+     "cislo": "0321T2TQ9G",
+     "nazev": "Kamenice u Stránčic",
+     "rok": 1932
+    },
+    {
+     "cislo": "00714FAJQ7",
+     "nazev": "Kamenice u Stránčic"
+    },
+    {
+     "cislo": "00912I8HPP",
+     "nazev": "Pozdrav z Kamenice!",
+     "rok": 1900
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.90104,
+   "lon": 14.574856,
+   "smer": 111.0,
+   "pohlednice": [
+    {
+     "cislo": "0043BVZ3XF",
+     "nazev": "Kamenice - hrobka, zámek, škola"
+    },
+    {
+     "cislo": "0081E6ZWFM",
+     "nazev": "Hrobka, Kamenice, Zámek"
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.901105,
+   "lon": 14.581742,
+   "smer": 30.0,
+   "pohlednice": [
+    {
+     "cislo": "016298JARI",
+     "nazev": "Škola Kamenice"
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.904309,
+   "lon": 14.590841,
+   "smer": 9.0,
+   "pohlednice": [
+    {
+     "cislo": "0189A64JFS",
+     "nazev": "Olešovice. Hostinec Hvězda",
+     "rok": 1913
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.904325,
+   "lon": 14.590851,
+   "smer": 345.0,
+   "pohlednice": [
+    {
+     "cislo": "0191OWIL4D",
+     "nazev": "Olešovice - partie u cesty, hostinec Hvězda",
+     "rok": 1943
+    }
+   ]
+  },
+  {
+   "nazev": "Olešovice - zámek pohled ze zahrady",
+   "lat": 49.905128,
+   "lon": 14.588733,
+   "smer": 71.0,
+   "pohlednice": [
+    {
+     "cislo": "0196W91DS6",
+     "nazev": "WOLESCHOWITZ.",
+     "rok": 1903
+    },
+    {
+     "cislo": "01155ITZXB",
+     "nazev": "WOLESCHOWITZ.",
+     "rok": 1904
+    },
+    {
+     "cislo": "0198RQOXY3",
+     "nazev": "Woleschowitz",
+     "rok": 1906
+    },
+    {
+     "cislo": "0116JC88WQ",
+     "nazev": "Woleschowitz",
+     "rok": 1907
+    },
+    {
+     "cislo": "01975IOA0C",
+     "nazev": "Woleschowitz",
+     "rok": 1908
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.908853,
+   "lon": 14.586836,
+   "smer": 315.0,
+   "pohlednice": [
+    {
+     "cislo": "00735IEH71",
+     "nazev": "Nová Hospoda - Neuwirtshaus"
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.909573,
+   "lon": 14.585635,
+   "smer": 302.0,
+   "pohlednice": [
+    {
+     "cislo": "0074K79CV1",
+     "nazev": "Nová Hospoda",
+     "rok": 1931
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.9101,
+   "lon": 14.599124,
+   "smer": 190.0,
+   "pohlednice": [
+    {
+     "cislo": "0351ASJF4V",
+     "nazev": "Struhařov - celkový pohled",
+     "rok": 1916
+    }
+   ]
+  },
+  {
+   "nazev": "Nová Hospoda - náves",
+   "lat": 49.910178,
+   "lon": 14.584646,
+   "smer": 335.0,
+   "pohlednice": [
+    {
+     "cislo": "0029171MYH",
+     "nazev": "Pozdrav z Nové Hospody",
+     "rok": 1905
+    },
+    {
+     "cislo": "0067U2T556",
+     "nazev": "Pozdrav z Nové Hospody",
+     "rok": 1905
+    },
+    {
+     "cislo": "0072BYV11F",
+     "nazev": "Kamenice u Stránčic",
+     "rok": 1932
+    },
+    {
+     "cislo": "0321T2TQ9G",
+     "nazev": "Kamenice u Stránčic",
+     "rok": 1932
+    },
+    {
+     "cislo": "00714FAJQ7",
+     "nazev": "Kamenice u Stránčic"
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.910621,
+   "lon": 14.583428,
+   "smer": 158.0,
+   "pohlednice": [
+    {
+     "cislo": "0075E7O2N9",
+     "nazev": "Nová Hospoda 324",
+     "rok": 1928
+    }
+   ]
+  },
+  {
+   "nazev": "Štiřín - zámek pohled ze zahrady",
+   "lat": 49.915889,
+   "lon": 14.599661,
+   "smer": 334.0,
+   "pohlednice": [
+    {
+     "cislo": "0215OYYGU0",
+     "nazev": "Stiřin",
+     "rok": 1902
+    },
+    {
+     "cislo": "0216YHPZSH",
+     "nazev": "Stiřin",
+     "rok": 1903
+    },
+    {
+     "cislo": "0210P0GWHB",
+     "nazev": "Pozdrav ze Štiřina",
+     "rok": 1907
+    },
+    {
+     "cislo": "0211XF13B9",
+     "nazev": "STIŘIM.",
+     "rok": 1910
+    },
+    {
+     "cislo": "0230MGY7IC",
+     "nazev": "ŠTIŘÍM.",
+     "rok": 1925
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.916075,
+   "lon": 14.608269,
+   "smer": 325.0,
+   "pohlednice": [
+    {
+     "cislo": "027224HMYK",
+     "nazev": "VŠEDOBROVICE.",
+     "rok": 1923
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.916078,
+   "lon": 14.600465,
+   "smer": 355.0,
+   "pohlednice": [
+    {
+     "cislo": "0210P0GWHB",
+     "nazev": "Pozdrav ze Štiřina",
+     "rok": 1907
+    }
+   ]
+  },
+  {
+   "nazev": "Štiřín - pohled od rybníka na zámek",
+   "lat": 49.917189,
+   "lon": 14.598648,
+   "smer": 151.0,
+   "pohlednice": [
+    {
+     "cislo": "0060PB2UQL",
+     "nazev": "Kamenice, Pivovar Velkopopovický, Zámek ve Štiříně",
+     "rok": 1898
+    },
+    {
+     "cislo": "0118VEDEOE",
+     "nazev": "Stiřin",
+     "rok": 1902,
+     "asi": true
+    },
+    {
+     "cislo": "0117EIFZGO",
+     "nazev": "Štiřin",
+     "rok": 1903
+    },
+    {
+     "cislo": "01190TJGZ5",
+     "nazev": "Zámek Štiřín",
+     "rok": 1903
+    },
+    {
+     "cislo": "02270DQA7R",
+     "nazev": "Štiřin.",
+     "rok": 1906
+    }
+   ]
+  },
+  {
+   "nazev": "",
+   "lat": 49.918699,
+   "lon": 14.603995,
+   "smer": 219.0,
+   "pohlednice": [
+    {
+     "cislo": "027224HMYK",
+     "nazev": "VŠEDOBROVICE.",
+     "rok": 1923
+    }
+   ]
+  }
+ ]
+}
