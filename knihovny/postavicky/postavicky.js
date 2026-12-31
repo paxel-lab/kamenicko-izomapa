@@ -1,4 +1,4 @@
-// Knihovna „Postavičky“: společný základ doplňků kocar, fotograf, opicka, zanikle a veteran. Přepínače „Postavičky“ a „Zaniklé stavby“
+// Knihovna „Postavičky“: společný základ doplňků kocar, fotograf, opicka, zanikle, veteran, vodnik, taborak a pruvodce. Přepínače „Postavičky“ a „Zaniklé stavby“
 // ve Vrstvách, okénko po kliknutí, pražský čas a los podle data (všichni návštěvníci vidí totéž), jízda po trase se zastávkami
 // a kresba z kvádrů (stejný postup jako doplnky/santa). Nic se neukládá, texty jdou do stránky jen přes textContent.
 (() => {
@@ -167,13 +167,58 @@
   const blizko = (S, X, Y, r = 22) => !!S && Math.hypot(S[0] - X, S[1] - Y) < Math.max(r, S[2] || 0);
 
   // ---------- ukázky ?kocar=1 … a vystředění ----------
-  const ukazka = (jmeno) => new URLSearchParams(location.search).get(jmeno);
+  const UKAZKY = new Set();                                              // ukázky použité v adrese (průvodce pak neotvírá bublinu)
+  const ukazka = (jmeno) => { const q = new URLSearchParams(location.search).get(jmeno); if (q !== null) UKAZKY.add(jmeno); return q; };
   function vystred(x, y, h = 0) {                                          // mapa se přiblíží na postavu, jen jednou při otevření
     const [ix, iy] = Izo.toImg(x, y, Izo.gz(x, y) + h), sirka = $('osd')?.clientWidth || innerWidth;
     Izo.panTo(ix, iy, Math.max(Izo.getView().zoom, 1.5 * Izo.getCam().w / sirka), false);
   }
   const vDesti = (v) => v.weather === 'rain', veDne = (v) => v.night <= 0.45;
-  const API = { praha, los, losDne, trasa, plan, kde, K, kolo, kresba, zeSkladu, kresli, prepinac, zapnuto, okenko, zavri, klikaci, blizko, ukazka, vystred, vDesti, veDne, OT, MIN: 0.3 };
+  const vecer = (v) => v.night >= 0.25, soumrak = (v) => vecer(v) && v.night < 0.7;   // soumrak: stejné meze jako tlačítko „Soumrak“ (applyTime), zlatá hodinka až začátek tmy
+
+  // ---------- kdo tu žije: doplňky se hlásí průvodci (doplnky/pruvodce) ----------
+  // Podmínky, za kterých se postava kreslí, jsou jen tady: [{ ok(view), text, env }]. Kreslení se ptá jeTu(view), průvodce navíc stav(view)
+  // (text první nesplněné podmínky) a env(view) (co přepnout, aby přišla), takže se seznam s mapou nerozejde.
+  const pravidla = (R, vzdy = false) => ({
+    jeTu: (v) => vzdy || R.every((r) => r.ok(v)),
+    stav: (v) => (vzdy ? null : R.find((r) => !r.ok(v))?.text ?? null),
+    env: (v) => (vzdy ? {} : Object.assign({}, ...R.filter((r) => !r.ok(v)).map((r) => r.env))),
+  });
+  const OBYVATELE = new Map(), CEKA = [];
+  // o = { id, jeTu(view), stav(view), env(view), kde(view) -> { x, y, h } nebo seznam kandidátů (i Promise), kresba() -> plátno, prepinac: id přepínače,
+  //       jede: poloha se mění, je(view): vlastní text, když tu je, napovedy(): nápovědy místo „Ukázat“ }
+  function nahlas(o) { OBYVATELE.set(o.id, o); for (const f of CEKA) f(o); }
+  const priNahlaseni = (f) => { CEKA.push(f); for (const o of OBYVATELE.values()) f(o); };
+  let posledni = {}, cil = null;
+  const pohled = (env = {}) => { const e = { ...Izo.getEnvironment(), ...env }; if (env.night !== undefined) e.realTime = false; return { ...posledni, night: e.night || 0, season: e.season, weather: e.weather, snowy: e.season === 'winter', realTime: !!e.realTime }; };
+  async function videt(L) {                                                // první kandidát, kterého nezakrývá dům ani strom
+    for (const b of L.slice(0, 12)) {
+      const z = Izo.gz(b.x, b.y), [ix, iy] = Izo.toImg(b.x, b.y, z);
+      await Promise.all([Izo.nacti(ix - 80, iy - 80, ix + 80, iy + 80), b.pred?.()]);
+      if (!Izo.occluded(b.x, b.y, z + (b.h || 0) + 0.4)) return b;
+    }
+    return L[0];
+  }
+  const zapni = (id) => { const e = id && $(id); if (e && !e.checked) { e.checked = true; e.dispatchEvent(new Event('change')); } };
+  async function ukazNa(o) {                                               // vystředí mapu na postavu a na chvíli nad ní ukáže šipku
+    zavri(); zapni(o.prepinac);
+    let b = await o.kde(pohled()); if (Array.isArray(b)) b = await videt(b);
+    if (!b) return false;
+    vystred(b.x, b.y, b.h || 0); cil = { b, o, od: performance.now() };
+    return true;
+  }
+  Izo.onFrame((ctx, v) => {
+    posledni = v; if (!cil) return;
+    const ms = performance.now() - cil.od; if (ms > 7000) { cil = null; return; }
+    if (cil.o.jede) cil.b = cil.o.kde(v) || cil.b;
+    const { x, y, h = 0, nad = 3 } = cil.b, [ix, iy] = Izo.toImg(x, y, Izo.gz(x, y) + h + nad), X = Math.round(v.ox + ix * v.sx), Y = Math.round(v.oy + iy * v.sx - 6 - 5 * Math.abs(Math.sin(ms / 260)));
+    ctx.globalAlpha = Math.min(1, (7000 - ms) / 800); ctx.fillStyle = '#ffd23a'; ctx.strokeStyle = '#1b1920'; ctx.lineWidth = 2;
+    ctx.beginPath(); for (const [i, [a, c]] of [[-4, -22], [4, -22], [4, -11], [10, -11], [0, 0], [-10, -11], [-4, -11]].entries()) (i ? ctx.lineTo(X + a, Y + c) : ctx.moveTo(X + a, Y + c));
+    ctx.closePath(); ctx.stroke(); ctx.fill(); ctx.globalAlpha = 1;
+  }, { layer: 'top' });
+  // stromy, které mohou postavu zakrýt (nastroje/postavicky_spolecne.zapis_stromy): stáhnou se jednou, až je místo vidět zblízka
+  function stromy(id, otisk) { let q = null; return () => (q ||= !otisk ? Promise.resolve() : fetch(`doplnky/${id}/stromy.json?${otisk}`).then((r) => (r.ok ? r.json() : [])).then(Izo.addTrees).catch(() => {})); }
+  const API = { praha, los, losDne, trasa, plan, kde, K, kolo, kresba, zeSkladu, kresli, prepinac, zapnuto, okenko, zavri, klikaci, blizko, ukazka, UKAZKY, vystred, vDesti, veDne, vecer, soumrak, pravidla, nahlas, priNahlaseni, OBYVATELE, pohled, ukazNa, stromy, OT, MIN: 0.3 };
   Izo.registerLib('postavicky', API);
   window.IzoPostavicky = API;                                              // pro testy
 })();

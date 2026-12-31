@@ -37,13 +37,17 @@
       const q = P.ukazka(ID), cislo = Math.floor(Number(q)), ukaz = q !== null;
       let kreslen = null, vystredit = ukaz, skok = -1e9, S = null, sk = -1;
       const dnes = () => { const k = ukaz && cislo >= 2 ? (cislo - 1) % n : P.losDne(P.praha().den, n, 3); if (k !== sk) { sk = k; S = { ...D.stavby[k] }; S.g = api.gz(S.x, S.y); } return S; };
+      const spi = (v) => v.night > 0.7;
+      P.nahlas({ id: ID, ...P.pravidla([]), je: (v) => (spi(v) ? 'Právě spí' : null), prepinac: 'l-postavicky', kresba: () => kresba('m1', KEKAMERE, 0).c,
+        kde: () => { const s = dnes(), h = s.h ?? api.budova(s.x, s.y); return { x: s.x, y: s.y, h: h || 6 }; },
+        napovedy: () => { const s = dnes(); return [s.cast && `Dnes hledejte v části obce ${s.cast}.`, s.druh && `Sedí na střeše. Druh stavby: ${s.druh}.`].filter(Boolean); } });
       api.onFrame((ctx, v) => {
         kreslen = null;
         if (vystredit) { const s = dnes(); vystredit = false; P.vystred(s.x, s.y, s.h || 6); }
         if (v.sx < P.MIN || !P.zapnuto('l-postavicky')) return;
         const s = dnes(), h = s.h ?? api.budova(s.x, s.y); if (!h) return;   // data čtverce se ještě stahují
         let p = api.toImg(s.x, s.y, s.g + h); if (!v.vis(p[0], p[1], 60)) return;
-        const ms = performance.now() - skok, vys = ms < 1500 ? Math.abs(Math.sin(ms / 500 * Math.PI)) * 1.5 : 0; let [poza, posun, smer] = v.night > 0.7 ? ['spi', 0] : dej(P.praha().sec);
+        const ms = performance.now() - skok, vys = ms < 1500 ? Math.abs(Math.sin(ms / 500 * Math.PI)) * 1.5 : 0; let [poza, posun, smer] = spi(v) ? ['spi', 0] : dej(P.praha().sec);
         if (vys) { poza = 'm1'; posun = 0; } else if (!s.chuze && poza[0] === 'j') { poza = 'sedi'; posun = 0; }
         const a = (s.a || 0) * Math.PI / 180, x = s.x + Math.cos(a) * posun * (s.chuze || 0), y = s.y + Math.sin(a) * posun * (s.chuze || 0), z = s.g + h + vys;
         P.kresli(ctx, kresba(poza, poza[0] === 'j' ? a + (smer < 0 ? Math.PI : 0) : KEKAMERE, v.night), x, y, z, v, false);   // sedí nahoře: dům pod ní ji nezakrývá

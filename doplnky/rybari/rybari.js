@@ -38,7 +38,7 @@
       if (!D) return;
       const toImg = api.toImg, gz = api.gz, N = D.pocet || {};
       // stromy u rybářů (data čtverců mají jen stromy u cest): soubory po čtvercích, stáhnou se, až je rybář vidět zblízka
-      const maStromy = new Set(), stromy = (o) => { for (const k of o.k === 'breh' ? D.st?.[o.i] || [] : []) if (!maStromy.has(k)) { maStromy.add(k); fetch(`doplnky/${ID}/stromy_${k}.json?${D.stromy[k]}`).then((r) => (r.ok ? r.json() : [])).then(api.addTrees).catch(() => {}); } };
+      const maStromy = new Set(), stromy = (o) => { const P = []; for (const k of o.k === 'breh' ? D.st?.[o.i] || [] : []) if (!maStromy.has(k)) { maStromy.add(k); P.push(fetch(`doplnky/${ID}/stromy_${k}.json?${D.stromy[k]}`).then((r) => (r.ok ? r.json() : [])).then(api.addTrees).catch(() => {})); } return Promise.all(P); };
       const breh = (D.breh || []).map(([x, y, wx, wy, L], i) => ({ k: 'breh', i, x, y, w: [wx, wy], L }));
       const lodky = (D.lodky || []).map(([x, y, h], i) => ({ k: 'lodky', i: 5000 + i, x, y, h, c: BOAT[i % BOAT.length], two: rnd(5000 + i) < 0.5 }));
       const led = (D.led || []).map(([x, y, a], i) => ({ k: 'led', i: 9000 + i, x, y, w: [Math.cos(a), Math.sin(a)], L: 0.7 }));
@@ -156,19 +156,30 @@
         return bb;
       }
 
-      unsub = api.onFrame((ctx, view) => {
-        drawn.length = 0;
-        const { sx, ox, oy } = view, winter = view.season === 'winter';
-        if (!layerOn('l-people') || (!FORCE && (view.night > 0.45 || (winter && view.weather === 'rain')))) return;
-        const hpx = Math.abs(toImg(0, 0, 1)[1] - toImg(0, 0, 0)[1]), u = hpx * 0.1 * sx;   // bod 10 cm jako chodci
-        if (u < 0.35) return;                                 // jen zblízka
-        const now = Date.now();
-        if (Math.abs(now - hourT) > 30000) { hourT = now; hour = +PRG.format(new Date(now)) % 24; realT = !!api.getEnvironment?.().realTime; }
+      // kdo tu v tuhle chvíli sedí: jediná podmínka pro kreslení i pro průvodce (doplněk pruvodce)
+      const kdoTu = (view) => {
+        const winter = view.season === 'winter', now = Date.now();
+        if (!FORCE && (view.night > 0.45 || (winter && view.weather === 'rain'))) return [];
+        if (Math.abs(now - hourT) > 30000) { hourT = now; hour = +PRG.format(new Date(now)) % 24; }
+        realT = view.realTime ?? !!api.getEnvironment?.().realTime;
         const tf = realT ? HOUR[hour] : view.night > 0.05 ? 1 : 0.6;   // bez skutečného času: za soumraku víc
         const share = (SEASON[view.season] ?? 0.7) * (winter && view.weather === 'snow' ? 1 : WEATHER[view.weather] ?? 1) * tf * (view.eco ? 0.5 : 1);
-        const list = [];
-        for (const o of winter ? led : [...breh, ...lodky]) {
-          if (!here(o, now, share)) continue;
+        return (winter ? led : [...breh, ...lodky]).filter((o) => here(o, now, share));
+      };
+      api.getLib?.('postavicky')?.nahlas?.({
+        id: ID, prepinac: 'l-people', jeTu: (v) => kdoTu(v).length > 0, stav: () => 'Přijdou ve dne', env: () => ({ night: 0, weather: 'clear' }),
+        kde: (v) => kdoTu(v).map((o) => ({ x: o.x, y: o.y, h: 0.5, pred: () => stromy(o) })),
+        kresba() { const c = document.createElement('canvas'), q = c.getContext('2d'); c.width = c.height = 40; q.translate(14, 36); q.strokeStyle = '#3a2f26'; person((x, y, w, h, f) => { q.fillStyle = f; q.fillRect(x * 2, y * 2, w * 2, h * 2); }, 1, { i: 3 }, 'summer', 4); q.beginPath(); q.moveTo(9, -20); q.lineTo(24, -32); q.stroke(); return c; },
+      });
+
+      unsub = api.onFrame((ctx, view) => {
+        drawn.length = 0;
+        const { sx, ox, oy } = view;
+        if (!layerOn('l-people')) return;
+        const hpx = Math.abs(toImg(0, 0, 1)[1] - toImg(0, 0, 0)[1]), u = hpx * 0.1 * sx;   // bod 10 cm jako chodci
+        if (u < 0.35) return;                                 // jen zblízka
+        const now = Date.now(), list = [];
+        for (const o of kdoTu(view)) {
           const z = gz(o.x, o.y), ip = toImg(o.x, o.y, z);
           if (view.vis(ip[0], ip[1], 80)) { stromy(o); list.push([o, ip, z]); }
         }

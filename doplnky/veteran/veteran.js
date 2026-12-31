@@ -30,6 +30,8 @@
       const ukaz = P.ukazka(ID) !== null, t0 = ukaz ? P.praha().sec : 0, posun = ukaz ? Math.max(0, rel / v0 - 12) : 0;   // ukázka začne 12 s před příjezdem do cíle
       let kreslen = null, vystredit = ukaz;
       const stav = () => { const zan = P.zapnuto('l-zanikle'), k = P.kde(PLAN[zan ? 1 : 0], P.praha().sec - t0 + posun), bok = PRUH + (KRAJ - PRUH) * hladce(Math.max(zan ? uCile(k.s) : 0, uStartu(k.s))); return { ...k, bok, vCili: !k.jede && Math.abs(k.s - rel) < 1 }; };
+      const kdy = P.pravidla([{ ok: (v) => !v.snowy, text: 'V zimě nejezdí', env: { season: 'summer' } }, { ok: P.veDne, text: 'Vyjedou ve dne', env: { night: 0 } }, { ok: (v) => !P.vDesti(v), text: 'V dešti nejezdí', env: { weather: 'clear' } }], ukaz);
+      P.nahlas({ id: ID, ...kdy, prepinac: 'l-postavicky', jede: true, kde: () => { const k = stav(), m = T.at(sS + k.s, k.bok); return { x: m.x, y: m.y, h: 1 }; }, kresba: () => auto(-Math.PI / 2, 0).c });
       const tu = (ctx, X, Y, m) => {                                      // obláček „tú“
         const w = 3.0 * m, h = 1.7 * m; ctx.fillStyle = '#fbf8ee'; ctx.strokeStyle = '#26242a'; ctx.lineWidth = Math.max(1, m * 0.12);
         ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X + 0.5 * m, Y - 0.9 * m); ctx.lineTo(X + w, Y - 0.9 * m); ctx.lineTo(X + w, Y - 0.9 * m - h); ctx.lineTo(X - 0.2 * m, Y - 0.9 * m - h); ctx.lineTo(X - 0.2 * m, Y - 0.9 * m); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -38,7 +40,7 @@
       api.onFrame((ctx, v, t) => {
         kreslen = null;
         if (vystredit) { vystredit = false; const m = T.at(sC, KRAJ); P.vystred(m.x, m.y); }
-        if (v.sx < P.MIN || !P.zapnuto('l-postavicky') || (!ukaz && (P.vDesti(v) || !P.veDne(v) || v.snowy))) return;
+        if (v.sx < P.MIN || !P.zapnuto('l-postavicky') || !kdy.jeTu(v)) return;
         const k = stav(), m = T.at(sS + k.s, k.bok), z = api.gz(m.x, m.y), [ix, iy] = api.toImg(m.x, m.y, z);
         if (!v.vis(ix, iy, 120)) return;
         P.kresli(ctx, auto(m.u, v.night), m.x, m.y, z, v);

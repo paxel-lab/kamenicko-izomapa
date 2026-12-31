@@ -278,6 +278,10 @@
       const den = () => { if (performance.now() - kdy > 5000) { kdy = performance.now(); md = dnesPraha(Date.now()); } return md; };   // stránka otevřená přes půlnoc
       Izo.onFrame((ctx, v, t) => { if (!v.snowy || !jeVyzdoba(den())) return; if ($('l-traffic').checked) kresliAuta(ctx, v, t); kresliStromy(ctx, v, t, stromy); if (postavy) kresliPostavy(ctx, v, t, postavy); }, { layer: 'world' });
       Izo.onFrame((ctx, v, t) => { if (!v.snowy || !jeSanta(den())) { stred = null; konecSledovani(); return; } kresliSantu(ctx, v, t, meze, body); }, { layer: 'sky' });
+      Izo.getLib?.('postavicky')?.nahlas?.({                               // průvodce „Kdo tu žije“: rozsvícené stromy (jen v zimním zobrazení a v sezóně)
+        id: ID, jeTu: (v) => v.snowy && jeVyzdoba(den()), stav: () => (jeVyzdoba(den()) ? 'Je vidět v zimním zobrazení' : null), env: () => (jeVyzdoba(den()) ? { season: 'winter' } : null),
+        kde: () => stromy.map((s) => ({ x: s.x, y: s.y, h: 2, nad: 12 })), kresba: () => strom(0, 0),
+      });
       const uSanty = (x, y) => stred && Math.hypot(x - stred[0], y - stred[1]) < Math.max(40, stred[2]);
       Izo.onMapClick((e) => {
         if (!uSanty(e.screenX, e.screenY)) return false;

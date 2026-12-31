@@ -199,18 +199,25 @@
           const B = BOX[f], a = Q(B[0], B[1], B[2] - B[0], B[3] - B[1]); drawn.push([a[0], a[1], a[2], a[3], nm]);
         }
       };
+      // podíl hloučků a kdo z nich tu je: stejná podmínka pro kreslení i pro průvodce (doplněk pruvodce)
+      const podil = (view) => (WEATHER[view.weather] ?? 1) * (view.eco ? 0.6 : 1), tma = (view) => view.night > 0.6;
+      const kdoTu = (view) => (view.season === 'winter' ? (tma(view) ? [] : gulls.filter((g) => g.q < podil(view))) : flocks.filter((F) => F.q < podil(view)));
+      api.getLib?.('postavicky')?.nahlas?.({
+        id: ID, prepinac: 'l-people', jeTu: (v) => kdoTu(v).length > 0, stav: () => 'Přijdou ve dne', env: () => ({ night: 0, weather: 'clear' }),
+        kde: (v) => kdoTu(v).map((q) => (q.pts ? flockPose(q, Date.now(), tma(v)) : q)).map((q) => ({ x: q.x, y: q.y, h: 0.2 })),
+        kresba() { const c = document.createElement('canvas'), q = c.getContext('2d'), P = palette(0); c.width = 24; c.height = 16; for (const [x, y, w, h, f] of FIG.kacer) { q.fillStyle = P[f]; q.fillRect(10 + x * 2, 14 + y * 2, w * 2, h * 2); } return c; },
+      });
       unsub = api.onFrame((ctx, view) => {
         drawn.length = 0;
         if (!layerOn('l-people')) return;
         const { night, season } = view, now = Date.now(), tt = now / 1000, u = unit(view);
         if (u < 0.3) return;
-        const P = palette(night), share = (WEATHER[view.weather] ?? 1) * (view.eco ? 0.6 : 1), dark = night > 0.6, list = [], add = adder(view, list);
+        const P = palette(night), share = podil(view), dark = tma(view), list = [], add = adder(view, list);
         if (season === 'winter') {
-          if (!dark) for (const g of gulls) if (g.q < share) { const s = Math.floor(tt / 60 + rnd(g.z) * 7); add(g.x, g.y, gz(g.x, g.y), rnd(g.z * 3 + s) < 0.4 ? 'racekS' : 'racek', rnd(g.z * 5 + s) < 0.5 ? -1 : 1, 0, 'racci'); }
+          for (const g of kdoTu(view)) { const s = Math.floor(tt / 60 + rnd(g.z) * 7); add(g.x, g.y, gz(g.x, g.y), rnd(g.z * 3 + s) < 0.4 ? 'racekS' : 'racek', rnd(g.z * 5 + s) < 0.5 ? -1 : 1, 0, 'racci'); }
         } else {
           const kids = season === 'spring' || season === 'summer';
-          for (const F of flocks) {
-            if (F.q >= share) continue;
+          for (const F of kdoTu(view)) {
             const c = flockPose(F, now, dark), z = gz(c.x, c.y), dirF = face(c.x, c.y, c.hx, c.hy), sw = F.druh === 'labute';
             if (!view.vis(...toImg(c.x, c.y, z).slice(0, 2), 120)) continue;
             if (kids && F.young && !dark) {                    // rodina: rodiče vpředu, mláďata v řadě za nimi

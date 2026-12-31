@@ -56,7 +56,11 @@ data a času, takže všichni vidí totéž; nic se neukládá. Data jsou v `ass
 - `fotograf`: každý den stojí na jiném stanovišti, odkud vznikla stará pohlednice. Ukázka `?fotograf=1`, další stanoviště `?fotograf=2` a dál.
 - `opicka`: každý den sedí na jiné známé střeše. Ukázka `?opicka=1`, další stavby `?opicka=2` a dál.
 - `zanikle`: průhledná připomínka zbouraného hostince Hvězda, název musí obsahovat „zaniklý“. Ukázka `?hvezda=1`.
-- `veteran`: automobil z první republiky míří na Hvězdu. Ukázka `?veteran=1`.
+- `veteran`: automobil z počátku 20. století míří na Hvězdu. Ukázka `?veteran=1`.
+- `vodnik`: sedí na hrázi Hamerského rybníka, jen za soumraku (v zimě kouká z díry v ledu). Místo a směr pohledu na vodu jsou v `assets/doplnky/vodnik.json`. Ukázka `?vodnik=1`.
+- `taborak`: skauti u klubovny, od jara do podzimu večer u ohně, při skutečném čase po 23. h jen uhlíky, v zimě ve dne staví sněhuláka. Ukázka `?taborak=1`, `?taborak=zima`.
+- `pruvodce`: tlačítko „Kdo tu žije?“ se seznamem obyvatel, stavem a tlačítkem Ukázat. Texty a pořadí jsou v `assets/doplnky/pruvodce.json`; položka se ukáže,
+  jen když je její doplněk zapnutý. Doplněk se hlásí přes `nahlas()` v knihovně `postavicky` a tatáž podmínka (`jeTu`) řídí i kreslení. Odkaz `?pruvodce=1` seznam rovnou otevře.
 - `ptaci`, `rybari`: vodu, kde nemají být, vynechá `"vynechat": [[lat, lon]]`. Volavky potřebují `nastroje/rakosi.py`.
 
 Stanoviště fotografa obnoví `IZO_CONVEX_URL=<adresa Convexu aplikace> python nastroje/stanoviste.py`, potom `overlay.py` a `build_html.py`.

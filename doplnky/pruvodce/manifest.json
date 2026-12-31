@@ -1,0 +1,10 @@
+{
+  "id": "pruvodce",
+  "name": "Průvodce Kdo tu žije",
+  "version": "1.0.0",
+  "description": "Tlačítko „Kdo tu žije?“ se seznamem postaviček a dalších ožívajících věcí v mapě, jejich stavem a tlačítkem Ukázat. Texty jsou v assets/doplnky/pruvodce.json. Ukázka ?pruvodce=1.",
+  "hook": "overlay_hook.py",
+  "libs": ["postavicky"],
+  "scripts": ["pruvodce.js"],
+  "styles": ["pruvodce.css"]
+}
