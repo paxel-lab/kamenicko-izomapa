@@ -50,6 +50,18 @@ Ukázka kdykoli s `?silvestr` v adrese. Odpaliště si `overlay.py` najde samo p
 
 **Sdílení budovy:** karta každé budovy má tlačítko Sdílet budovu. Pojmenované budovy mají vlastní obrázek náhledu: `node nastroje/mista_sdileni.mjs` (po renderu nebo změně názvů, pak nahrát).
 
+**Postavičky a zaniklé stavby:** ilustrační obyvatelé mapy, vrstvy „Postavičky“ a „Zaniklé stavby“, jen zblízka. Poloha i los jdou z pražského
+data a času, takže všichni vidí totéž; nic se neukládá. Data jsou v `assets/doplnky/`, stačí `overlay.py` a `build_html.py`, render ne.
+- `kocar`: baronův kočár (v zimě saně) jezdí mezi zámkem Kamenice, Olešovicemi a Štiřínem. Ukázka `?kocar=1`.
+- `fotograf`: každý den stojí na jiném stanovišti, odkud vznikla stará pohlednice. Ukázka `?fotograf=1`, další stanoviště `?fotograf=2` a dál.
+- `opicka`: každý den sedí na jiné známé střeše. Ukázka `?opicka=1`, další stavby `?opicka=2` a dál.
+- `zanikle`: průhledná připomínka zbouraného hostince Hvězda, název musí obsahovat „zaniklý“. Ukázka `?hvezda=1`.
+- `veteran`: automobil z první republiky míří na Hvězdu. Ukázka `?veteran=1`.
+- `ptaci`, `rybari`: vodu, kde nemají být, vynechá `"vynechat": [[lat, lon]]`. Volavky potřebují `nastroje/rakosi.py`.
+
+Stanoviště fotografa obnoví `IZO_CONVEX_URL=<adresa Convexu aplikace> python nastroje/stanoviste.py`, potom `overlay.py` a `build_html.py`.
+Ukládá se jen název, poloha, směr a číslo, název a rok pohlednic. Adresa do repozitáře nepatří.
+
 **Jízdní řády:** `python nastroje/obnov_jizdni_rady.py` stáhne řády PID (platí 14 dní), zkontroluje je a nahraje jen `mhd.json`; `--bez-nahrani` je zkouška. Na Pavlově počítači ho spouští naplánovaná úloha Windows „Izomapa Kamenice - jizdni rady“ jednou za 14 dní. Druh autobusu (kloubový, standardní) dává `api/autobusy` ve Workeru `letadla/`, volba `"autobusy_zive"` v `mesto.json`.
 
 ---

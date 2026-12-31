@@ -1,0 +1,10 @@
+{
+ "nadpis": "Výletníci v automobilu",
+ "text": "Mířili na Hvězdu, ‚Středisko automobilistů‘.",
+ "rychlost": 22,
+ "stani_s": 75,
+ "perioda_min": 15,
+ "trasa": [[49.910851, 14.583395], [49.905763, 14.590924]],
+ "start": [49.910552, 14.583841],
+ "cil": [49.905572, 14.590492]
+}

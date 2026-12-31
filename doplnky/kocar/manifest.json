@@ -1,0 +1,9 @@
+{
+  "id": "kocar",
+  "name": "Baronův kočár",
+  "version": "1.0.0",
+  "description": "Ilustrační kočár se dvěma koňmi (v zimě saně) objíždí ve dne po silnicích okruh přes zadané zastávky, v dešti nejezdí. Ukázka ?kocar=1.",
+  "hook": "overlay_hook.py",
+  "libs": ["postavicky"],
+  "scripts": ["kocar.js"]
+}

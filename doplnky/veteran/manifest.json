@@ -1,0 +1,9 @@
+{
+  "id": "veteran",
+  "name": "Výletníci v automobilu",
+  "version": "1.0.0",
+  "description": "Ilustrační otevřený automobil z počátku 20. století jezdí ve dne mezi dvěma místy po silnici, v cíli zastaví, zakouří a zatroubí; ne v dešti ani v zimě. Ukázka ?veteran=1.",
+  "hook": "overlay_hook.py",
+  "libs": ["postavicky"],
+  "scripts": ["veteran.js"]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "opicka",
+  "name": "Opička na útěku",
+  "version": "1.0.0",
+  "description": "Každý den sedí na střeše jiné známé stavby ze seznamu assets/doplnky/opicka.json. Ukázka ?opicka=1, ?opicka=<pořadí stavby>.",
+  "hook": "overlay_hook.py",
+  "libs": ["postavicky"],
+  "scripts": ["opicka.js"]
+}
