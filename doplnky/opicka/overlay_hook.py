@@ -1,7 +1,7 @@
 """Opička (doplněk): místa na střechách z assets/doplnky/opicka.json do světových metrů.
 
 Stavba: nazev, lat, lon bodu na střeše, h = výška střechy v tom bodě nad terénem (bez ní ji prohlížeč vezme z klikací vrstvy),
-a = směr hřebene ve stupních od východu, chuze = kolik metrů na každou stranu smí přejít."""
+a = směr hřebene ve stupních od východu, chuze = kolik metrů na každou stranu smí přejít, cast (část obce) a druh (druh stavby) = nápovědy v průvodci."""
 from __future__ import annotations
 
 import json
@@ -17,6 +17,6 @@ def build_overlay(ctx: dict[str, Any]) -> dict[str, Any] | bool:
     for s in raw.get('stavby') or []:
         x, y = (s['lon'] - cam['lon0']) * cam['kx'], (s['lat'] - cam['lat0']) * cam['ky']
         if any(abs(x - g['cx']) <= half and abs(y - g['cy']) <= half for g in cam['grounds']):
-            out.append({'nazev': s['nazev'], 'x': round(x, 1), 'y': round(y, 1), **{k: s[k] for k in ('h', 'a', 'chuze') if k in s}})
+            out.append({'nazev': s['nazev'], 'x': round(x, 1), 'y': round(y, 1), **{k: s[k] for k in ('h', 'a', 'chuze', 'cast', 'druh') if k in s}})
         else: print(f'opicka: {s["nazev"]} leží mimo mapu')
     return {'stavby': out, **{k: raw[k] for k in ('nadpis', 'text') if k in raw}} if out else False

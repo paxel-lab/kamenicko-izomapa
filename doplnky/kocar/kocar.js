@@ -41,10 +41,12 @@
       const ukaz = P.ukazka(ID) !== null, t0 = ukaz ? P.praha().sec : 0, posun = ukaz ? pl.kf[1][0] + 40 : 0;   // ukázka začne u první zastávky, 20 s před odjezdem
       let kreslen = null, vystredit = ukaz;
       const stav = () => P.kde(pl, P.praha().sec - t0 + posun);
+      const kdy = P.pravidla([{ ok: P.veDne, text: 'Vyjede ve dne', env: { night: 0 } }, { ok: (v) => !P.vDesti(v), text: 'V dešti nejezdí', env: { weather: 'clear' } }], ukaz);
+      P.nahlas({ id: ID, ...kdy, prepinac: 'l-postavicky', jede: true, kde: () => { const m = T.at(stav().s, VPRAVO); return { x: m.x, y: m.y, h: 1 }; }, kresba: () => kresba(false, -1, -Math.PI / 2, 0).c });
       api.onFrame((ctx, v, t) => {
         kreslen = null;
         if (vystredit) { vystredit = false; const m = T.at(stav().s, VPRAVO); P.vystred(m.x, m.y); }
-        if (v.sx < P.MIN || !P.zapnuto('l-postavicky') || (!ukaz && (P.vDesti(v) || !P.veDne(v)))) return;
+        if (v.sx < P.MIN || !P.zapnuto('l-postavicky') || !kdy.jeTu(v)) return;
         const k = stav(), m = T.at(k.s, VPRAVO), z = api.gz(m.x, m.y), [ix, iy] = api.toImg(m.x, m.y, z);
         if (!v.vis(ix, iy, 120)) return;
         P.kresli(ctx, kresba(v.snowy, k.jede ? Math.floor(t * 7) % 4 : -1, m.u, v.night), m.x, m.y, z, v);

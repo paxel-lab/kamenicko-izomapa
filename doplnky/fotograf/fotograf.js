@@ -25,16 +25,18 @@
       let S = null, den = null, kreslen = null, vystredit = ukaz, zkus = 0;
       const nacti = (d) => {                                              // stanoviště dne: jeden malý soubor
         den = d; S = null; const k = ukaz && cislo >= 2 ? (cislo - 1) % D.n : P.losDne(d, D.n, 7);
-        fetch(`doplnky/${ID}/den_${k}.json?${D.otisk}`).then((r) => (r.ok ? r.json() : Promise.reject())).then((s) => {
+        return fetch(`doplnky/${ID}/den_${k}.json?${D.otisk}`).then((r) => (r.ok ? r.json() : Promise.reject())).then((s) => {
           if (den !== d) return;
           const [x, y] = s.xy; S = { ...s, x, y, z: api.gz(x, y), u: (90 - s.smer) * Math.PI / 180, karta: s.pohlednice[Math.floor(d / D.n) % s.pohlednice.length], p: api.toImg(x, y, api.gz(x, y)) };
           api.addTrees(s.stromy); if (vystredit) { vystredit = false; P.vystred(x, y); }
         }).catch(() => { den = null; zkus = performance.now() + 30000; });
       };
       if (ukaz) nacti(P.praha().den);
+      const kdy = P.pravidla([{ ok: P.veDne, text: 'Přijde ve dne', env: { night: 0 } }, { ok: (v) => !P.vDesti(v), text: 'V dešti nefotí', env: { weather: 'clear' } }], ukaz);
+      P.nahlas({ id: ID, ...kdy, prepinac: 'l-postavicky', kde: async () => { const c = P.praha(); if (den !== c.den || !S) await nacti(c.den); return S && { x: S.x, y: S.y, h: 1 }; }, kresba: () => kresba(false, false, -Math.PI / 2, 0).c });
       api.onFrame((ctx, v) => {
         kreslen = null;
-        if (v.sx < P.MIN || !P.zapnuto('l-postavicky') || (!ukaz && (P.vDesti(v) || !P.veDne(v)))) return;
+        if (v.sx < P.MIN || !P.zapnuto('l-postavicky') || !kdy.jeTu(v)) return;
         const c = P.praha(); if (den !== c.den) { if (performance.now() > zkus) nacti(c.den); return; }
         if (!S || !v.vis(S.p[0], S.p[1], 60)) return;
         const t = c.sec % KOLO, b = v.sx / api.getCam().mpp, X = v.ox + S.p[0] * v.sx, Y = v.oy + S.p[1] * v.sx;

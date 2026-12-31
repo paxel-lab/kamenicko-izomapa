@@ -6,7 +6,9 @@
    "nazev": "Opičárna",
    "lat": 49.898924,
    "lon": 14.583495,
-   "h": 9.6
+   "h": 9.6,
+   "cast": "Kamenice",
+   "druh": "historický dům"
   },
   {
    "nazev": "zámek Kamenice",
@@ -14,13 +16,17 @@
    "lon": 14.583796,
    "h": 14.6,
    "a": 17,
-   "chuze": 6
+   "chuze": 6,
+   "cast": "Kamenice",
+   "druh": "zámek"
   },
   {
    "nazev": "zámek Olešovice",
    "lat": 49.905313,
    "lon": 14.589501,
-   "h": 9.6
+   "h": 9.6,
+   "cast": "Olešovice",
+   "druh": "zámek"
   },
   {
    "nazev": "zámek Štiřín",
@@ -28,13 +34,17 @@
    "lon": 14.599247,
    "h": 13.5,
    "a": 25,
-   "chuze": 8
+   "chuze": 8,
+   "cast": "Štiřín",
+   "druh": "zámek"
   },
   {
    "nazev": "obecní úřad",
    "lat": 49.904424,
    "lon": 14.587212,
-   "h": 11.5
+   "h": 11.5,
+   "cast": "Olešovice",
+   "druh": "úřad"
   },
   {
    "nazev": "škola Kamenice",
@@ -42,7 +52,9 @@
    "lon": 14.582099,
    "h": 15.1,
    "a": 159,
-   "chuze": 7
+   "chuze": 7,
+   "cast": "Kamenice",
+   "druh": "škola"
   },
   {
    "nazev": "nákupní středisko Nová Hospoda",
@@ -50,7 +62,9 @@
    "lon": 14.585135,
    "h": 10.6,
    "a": 142,
-   "chuze": 8
+   "chuze": 8,
+   "cast": "Nová Hospoda",
+   "druh": "nákupní středisko"
   },
   {
    "nazev": "nákupní středisko Kamenice",
@@ -58,7 +72,9 @@
    "lon": 14.585889,
    "h": 10.8,
    "a": 7,
-   "chuze": 8
+   "chuze": 8,
+   "cast": "Kamenice",
+   "druh": "nákupní středisko"
   },
   {
    "nazev": "hostinec Nová Hospoda",
@@ -66,7 +82,9 @@
    "lon": 14.583938,
    "h": 9.6,
    "a": 139,
-   "chuze": 7
+   "chuze": 7,
+   "cast": "Nová Hospoda",
+   "druh": "hostinec"
   },
   {
    "nazev": "skautská klubovna",
@@ -74,19 +92,25 @@
    "lon": 14.580174,
    "h": 4.8,
    "a": 176,
-   "chuze": 3
+   "chuze": 3,
+   "cast": "Kamenice",
+   "druh": "klubovna"
   },
   {
    "nazev": "rozhledna Ládví",
    "lat": 49.886938,
    "lon": 14.61249,
-   "h": 32.4
+   "h": 32.4,
+   "cast": "Ládví",
+   "druh": "rozhledna"
   },
   {
    "nazev": "rozhledna Vlková",
    "lat": 49.88505,
    "lon": 14.603186,
-   "h": 14.7
+   "h": 14.7,
+   "cast": "Ládví",
+   "druh": "rozhledna"
   }
  ]
 }

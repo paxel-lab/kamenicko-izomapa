@@ -46,6 +46,8 @@
       // na okamžik odloží, vyčistí, stavba se do něj oříznutá nakreslí, zkopíruje a původní obsah se vrátí (velká stavba po dílech).
       let verze = 0, obdobi = null; const zmena = () => { verze++; for (const s of [1, 3, 8]) setTimeout(() => verze++, s * 1000); }, odklad = document.createElement('canvas');
       api.onChunkData(zmena);
+      const nahledStavby = () => { const q = S[0], c = document.createElement('canvas'); c.width = q.telo.width; c.height = q.telo.height; const g = c.getContext('2d'); g.drawImage(q.telo, 0, 0); g.drawImage(q.obrys, 0, 0); return c; };
+      P.nahlas({ id: ID, ...P.pravidla([]), prepinac: 'l-zanikle', kde: () => ({ x: S[0].cx, y: S[0].cy, h: 5, nad: 8 }), kresba: nahledStavby });
       const orez = (ctx, q, sx) => {
         const W = Math.round(q.w * sx), H = Math.round(q.h * sx), M = ctx.getTransform(), k = M.a || 1, cw = ctx.canvas.width, ch = ctx.canvas.height;
         const c = q.hotovo || (q.hotovo = document.createElement('canvas')), g = c.getContext('2d'), o = odklad.getContext('2d'); c.width = Math.ceil(W * k); c.height = Math.ceil(H * k);

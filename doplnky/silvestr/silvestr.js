@@ -94,6 +94,10 @@
       let zvolil = true; try { zvolil = localStorage.getItem('izo-realtime') !== null; } catch {}
       const [md, min] = praha(Date.now());
       if (!zvolil && Izo.getEnvironment().night === 0 && (zkus || (md === '12-31' && min >= 990) || (md === '01-01' && min < 420))) Izo.setEnvironment({ night: 1 });
+      const strili = () => pocet(Math.floor(Date.now() / 1000 / SLOT)) > 0;
+      Izo.getLib?.('postavicky')?.nahlas?.({                               // průvodce „Kdo tu žije“
+        id: ID, jeTu: (v) => v.snowy && strili(), stav: () => (strili() ? 'Je vidět v zimním zobrazení' : null), env: () => (strili() ? { season: 'winter' } : null), kde: () => M.map(([x, y]) => ({ x, y, h: 20 })),
+      });
       Izo.onFrame((ctx, v) => {
         if (!v.snowy) return;
         const ted = Date.now() / 1000, n = Math.floor(ted / SLOT), O = Izo.toImg(0, 0, 0), m = v.sx / Izo.getCam().mpp, mh = Math.abs(Izo.toImg(0, 0, 1)[1] - O[1]) * v.sx;

@@ -1,4 +1,4 @@
-"""Postavičky: stanoviště fotografa (nastroje/stanoviste.py), trasy kočáru a veterána, data opičky a zaniklých staveb."""
+"""Postavičky: stanoviště fotografa (nastroje/stanoviste.py), trasy kočáru a veterána, data opičky a zaniklých staveb, místo vodníka a táboráku, průvodce."""
 import importlib.util
 import json
 import re
@@ -110,7 +110,45 @@ class Trasy(unittest.TestCase):
             if i in P: self.assertEqual(vl.pres_budovy(P[i]['data']['trasa'], B), [], i)
 
 
+def hook(i):
+    spec = importlib.util.spec_from_file_location(f'{i}_hook', ROOT / f'doplnky/{i}/overlay_hook.py')
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+class Mista(unittest.TestCase):
+    def test_vodnik(self):
+        """kámen musí stát na břehu a skok končit ve vodě"""
+        h, V = hook('vodnik'), [shapely.box(0, 0, 50, 50)]
+        self.assertIsNone(h.u_vody((50.5, 20), 180, V))
+        self.assertIn('není voda', h.u_vody((50.5, 20), 0, V)); self.assertIn('na břehu', h.u_vody((25, 25), 180, V))
+
+    def test_taborak(self):
+        h, S, B = hook('taborak'), [(shapely.LineString([(-50, 0), (50, 0)]), 3.0)], [shapely.box(0, 20, 10, 30)]
+        d = lambda p, T=(): h.chyba_mista(p, (5, 15), S, B, T)
+        self.assertIsNone(d((-5, 12)))
+        for p, T, s in (((5, 50), (), '30 m'), ((5, 5), (), 'silnici'), ((5, 18), (), 'zdi'), ((-5, 12), [[-5, 13, 0, 8]], 'stromem')): self.assertIn(s, d(p, T))
+
+    def test_pruvodce(self):
+        """položka dvakrát nebo bez názvu zastaví stavbu"""
+        import tempfile
+        h = hook('pruvodce')
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td) / 'p.json'
+            for P, ok in (([{'id': 'a', 'nazev': 'A'}], 1), ([{'id': 'a', 'nazev': 'A'}, {'id': ['a', 'b'], 'nazev': 'B'}], 0), ([{'id': 'a'}], 0)):
+                f.write_text(json.dumps({'oddily': [{'nazev': 'O', 'polozky': P}]}), encoding='utf-8')
+                if ok: self.assertTrue(h.build_overlay({'data_file': f}))
+                else:
+                    with self.assertRaises(ValueError): h.build_overlay({'data_file': f})
+
+
 class Data(unittest.TestCase):
+    def test_opicka_napovedy(self):
+        d = data('opicka')
+        if d is None: self.skipTest('bez assets/doplnky/opicka.json')
+        for s in d['stavby']:
+            self.assertTrue(s.get('cast') and s.get('druh'), s['nazev']); self.assertNotIn(s['nazev'].lower(), s['druh'].lower())
+
     def test_opicka(self):
         d = data('opicka')
         if d is None: self.skipTest('bez assets/doplnky/opicka.json')

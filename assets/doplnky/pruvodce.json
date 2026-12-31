@@ -1,0 +1,25 @@
+{
+ "tlacitko": "Kdo tu žije?",
+ "bublina": "V mapě to žije! Potkáte barona v kočáře, fotografa i opičku na útěku.",
+ "napoveda": "V mapě potkáte postavičky z historie i ze současnosti. Seznam řekne, kdo tu právě je a kde ho najdete.",
+ "pata": "Postavičky jsou ilustrační, mapa jinak ukazuje dnešní Kamenici.",
+ "oddily": [
+  {"nazev": "Z historie", "polozky": [
+   {"id": "kocar", "nazev": "Baronův kočár", "veta": "Baron Ringhoffer objíždí zámky Kamenice, Olešovice a Štiřín. V zimě na saních."},
+   {"id": "fotograf", "nazev": "Fotograf se stativem", "veta": "Stojí tam, odkud vznikla stará pohlednice. Každý den jinde."},
+   {"id": "zanikle", "nazev": "Hostinec Hvězda (zaniklý)", "veta": "Průhledný dům připomíná hostinec, který už nestojí."},
+   {"id": "veteran", "nazev": "Výletníci v automobilu", "veta": "Jezdí z Nové Hospody ke Hvězdě.", "mnozne": true}
+  ]},
+  {"nazev": "Hledejte", "polozky": [
+   {"id": "opicka", "nazev": "Opička na útěku", "veta": "Každý den sedí na jiné známé střeše. Najdete ji?"},
+   {"id": "vodnik", "nazev": "Vodník", "veta": "Vylézá na hráz jen za soumraku."}
+  ]},
+  {"nazev": "Kolem vody a ohně", "polozky": [
+   {"id": "taborak", "nazev": "Skauti u klubovny", "veta": "Večer opékají buřty, v zimě staví sněhuláka.", "mnozne": true},
+   {"id": ["rybari", "ptaci"], "nazev": "Rybáři a ptáci", "veta": "Na rybnících, v zimě na ledu.", "mnozne": true}
+  ]},
+  {"nazev": "Podle data", "polozky": [
+   {"id": ["santa", "silvestr"], "nazev": "Vánoce a Silvestr", "veta": "Stromečky a Santa v prosinci, ohňostroj na Silvestra.", "mnozne": true, "mimo": "Přijďte v prosinci"}
+  ]}
+ ]
+}
